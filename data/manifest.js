@@ -1,7 +1,7 @@
 // 自动生成，请勿手动修改。请通过 tools/同步素材.bat 更新。
 window.ASSET_MANIFEST = {
     "version":  1,
-    "generatedAt":  "2026-12-17 09:52:45",
+    "generatedAt":  "2026-12-17 14:49:47",
     "assets":  {
                    "avatar_enemy":  {
                                         "file":  "assets/avatars/avatar_enemy.png",

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>宠物对战消消乐 V0.45 — 新绘本实战全素材版</title>
+<title>宠物对战消消乐 V0.47 — 全宠物技能重做版</title>
 <style>
   /* ==================== 1. 全局重置与暖色调绘本竖屏框架 ==================== */
   * {
@@ -544,6 +544,30 @@
   .mode-card.playable .mode-sub {
     color: #2a7038;
   }
+  .mode-card.playable-room {
+    border-color: #d98218;
+    background: linear-gradient(180deg, #fffdf0 0%, #ffefc2 58%, #ffe094 100%);
+    box-shadow:
+      inset 0 2px 3px #ffffff,
+      0 4px 0 #a35c0b,
+      0 0 14px rgba(255, 196, 61, 0.35);
+  }
+  .mode-card.playable-room:active {
+    box-shadow: 0 1px 0 #a35c0b;
+  }
+  .mode-card.playable-room .mode-badge {
+    background: linear-gradient(180deg, #ffbe2e, #e07a00);
+  }
+  .mode-card.playable-room .mode-icon-box {
+    background: radial-gradient(circle at 35% 30%, #ffffff, #ffe08a);
+    border-color: #d98218;
+  }
+  .mode-card.playable-room .mode-title {
+    color: #7d3e08;
+  }
+  .mode-card.playable-room .mode-sub {
+    color: #965214;
+  }
   .mode-modal-tip {
     margin-top: 10px;
     padding: 7px 10px;
@@ -554,6 +578,361 @@
     font-size: 11px;
     font-weight: 800;
     color: #7d4e24;
+  }
+
+  /* ==================== 1.8 自定义房间入口与双人备战大厅 (V0.46) ==================== */
+  .room-entry-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .room-entry-card {
+    padding: 12px;
+    border-radius: 16px;
+    background: #fffdf8;
+    border: 2px solid #d9bc96;
+    box-shadow: inset 0 2px 2px #fff, 0 3px 8px rgba(74, 42, 18, 0.08);
+  }
+  .room-entry-title {
+    font-size: 13.5px;
+    font-weight: 900;
+    color: #5a311c;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .room-entry-desc {
+    font-size: 11px;
+    color: #825638;
+    margin-bottom: 8px;
+    line-height: 1.45;
+  }
+  .room-code-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 2.5px solid #b88754;
+    background: #fff9ec;
+    color: #5a2c0c;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 8px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .room-code-input:focus {
+    border-color: #e68a19;
+    box-shadow: 0 0 0 3px rgba(255, 196, 61, 0.35);
+  }
+  .room-code-input::placeholder {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #b59272;
+  }
+  .room-status-hint {
+    margin-top: 6px;
+    min-height: 18px;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    color: #b85d00;
+  }
+  .room-status-hint.err { color: #d62839; }
+  .room-status-hint.ok  { color: #2b8a3e; }
+
+  /* 双人备战室邀请码大看板 */
+  .lobby-code-banner {
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #fff5d6 0%, #fde3a7 100%);
+    border: 2px solid #d18d2e;
+    text-align: center;
+    margin-bottom: 10px;
+    box-shadow: inset 0 2px 2px rgba(255,255,255,0.85);
+  }
+  .lobby-code-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.5px;
+    font-weight: 900;
+    color: #8a4f16;
+    margin-bottom: 4px;
+  }
+  .lobby-conn-pill {
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 9.5px;
+    font-weight: 900;
+    background: #fff8e6;
+    border: 1px solid #d49b42;
+    color: #7d4512;
+  }
+  .lobby-conn-pill.connected {
+    background: #d3f9d8;
+    border-color: #51cf66;
+    color: #216e31;
+  }
+  .lobby-code-digits {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 7px;
+    color: #6b2e0c;
+    text-shadow: 0 1.5px 0 #fffdf5;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    margin: 2px 0 8px;
+  }
+  .lobby-copy-row {
+    display: flex;
+    gap: 8px;
+  }
+  .lobby-copy-btn {
+    flex: 1;
+    padding: 6px 8px;
+    border-radius: 11px;
+    border: 1.5px solid #9e5f1e;
+    background: linear-gradient(180deg, #fffdf5, #ffdfa0);
+    color: #5c3114;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #8a4d14;
+  }
+  .lobby-copy-btn:active { transform: translateY(1px); box-shadow: none; }
+
+  /* 双人席位（左侧我方 + 右侧好友盲选） */
+  .lobby-seats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .lobby-seat {
+    padding: 9px 8px;
+    border-radius: 15px;
+    background: #fffdf8;
+    border: 2px solid #d4b690;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+  .lobby-seat.ready {
+    border-color: #40c057;
+    background: linear-gradient(180deg, #f4fff6 0%, #e1fae6 100%);
+  }
+  .lobby-seat-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .lobby-seat-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #8f531b;
+    background: #e8f5ff;
+    flex-shrink: 0;
+  }
+  .lobby-seat-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lobby-seat-name {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #5a311c;
+    text-align: left;
+    line-height: 1.25;
+  }
+  .lobby-seat-role {
+    font-size: 9px;
+    font-weight: 900;
+    color: #a65d17;
+  }
+  .lobby-pets-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 46px;
+  }
+  .lobby-pet-mini {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: radial-gradient(circle at 35% 30%, #fff, #f2e2c6);
+    border: 1.5px solid #c9a478;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .lobby-pet-mini img { width: 38px; height: 38px; object-fit: contain; }
+  .lobby-pet-mystery {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #523b66 0%, #342245 100%);
+    border: 1.5px solid #8c69ad;
+    color: #ffe066;
+    font-size: 18px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 2px 4px rgba(255,255,255,0.16);
+  }
+  .lobby-seat-status {
+    font-size: 10px;
+    font-weight: 900;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #efe2cb;
+    color: #7a5234;
+  }
+  .lobby-seat.ready .lobby-seat-status {
+    background: #2f9e44;
+    color: #fff;
+  }
+  .lobby-edit-team-btn {
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1.5px solid #a66928;
+    background: linear-gradient(180deg, #fff8dc, #ffd875);
+    color: #5c3114;
+    font-size: 10px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  /* 房主自定义规则面板 */
+  .lobby-rules-card {
+    padding: 9px 10px;
+    border-radius: 14px;
+    background: #fffdf8;
+    border: 1.5px solid #d9bfa0;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .lobby-rule-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 900;
+    color: #633a20;
+  }
+  .lobby-rule-opts {
+    display: flex;
+    gap: 4px;
+  }
+  .rule-chip {
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1.5px solid #cfb08a;
+    background: #f6ead6;
+    color: #7d5233;
+    font-size: 10px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .rule-chip.active {
+    background: linear-gradient(180deg, #ffdd78, #f5a623);
+    border-color: #9e5608;
+    color: #542605;
+  }
+  .rule-chip:disabled {
+    cursor: default;
+    opacity: 0.72;
+  }
+  .rule-chip.active:disabled {
+    opacity: 1;
+  }
+
+  /* 战内快捷互动表情按钮与气泡 */
+  .battle-emote-btn {
+    position: absolute;
+    top: 2px;
+    left: 8px;
+    z-index: 20;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 244, 214, 0.78);
+    background: rgba(68, 38, 18, 0.52);
+    color: #fff9eb;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(3px);
+    box-shadow: 0 3px 8px rgba(30, 14, 6, 0.3);
+    transition: transform 0.14s ease;
+  }
+  .battle-emote-btn:active { transform: scale(0.9); }
+
+  .emote-picker-bar {
+    position: absolute;
+    top: 34px;
+    left: 8px;
+    z-index: 24;
+    display: none;
+    gap: 5px;
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: rgba(255, 250, 236, 0.96);
+    border: 2px solid #8a5122;
+    box-shadow: 0 6px 16px rgba(42, 20, 8, 0.36);
+    animation: modalPop 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .emote-picker-bar.open { display: flex; }
+  .emote-opt-btn {
+    padding: 3px 7px;
+    border-radius: 999px;
+    border: 1.5px solid #d9b88c;
+    background: #fff7e6;
+    font-size: 11px;
+    font-weight: 900;
+    color: #5c3114;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .emote-opt-btn:active { transform: scale(0.92); background: #ffe399; }
+
+  .emote-bubble {
+    position: absolute;
+    top: 94px;
+    z-index: 66;
+    padding: 5px 12px;
+    border-radius: 16px;
+    background: #fffdf8;
+    border: 2.5px solid #8a4d1d;
+    color: #5a2e14;
+    font-size: 13px;
+    font-weight: 900;
+    box-shadow: 0 6px 14px rgba(40, 18, 6, 0.32);
+    white-space: nowrap;
+    pointer-events: none;
+    animation: emotePopFloat 2.1s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+  }
+  .emote-bubble.left  { left: 16px; }
+  .emote-bubble.right { right: 16px; }
+  @keyframes emotePopFloat {
+    0%   { transform: translateY(8px) scale(0.5); opacity: 0; }
+    14%  { transform: translateY(0) scale(1.08); opacity: 1; }
+    24%  { transform: translateY(0) scale(1); opacity: 1; }
+    82%  { transform: translateY(-4px) scale(1); opacity: 1; }
+    100% { transform: translateY(-14px) scale(0.92); opacity: 0; }
   }
 
   /* 敬请期待 / 设置弹窗辅助样式 */
@@ -1680,6 +2059,8 @@
   .modal-overlay.open {
     display: flex;
   }
+  #modal-team { z-index: 86; }
+  #modal-soon { z-index: 88; }
 
   .modal-card {
     width: 100%;
@@ -1755,6 +2136,12 @@
   .btn-primary:active {
     transform: translateY(2px);
     box-shadow: 0 2px 0 #1f5928;
+  }
+  .btn-primary:disabled {
+    opacity: 0.58;
+    filter: grayscale(0.48);
+    cursor: not-allowed;
+    box-shadow: none;
   }
 
   .btn-evolve {
@@ -2063,7 +2450,7 @@
     <!-- 游戏标题牌匾 -->
     <div class="home-title-wrap">
       <div class="home-logo-plaque">
-        <span class="home-ver-chip">V0.45</span>
+        <span class="home-ver-chip">V0.47</span>
         <div class="home-logo-title">宠物对战消消乐</div>
         <div class="home-logo-sub">✦ 暖色绘本 · 策略三消对决 ✦</div>
       </div>
@@ -2117,7 +2504,7 @@
             <div class="avatar-medal-inner" id="avatar-player"></div>
           </div>
           <div class="stats-col">
-            <div class="player-name-bar">Player1</div>
+            <div class="player-name-bar" id="player-name-left">Player1</div>
             <div class="hp-bar-wrap">
               <div class="bar-inner-track">
                 <div class="hp-bar-trail" id="hp-trail-player"></div>
@@ -2153,7 +2540,7 @@
             <div class="avatar-medal-inner" id="avatar-enemy"></div>
           </div>
           <div class="stats-col">
-            <div class="player-name-bar">Player2</div>
+            <div class="player-name-bar" id="player-name-right">Player2</div>
             <div class="hp-bar-wrap">
               <div class="bar-inner-track">
                 <div class="hp-bar-trail" id="hp-trail-enemy"></div>
@@ -2178,6 +2565,14 @@
     <!-- ==================== 中部童话手绘动态战场舞台 ==================== -->
     <section id="battle-stage">
       <canvas id="stage-canvas"></canvas>
+      <button class="battle-emote-btn" id="btn-battle-emote" type="button" title="快捷表情">😊</button>
+      <div class="emote-picker-bar" id="emote-picker-bar">
+        <button class="emote-opt-btn" data-emote="😄 开心" type="button">😄</button>
+        <button class="emote-opt-btn" data-emote="😱 惊了！" type="button">😱</button>
+        <button class="emote-opt-btn" data-emote="🔥 漂亮！" type="button">🔥</button>
+        <button class="emote-opt-btn" data-emote="🙏 轻点打" type="button">🙏</button>
+        <button class="emote-opt-btn" data-emote="🐾 冲呀！" type="button">🐾</button>
+      </div>
       <button class="battle-pause-btn" id="btn-battle-pause" type="button" title="对局菜单">⏸</button>
       <div class="pet-side left" id="player-pets"></div>
       <div class="pet-side right" id="enemy-pets"></div>
@@ -2292,6 +2687,7 @@
         <div class="stat-row"><span>我方累计获得果实</span><span id="stat-fruits">0</span></div>
         <button class="btn-primary" id="btn-play-again">再来一局</button>
         <button class="btn-secondary" id="btn-result-team">更换双方宠物阵容</button>
+        <button class="btn-secondary" id="btn-result-lobby" style="display:none;">🏠 返回备战室（改阵容/规则）</button>
         <button class="btn-secondary" id="btn-result-home">🏠 返回主界面</button>
       </div>
     </div>
@@ -2311,7 +2707,7 @@
         </div>
         <div class="setting-row">
           <span>📦 当前版本</span>
-          <span style="color:#a15a26;">V0.45 新绘本实战全素材版</span>
+          <span style="color:#a15a26;">V0.47 全宠物技能重做版</span>
         </div>
         <button class="btn-secondary" id="btn-setting-rules" type="button">📖 查看玩法详解</button>
         <button class="btn-secondary" id="btn-setting-assets" type="button">📁 外置素材资源管理</button>
@@ -2368,14 +2764,124 @@
             <div class="mode-sub">5×7 元素消消乐<br>智能 AI 实战</div>
           </button>
 
-          <button class="mode-card" data-soon="custom" type="button">
-            <span class="mode-badge">敬请期待</span>
+          <button class="mode-card playable-room" id="btn-mode-custom" type="button">
+            <span class="mode-badge">已开放</span>
             <div class="mode-icon-box">🏠</div>
             <div class="mode-title">自定义房间</div>
-            <div class="mode-sub">创建专属房号<br>邀请好友约战</div>
+            <div class="mode-sub">6 位邀请码直连<br>好友实时对战</div>
           </button>
         </div>
-        <div class="mode-modal-tip">✨ 当前已开放「人机对决」，点击即可立即开战！</div>
+        <div class="mode-modal-tip">✨ 当前已开放「人机对决」与「自定义房间」好友联机！</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 自定义房间：创建 / 加入入口弹窗 (V0.46) ==================== -->
+  <div class="modal-overlay" id="modal-custom-entry">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">🏠 自定义房间 · 好友联机</div>
+        <button class="modal-close" data-close="modal-custom-entry">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="room-entry-box">
+          <div class="room-entry-card">
+            <div class="room-entry-title">✨ 创建新房间</div>
+            <div class="room-entry-desc">生成专属 6 位数字邀请码，自定义血量/时限/连消规则，邀请好友实时对战！</div>
+            <button class="btn-primary" id="btn-create-room" type="button" style="margin-top:0;">🎲 创建房间并生成 6 位邀请码</button>
+          </div>
+
+          <div class="room-entry-card">
+            <div class="room-entry-title">🔑 加入好友房间</div>
+            <div class="room-entry-desc">输入好友发来的 6 位数字邀请码，立即进入备战室！</div>
+            <input class="room-code-input" id="input-room-code" type="text" inputmode="numeric" maxlength="6" placeholder="输入 6 位房间码" autocomplete="off">
+            <button class="btn-evolve" id="btn-join-room" type="button" style="margin-top:8px;">🚀 加入房间</button>
+            <div class="room-status-hint" id="room-entry-status"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 双人备战室大厅弹窗 (V0.46) ==================== -->
+  <div class="modal-overlay" id="modal-room-lobby">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">🏠 好友对战备战室</div>
+        <button class="modal-close" id="btn-lobby-close" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="lobby-code-banner">
+          <div class="lobby-code-top">
+            <span>房间邀请码</span>
+            <span class="lobby-conn-pill" id="lobby-conn-pill">⏳ 正在连接信令...</span>
+          </div>
+          <div class="lobby-code-digits" id="lobby-code-digits">------</div>
+          <div class="lobby-copy-row">
+            <button class="lobby-copy-btn" id="btn-copy-code" type="button">📋 复制邀请码</button>
+            <button class="lobby-copy-btn" id="btn-copy-link" type="button">🔗 复制直达链接</button>
+          </div>
+        </div>
+
+        <div class="lobby-seats">
+          <div class="lobby-seat" id="lobby-seat-self">
+            <div class="lobby-seat-head">
+              <div class="lobby-seat-avatar" id="lobby-avatar-self"></div>
+              <div class="lobby-seat-name">
+                <div>我方</div>
+                <div class="lobby-seat-role" id="lobby-role-self">👑 房主</div>
+              </div>
+            </div>
+            <div class="lobby-pets-preview" id="lobby-pets-self"></div>
+            <button class="lobby-edit-team-btn" id="btn-lobby-edit-team" type="button">🐾 更换出战阵容</button>
+            <div class="lobby-seat-status" id="lobby-status-self">阵容就绪</div>
+          </div>
+
+          <div class="lobby-seat" id="lobby-seat-peer">
+            <div class="lobby-seat-head">
+              <div class="lobby-seat-avatar" id="lobby-avatar-peer"></div>
+              <div class="lobby-seat-name">
+                <div>好友</div>
+                <div class="lobby-seat-role" id="lobby-role-peer">⏳ 等待加入</div>
+              </div>
+            </div>
+            <div class="lobby-pets-preview" id="lobby-pets-peer">
+              <div class="lobby-pet-mystery">?</div>
+              <div class="lobby-pet-mystery">?</div>
+            </div>
+            <div style="font-size:9.5px;color:#8a6240;font-weight:800;">盲选隐藏 · 开战揭晓</div>
+            <div class="lobby-seat-status" id="lobby-status-peer">虚位以待...</div>
+          </div>
+        </div>
+
+        <div class="lobby-rules-card">
+          <div class="lobby-rule-row">
+            <span>❤️ 初始血量</span>
+            <div class="lobby-rule-opts" data-rule="maxHp">
+              <button class="rule-chip" data-val="80" type="button">80</button>
+              <button class="rule-chip active" data-val="100" type="button">100</button>
+              <button class="rule-chip" data-val="150" type="button">150</button>
+            </div>
+          </div>
+          <div class="lobby-rule-row">
+            <span>⏱️ 回合时限</span>
+            <div class="lobby-rule-opts" data-rule="turnSeconds">
+              <button class="rule-chip" data-val="30" type="button">30秒</button>
+              <button class="rule-chip active" data-val="50" type="button">50秒</button>
+              <button class="rule-chip" data-val="0" type="button">不限时</button>
+            </div>
+          </div>
+          <div class="lobby-rule-row">
+            <span>🔥 连消手感</span>
+            <div class="lobby-rule-opts" data-rule="cascadeMode">
+              <button class="rule-chip active" data-val="balanced" type="button">平衡控连消</button>
+              <button class="rule-chip" data-val="party" type="button">狂欢爽消</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="btn-lobby-action" type="button" disabled>等待好友加入...</button>
+        <button class="btn-secondary" id="btn-lobby-leave" type="button">🚪 离开房间</button>
       </div>
     </div>
   </div>
@@ -2399,8 +2905,9 @@
   </div>
 </div>
 
-<script src="data/pets.js"></script>
-<script src="data/manifest.js"></script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';document.head.appendChild(s);"></script>
+<script src="data/pets.js?v=47"></script>
+<script src="data/manifest.js?v=47"></script>
 <script>
 /**
  * ============================================================================
@@ -4338,25 +4845,25 @@ const DEFAULT_PET_POOL = {
     assetKeyBase: 'pet_water_1',
     assetKeyEvo: 'pet_water_2',
     skillName: '潮汐涌动',
-    desc: '造成 10 点伤害，随机将 3 颗非水属性棋子转化为水棋子。',
+    desc: '造成 10 点伤害，随机将 4 颗非水属性棋子转化为水棋子。',
     evolvedSkillName: '潮汐涌动+',
-    evolvedDesc: '造成 20 点伤害，随机将 4 颗非水属性棋子转化为水棋子。',
-    skill: { type: 'damage_and_convert', damage: 10, evoDamage: 20, convertType: 'water', convertCount: 3, evoConvertCount: 4, avoidFruit: true }
+    evolvedDesc: '造成 15 点伤害，随机将 6 颗非水属性棋子转化为水棋子。',
+    skill: { type: 'damage_and_convert', damage: 10, evoDamage: 15, convertType: 'water', convertCount: 4, evoConvertCount: 6, avoidFruit: true }
   },
   pyrofox: {
     id: 'pyrofox',
     name: '炽焰狐',
     evolvedName: '烈焰炽焰狐',
     element: 'fire',
-    maxEnergy: 7,
+    maxEnergy: 8,
     evolveCost: 3,
     assetKeyBase: 'pet_fire_1',
     assetKeyEvo: 'pet_fire_2',
     skillName: '烈焰柱',
     desc: '造成 15 点伤害，随机爆破棋盘 1 整列棋子（触发收集与连消）。',
     evolvedSkillName: '烈焰柱+',
-    evolvedDesc: '造成 25 点伤害，随机爆破棋盘 2 整列棋子（触发收集与连消）。',
-    skill: { type: 'damage_and_blast_cols', damage: 15, evoDamage: 25, cols: 1, evoCols: 2, beamColor: 'rgba(255, 118, 56, 0.85)' }
+    evolvedDesc: '造成 25 点伤害，随机爆破棋盘 1 整列棋子（触发收集与连消）。',
+    skill: { type: 'damage_and_blast_cols', damage: 15, evoDamage: 25, cols: 1, evoCols: 1, beamColor: 'rgba(255, 118, 56, 0.85)' }
   },
   sproutling: {
     id: 'sproutling',
@@ -4368,40 +4875,40 @@ const DEFAULT_PET_POOL = {
     assetKeyBase: 'pet_grass_1',
     assetKeyEvo: 'pet_grass_2',
     skillName: '光合治愈',
-    desc: '造成 10 点伤害，并回复自身 10 点血量。',
+    desc: '造成 10 点伤害，并回复自身 5 点血量。',
     evolvedSkillName: '光合治愈+',
-    evolvedDesc: '造成 15 点伤害，并回复自身 15 点血量。',
-    skill: { type: 'damage_and_heal', damage: 10, evoDamage: 15, heal: 10, evoHeal: 15 }
+    evolvedDesc: '造成 15 点伤害，并回复自身 10 点血量。',
+    skill: { type: 'damage_and_heal', damage: 10, evoDamage: 15, heal: 5, evoHeal: 10 }
   },
   lumibunny: {
     id: 'lumibunny',
     name: '圣光兔',
     evolvedName: '辉光圣光兔',
     element: 'light',
-    maxEnergy: 5,
+    maxEnergy: 6,
     evolveCost: 3,
     assetKeyBase: 'pet_light_1',
     assetKeyEvo: 'pet_light_2',
     skillName: '圣光爆裂',
-    desc: '造成 10 点伤害，随机爆破棋盘上一个 2×2 区域。',
+    desc: '造成 10 点伤害，随机爆破棋盘上一个 2×2 区域（4 格）。',
     evolvedSkillName: '圣光爆裂+',
-    evolvedDesc: '造成 15 点伤害，随机爆破棋盘上一个 3×2 区域。',
-    skill: { type: 'damage_and_blast_area', damage: 10, evoDamage: 15, areaRows: 2, evoAreaRows: 3, areaCols: 2, evoAreaCols: 2, beamColor: 'rgba(255, 224, 102, 0.88)' }
+    evolvedDesc: '造成 15 点伤害，随机爆破棋盘上一个 2×3 区域（6 格）。',
+    skill: { type: 'damage_and_blast_area', damage: 10, evoDamage: 15, areaRows: 2, evoAreaRows: 2, areaCols: 2, evoAreaCols: 3, beamColor: 'rgba(255, 224, 102, 0.88)' }
   },
   umbracat: {
     id: 'umbracat',
     name: '幽影喵',
     evolvedName: '暗月幽影喵',
     element: 'dark',
-    maxEnergy: 6,
+    maxEnergy: 7,
     evolveCost: 3,
     assetKeyBase: 'pet_dark_1',
     assetKeyEvo: 'pet_dark_2',
     skillName: '暗影汲取',
-    desc: '造成 10 点伤害，从能量最高的敌方宠物吸取 2 点能量给己方另一只队友。',
+    desc: '造成 10 点伤害，从能量最高的敌方宠物吸取 1 点能量，转移给自己。',
     evolvedSkillName: '暗影汲取+',
-    evolvedDesc: '造成 15 点伤害，从能量最高的敌方宠物吸取 3 点能量给己方另一只队友。',
-    skill: { type: 'damage_and_drain', damage: 10, evoDamage: 15, drain: 2, evoDrain: 3 }
+    evolvedDesc: '造成 15 点伤害，从能量最高的敌方宠物吸取 2 点能量，转移给自己。',
+    skill: { type: 'damage_and_drain', damage: 10, evoDamage: 15, drain: 1, evoDrain: 2, target: 'self' }
   }
 };
 const PET_POOL = (window.PET_CONFIG && window.PET_CONFIG.pets) ? window.PET_CONFIG.pets : DEFAULT_PET_POOL;
@@ -4485,7 +4992,12 @@ const SoundFX = {
 // ==================== 6. 游戏状态管理 ====================
 const state = {
   currentScreen: 'home', // 'home' | 'battle'
+  mode: 'ai',            // 'ai' | 'pvp'
   sessionId: 0,
+  rng: null,             // PvP 模式下使用确定性种子 PRNG，保证双方棋盘/随机事件 100% 同步
+  maxHp: MAX_HP,
+  turnSeconds: TURN_SECONDS,
+  cascadeMode: 'balanced', // 'balanced' | 'party'
   board: [],
   tileIdSeq: 1,
   turn: 'player',
@@ -4509,6 +5021,21 @@ const state = {
   enemyPets: [],
   stats: { turns: 1, playerSkills: 0, playerEvolves: 0, totalPlayerFruits: 0 }
 };
+
+function createSeededRng(seed) {
+  let a = (seed >>> 0) || 1;
+  return function() {
+    a |= 0;
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function gameRand() {
+  return state.rng ? state.rng() : Math.random();
+}
 
 function isStaleSession(sid) {
   return sid !== state.sessionId || state.gameOver;
@@ -4595,7 +5122,7 @@ function renderHomeShowcase() {
 }
 
 // 主界面 <-> 战斗界面 切换管理
-function enterBattle() {
+function enterBattle(pvpOptions = null) {
   SoundFX.init();
   SoundFX.select();
   closeAllModals();
@@ -4604,21 +5131,25 @@ function enterBattle() {
   DOM.battleScreen.classList.add('active');
   StageCanvas.resize();
   FXCanvas.resize();
-  startNewGame();
+  startNewGame(pvpOptions);
   if (!rafHandle && !document.hidden) {
     lastFrameTime = 0;
     rafHandle = requestAnimationFrame(mainVisualLoop);
   }
 }
 
-function returnToHome() {
+function returnToHome(keepRoom = false) {
   SoundFX.select();
   state.sessionId += 1;
   clearInterval(state.timerHandle);
   clearSelectedTile();
   closeAllModals();
+  document.getElementById('emote-picker-bar')?.classList.remove('open');
   state.isAnimating = false;
   state.currentScreen = 'home';
+  if (!keepRoom && typeof NetRoom !== 'undefined' && NetRoom.active) {
+    NetRoom.leaveRoom(true);
+  }
   DOM.battleScreen.classList.remove('active');
   DOM.homeScreen.classList.add('active');
   FXCanvas.particles.length = 0;
@@ -4689,17 +5220,34 @@ function createPetRuntime(petId) {
   return { ...PET_POOL[petId], energy: 0, evolved: false };
 }
 
-function startNewGame() {
+function startNewGame(pvpOptions = null) {
   state.sessionId += 1;
   clearInterval(state.timerHandle);
+  if (typeof remoteActionQueue !== 'undefined') remoteActionQueue.length = 0;
+  clearRemoteHint();
+
+  const isPvp = !!(pvpOptions && pvpOptions.mode === 'pvp');
+  state.mode = isPvp ? 'pvp' : 'ai';
+  state.rng = isPvp ? createSeededRng(pvpOptions.seed) : null;
+  state.maxHp = isPvp ? (pvpOptions.rules?.maxHp || MAX_HP) : MAX_HP;
+  state.turnSeconds = isPvp ? (pvpOptions.rules?.turnSeconds ?? TURN_SECONDS) : TURN_SECONDS;
+  state.cascadeMode = isPvp ? (pvpOptions.rules?.cascadeMode || 'balanced') : 'balanced';
+
+  if (isPvp) {
+    state.playerTeamIds = [...pvpOptions.myTeam];
+    state.enemyTeamIds = [...pvpOptions.oppTeam];
+    state.turn = pvpOptions.myTurnFirst ? 'player' : 'enemy';
+  } else {
+    state.turn = 'player';
+  }
+
   state.gameOver = false;
   state.isAnimating = false;
   state.selected = null;
-  state.turn = 'player';
   state.movesLeft = MAX_MOVES;
-  state.timer = TURN_SECONDS;
-  state.playerHp = MAX_HP;
-  state.enemyHp = MAX_HP;
+  state.timer = state.turnSeconds;
+  state.playerHp = state.maxHp;
+  state.enemyHp = state.maxHp;
   state.playerFruits = 0;
   state.enemyFruits = 0;
   state.stats = { turns: 1, playerSkills: 0, playerEvolves: 0, totalPlayerFruits: 0 };
@@ -4707,10 +5255,27 @@ function startNewGame() {
   state.playerPets = state.playerTeamIds.map(createPetRuntime);
   state.enemyPets = state.enemyTeamIds.map(createPetRuntime);
 
+  const nameL = document.getElementById('player-name-left');
+  const nameR = document.getElementById('player-name-right');
+  if (nameL && nameR) {
+    if (isPvp) {
+      nameL.textContent = NetRoom.isHost ? '我方(房主)' : '我方(访客)';
+      nameR.textContent = NetRoom.isHost ? '好友(访客)' : '好友(房主)';
+    } else {
+      nameL.textContent = 'Player1';
+      nameR.textContent = 'Player2';
+    }
+  }
+  const pillR = document.querySelector('#card-enemy .turn-pill');
+  if (pillR) pillR.textContent = isPvp ? '⚔️ 好友行动' : '🤖 敌方行动';
+
   closeAllModals();
   initBoardNoMatches();
   renderAll(true);
-  showBanner('⚔️ 我方回合！', 'linear-gradient(180deg, #51cf66, #2f9e44)');
+  showBanner(
+    state.turn === 'player' ? '⚔️ 我方先手回合！' : (isPvp ? '⚔️ 好友先手回合...' : '🤖 敌方回合...'),
+    state.turn === 'player' ? 'linear-gradient(180deg, #51cf66, #2f9e44)' : 'linear-gradient(180deg, #ff6b6b, #e03131)'
+  );
   startTurnTimer();
 }
 
@@ -4765,7 +5330,7 @@ function pickWeightedElement(board, r, c, candidates, elemCounts, totalElems) {
     return w;
   });
 
-  let roll = Math.random() * totalWeight;
+  let roll = gameRand() * totalWeight;
   for (let i = 0; i < candidates.length; i++) {
     roll -= weights[i];
     if (roll <= 0) return candidates[i];
@@ -4778,17 +5343,18 @@ function pickRefillType(board, r, c, comboDepth, currentFruits, elemCounts, tota
   if (currentFruits < MAX_BOARD_FRUITS) {
     const idx = Math.min(currentFruits, BOARD_BALANCE.fruitChanceByCount.length - 1);
     const fruitChance = BOARD_BALANCE.fruitChanceByCount[idx];
-    if (Math.random() < fruitChance && !createsMatchAt(board, r, c, 'fruit')) {
+    if (gameRand() < fruitChance && !createsMatchAt(board, r, c, 'fruit')) {
       return 'fruit';
     }
   }
 
-  // 2. 连消阻尼筛选：优先挑选不会立刻形成三消的安全元素
+  // 2. 连消阻尼筛选（支持房主切换「平衡控连消」或「狂欢爽消」模式）
   const safeTypes = ELEMENT_KEYS.filter(t => !createsMatchAt(board, r, c, t));
-  const depthIdx = Math.min(Math.max(0, comboDepth - 1), BOARD_BALANCE.antiMatchByCombo.length - 1);
-  const antiMatchProb = BOARD_BALANCE.antiMatchByCombo[depthIdx];
+  const curve = state.cascadeMode === 'party' ? [0.22, 0.50, 0.85] : BOARD_BALANCE.antiMatchByCombo;
+  const depthIdx = Math.min(Math.max(0, comboDepth - 1), curve.length - 1);
+  const antiMatchProb = curve[depthIdx];
 
-  const pool = (safeTypes.length > 0 && Math.random() < antiMatchProb)
+  const pool = (safeTypes.length > 0 && gameRand() < antiMatchProb)
     ? safeTypes
     : ELEMENT_KEYS;
 
@@ -4838,11 +5404,11 @@ function initBoardNoMatches() {
     }
 
     // 开局随机生成 1 ~ 3 颗草莓果实，且无直接三消
-    const targetFruits = 1 + Math.floor(Math.random() * 3);
+    const targetFruits = 1 + Math.floor(gameRand() * 3);
     const coords = [];
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) coords.push({ r, c });
     for (let i = coords.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
+      const j = Math.floor(gameRand() * (i + 1));
       [coords[i], coords[j]] = [coords[j], coords[i]];
     }
     let placed = 0;
@@ -4866,20 +5432,26 @@ function renderAll(forceRebuildPets = false) {
 }
 
 function renderTimer() {
+  if (state.turnSeconds <= 0) {
+    DOM.timerVal.textContent = '∞';
+    DOM.timerVal.classList.remove('urgent');
+    return;
+  }
   DOM.timerVal.textContent = state.timer;
   DOM.timerVal.classList.toggle('urgent', state.timer <= 10);
 }
 
 function renderHUD() {
-  const pPct = Math.max(0, (state.playerHp / MAX_HP) * 100) + '%';
-  const ePct = Math.max(0, (state.enemyHp / MAX_HP) * 100) + '%';
+  const maxHp = state.maxHp || MAX_HP;
+  const pPct = Math.max(0, (state.playerHp / maxHp) * 100) + '%';
+  const ePct = Math.max(0, (state.enemyHp / maxHp) * 100) + '%';
   DOM.hpFillPlayer.style.width = pPct;
   DOM.hpTrailPlayer.style.width = pPct;
-  DOM.hpTextPlayer.textContent = `${state.playerHp}/${MAX_HP}`;
+  DOM.hpTextPlayer.textContent = `${state.playerHp}/${maxHp}`;
 
   DOM.hpFillEnemy.style.width = ePct;
   DOM.hpTrailEnemy.style.width = ePct;
-  DOM.hpTextEnemy.textContent = `${state.enemyHp}/${MAX_HP}`;
+  DOM.hpTextEnemy.textContent = `${state.enemyHp}/${maxHp}`;
 
   const updateFruitUI = (countEl, fillEl, pillEl, count) => {
     const pct = Math.min(100, (count / MAX_PLAYER_FRUITS) * 100);
@@ -5156,6 +5728,9 @@ function selectTile(r, c) {
     if (el) el.classList.add('selected');
   }
   SoundFX.select();
+  if (state.mode === 'pvp' && state.turn === 'player') {
+    NetRoom.send({ type: 'HINT_SELECT', r, c });
+  }
 }
 
 function clearSelectedTile() {
@@ -5166,11 +5741,33 @@ function clearSelectedTile() {
       if (el) el.classList.remove('selected');
     }
     state.selected = null;
+    if (state.mode === 'pvp' && state.turn === 'player') {
+      NetRoom.send({ type: 'HINT_CLEAR' });
+    }
+  }
+}
+
+let remoteHintTileId = null;
+function showRemoteHint(r, c) {
+  clearRemoteHint();
+  const tile = state.board[r]?.[c];
+  if (!tile) return;
+  const el = document.getElementById(`tile-${tile.id}`);
+  if (el) {
+    el.classList.add('ai-hint');
+    remoteHintTileId = tile.id;
+  }
+}
+function clearRemoteHint() {
+  if (remoteHintTileId !== null) {
+    const el = document.getElementById(`tile-${remoteHintTileId}`);
+    if (el) el.classList.remove('ai-hint');
+    remoteHintTileId = null;
   }
 }
 
 // ==================== 9. 宠物进化系统（消耗 3 果实 + 1 行动点） ====================
-async function evolvePet(side, petIdx) {
+async function evolvePet(side, petIdx, fromRemote = false) {
   if (state.isAnimating || state.gameOver || state.turn !== side) return;
   const sid = state.sessionId;
   const isPlayer = side === 'player';
@@ -5180,8 +5777,13 @@ async function evolvePet(side, petIdx) {
 
   if (!pet || pet.evolved || fruits < pet.evolveCost || state.movesLeft <= 0) return;
 
+  if (state.mode === 'pvp' && isPlayer && !fromRemote) {
+    NetRoom.send({ type: 'ACTION_EVOLVE', petIdx });
+  }
+
   closeAllModals();
   clearSelectedTile();
+  clearRemoteHint();
   state.isAnimating = true;
 
   if (isPlayer) {
@@ -5214,13 +5816,18 @@ async function evolvePet(side, petIdx) {
   state.isAnimating = false;
 
   if (state.movesLeft <= 0) await switchTurn();
-  else if (state.turn === 'enemy') runEnemyAI();
+  else if (state.turn === 'enemy' && state.mode === 'ai') runEnemyAI();
+  else drainRemoteActionQueue();
 }
 
 // ==================== 10. 核心移动、果实收集（满5溢出回血+5）与连消结算 ====================
-async function executeMove(r1, c1, r2, c2) {
+async function executeMove(r1, c1, r2, c2, fromRemote = false) {
   if (state.isAnimating || state.gameOver) return;
+  if (state.mode === 'pvp' && state.turn === 'player' && !fromRemote) {
+    NetRoom.send({ type: 'ACTION_MOVE', r1, c1, r2, c2 });
+  }
   const sid = state.sessionId;
+  clearRemoteHint();
   state.isAnimating = true;
 
   const t1 = state.board[r1][c1];
@@ -5250,7 +5857,8 @@ async function executeMove(r1, c1, r2, c2) {
 
   renderPets();
   if (state.movesLeft <= 0) await switchTurn();
-  else if (state.turn === 'enemy') runEnemyAI();
+  else if (state.turn === 'enemy' && state.mode === 'ai') runEnemyAI();
+  else drainRemoteActionQueue();
 }
 
 async function resolveCascades(initialMatchInfo = null, sid = state.sessionId) {
@@ -5569,7 +6177,7 @@ async function castPetSkill(side, petIdx, sid = state.sessionId) {
       const allCols = Array.from({ length: COLS }, (_, idx) => idx);
       const colsToBlast = [];
       for (let i = 0; i < colCount && allCols.length > 0; i++) {
-        const pick = Math.floor(Math.random() * allCols.length);
+        const pick = Math.floor(gameRand() * allCols.length);
         colsToBlast.push(allCols.splice(pick, 1)[0]);
       }
 
@@ -5600,8 +6208,8 @@ async function castPetSkill(side, petIdx, sid = state.sessionId) {
     case 'damage_and_blast_area': {
       const areaRows = Math.min(ROWS, evo ? (sk.evoAreaRows ?? 3) : (sk.areaRows ?? 2));
       const areaCols = Math.min(COLS, evo ? (sk.evoAreaCols ?? 2) : (sk.areaCols ?? 2));
-      const r0 = Math.floor(Math.random() * (ROWS - areaRows + 1));
-      const c0 = Math.floor(Math.random() * (COLS - areaCols + 1));
+      const r0 = Math.floor(gameRand() * (ROWS - areaRows + 1));
+      const c0 = Math.floor(gameRand() * (COLS - areaCols + 1));
       const cells = [];
       for (let dr = 0; dr < areaRows; dr++) {
         for (let dc = 0; dc < areaCols; dc++) cells.push({ r: r0 + dr, c: c0 + dc });
@@ -5629,7 +6237,7 @@ async function castPetSkill(side, petIdx, sid = state.sessionId) {
 
     case 'damage_and_drain': {
       if (oppPets.length === 0) break;
-      const drainCap = evo ? (sk.evoDrain ?? 3) : (sk.drain ?? 2);
+      const drainCap = evo ? (sk.evoDrain ?? 2) : (sk.drain ?? 1);
       // 动态遍历寻找敌方最高能量宠物，兼容任意阵容人数（1v1 / 2v2 / 3v3）
       let drainIdx = 0;
       for (let i = 1; i < oppPets.length; i++) {
@@ -5638,20 +6246,29 @@ async function castPetSkill(side, petIdx, sid = state.sessionId) {
       const stolen = Math.min(drainCap, oppPets[drainIdx].energy);
       if (stolen > 0) {
         oppPets[drainIdx].energy -= stolen;
-        const allyIdx = myPets.length > 1 ? ((petIdx + 1) % myPets.length) : petIdx;
+        // 支持 V0.47 吸取能量转移给自己（target === 'self'）或队友
+        const recvIdx = sk.target === 'self'
+          ? petIdx
+          : (myPets.length > 1 ? ((petIdx + 1) % myPets.length) : petIdx);
         const fromEl = document.getElementById(`pet-${isPlayer ? 'enemy' : 'player'}-${drainIdx}`);
-        const toEl = document.getElementById(`pet-${side}-${allyIdx}`);
+        const toEl = document.getElementById(`pet-${side}-${recvIdx}`);
         if (fromEl && toEl) {
-          FXCanvas.spawnOrb(fromEl.getBoundingClientRect(), toEl.getBoundingClientRect(), '#b197fc', 10);
           const fRect = fromEl.getBoundingClientRect();
+          const tRect = toEl.getBoundingClientRect();
+          FXCanvas.spawnOrb(fRect, tRect, '#b197fc', 10);
           spawnFloatText(fRect.left + fRect.width / 2, fRect.top + 16, `-${stolen}⚡`, '#d0bfff');
+          setTimeout(() => {
+            if (!isStaleSession(sid)) {
+              spawnFloatText(tRect.left + tRect.width / 2, tRect.top + 12, `+${stolen}⚡`, '#e5dbff');
+            }
+          }, 260);
         }
         await wait(320);
         if (isStaleSession(sid)) return;
-        myPets[allyIdx].energy += stolen;
+        myPets[recvIdx].energy += stolen;
         renderPets();
-        if (myPets[allyIdx].energy >= myPets[allyIdx].maxEnergy) {
-          await castPetSkill(side, allyIdx, sid);
+        if (myPets[recvIdx].energy >= myPets[recvIdx].maxEnergy) {
+          await castPetSkill(side, recvIdx, sid);
         }
       }
       break;
@@ -5686,8 +6303,8 @@ async function applyDirectHeal(side, healAmount) {
   const isPlayer = side === 'player';
   const selfCard = isPlayer ? DOM.cardPlayer : DOM.cardEnemy;
 
-  if (isPlayer) state.playerHp = Math.min(MAX_HP, state.playerHp + healAmount);
-  else state.enemyHp = Math.min(MAX_HP, state.enemyHp + healAmount);
+  if (isPlayer) state.playerHp = Math.min(state.maxHp, state.playerHp + healAmount);
+  else state.enemyHp = Math.min(state.maxHp, state.enemyHp + healAmount);
 
   const rect = selfCard.getBoundingClientRect();
   FXCanvas.spawnBurst(rect, '#69db7c', 10);
@@ -5709,7 +6326,7 @@ async function convertRandomTiles(targetType, count, avoidFruit = true, sid = st
 
   SoundFX.convert();
   for (let i = 0; i < count && candidates.length > 0; i++) {
-    const pickIdx = Math.floor(Math.random() * candidates.length);
+    const pickIdx = Math.floor(gameRand() * candidates.length);
     const tile = candidates.splice(pickIdx, 1)[0];
     tile.type = targetType;
 
@@ -5732,21 +6349,23 @@ function checkWinCondition() {
   else if (state.playerHp <= 0) endGame(false);
 }
 
-// ==================== 12. 回合切换与 50 秒倒计时 ====================
+// ==================== 12. 回合切换与倒计时 ====================
 function startTurnTimer() {
   clearInterval(state.timerHandle);
   const sid = state.sessionId;
-  state.timer = TURN_SECONDS;
+  state.timer = state.turnSeconds;
   renderTimer();
+  if (state.turnSeconds <= 0) return; // 不限时模式
   state.timerHandle = setInterval(() => {
     if (isStaleSession(sid)) { clearInterval(state.timerHandle); return; }
-    const pauseOpen = document.getElementById('modal-pause')?.classList.contains('open');
+    const pauseOpen = state.mode === 'ai' && document.getElementById('modal-pause')?.classList.contains('open');
     if (state.isAnimating || document.hidden || pauseOpen) return;
     state.timer--;
     renderTimer();
     if (state.timer <= 0) {
       clearInterval(state.timerHandle);
       if (state.turn === 'player') {
+        if (state.mode === 'pvp') NetRoom.send({ type: 'ACTION_TIMEOUT' });
         showBanner('时间到！自动切换回合', 'linear-gradient(180deg, #ffa94d, #e8590c)', 850);
         switchTurn();
       }
@@ -5759,27 +6378,30 @@ async function switchTurn() {
   const sid = state.sessionId;
   clearInterval(state.timerHandle);
   clearSelectedTile();
+  clearRemoteHint();
 
   state.turn = state.turn === 'player' ? 'enemy' : 'player';
   if (state.turn === 'player') state.stats.turns += 1;
 
   state.movesLeft = MAX_MOVES;
-  state.timer = TURN_SECONDS;
+  state.timer = state.turnSeconds;
   renderHUD();
   renderMoves();
   renderPets();
 
+  const enemyLabel = state.mode === 'pvp' ? '⚔️ 好友回合...' : '🤖 敌方回合...';
   showBanner(
-    state.turn === 'player' ? '⚔️ 我方回合！' : '🤖 敌方回合...',
+    state.turn === 'player' ? '⚔️ 我方回合！' : enemyLabel,
     state.turn === 'player' ? 'linear-gradient(180deg, #51cf66, #2f9e44)' : 'linear-gradient(180deg, #ff6b6b, #e03131)',
     900
   );
 
-  await wait(580);
+  await wait(520);
   if (isStaleSession(sid)) return;
 
   startTurnTimer();
-  if (state.turn === 'enemy') runEnemyAI();
+  if (state.turn === 'enemy' && state.mode === 'ai') runEnemyAI();
+  else drainRemoteActionQueue();
 }
 
 // ==================== 13. 智能人机 AI ====================
@@ -5972,31 +6594,55 @@ function endGame(playerWon) {
   if (playerWon) SoundFX.win();
   else SoundFX.lose();
 
+  const isPvp = state.mode === 'pvp';
   document.getElementById('result-title').textContent = playerWon ? '🏆 对战胜利！' : '💔 对战失败...';
-  document.getElementById('result-subtitle').textContent = playerWon
-    ? '恭喜击败人机对手，你的策略与进化连携大获全胜！'
-    : '差一点就赢了！合理收集果实触发进化与满溢回血吧！';
+  document.getElementById('result-subtitle').textContent = isPvp
+    ? (playerWon ? '漂亮！你赢得了这场好友对决！' : '惜败一筹，点击「再来一局」立刻复仇！')
+    : (playerWon ? '恭喜击败人机对手，你的策略与进化连携大获全胜！' : '差一点就赢了！合理收集果实触发进化与满溢回血吧！');
   document.getElementById('stat-turns').textContent = state.stats.turns;
   document.getElementById('stat-skills').textContent = state.stats.playerSkills;
   document.getElementById('stat-evolves').textContent = state.stats.playerEvolves;
   document.getElementById('stat-fruits').textContent = state.stats.totalPlayerFruits;
 
+  const btnAgain = document.getElementById('btn-play-again');
+  const btnTeam = document.getElementById('btn-result-team');
+  const btnLobby = document.getElementById('btn-result-lobby');
+  if (isPvp) {
+    NetRoom.localRematch = false;
+    NetRoom.peerRematch = false;
+    btnAgain.textContent = '🔄 再来一局';
+    btnAgain.disabled = false;
+    btnTeam.style.display = 'none';
+    btnLobby.style.display = '';
+  } else {
+    btnAgain.textContent = '再来一局';
+    btnAgain.disabled = false;
+    btnTeam.style.display = '';
+    btnLobby.style.display = 'none';
+  }
+
   document.getElementById('modal-result').classList.add('open');
 }
 
 let editingSide = 'player';
+let teamModalContext = 'home'; // 'home' | 'battle' | 'lobby'
 let tempPlayerTeam = [...state.playerTeamIds];
 let tempEnemyTeam = [...state.enemyTeamIds];
 
-function openTeamModal() {
+function openTeamModal(context = null) {
+  teamModalContext = context || (state.currentScreen === 'home' ? 'home' : 'battle');
   tempPlayerTeam = [...state.playerTeamIds];
   tempEnemyTeam = [...state.enemyTeamIds];
   editingSide = 'player';
+  const tabsEl = document.querySelector('#modal-team .team-tabs');
+  if (tabsEl) tabsEl.style.display = teamModalContext === 'lobby' ? 'none' : 'flex';
   updateTeamTabsUI();
   renderTeamModalList();
   const confirmBtn = document.getElementById('btn-confirm-team');
   if (confirmBtn) {
-    confirmBtn.textContent = state.currentScreen === 'home' ? '保存出战阵容' : '保存双方阵容并重新开战';
+    confirmBtn.textContent = teamModalContext === 'lobby'
+      ? '确认盲选阵容并返回备战室'
+      : (teamModalContext === 'home' ? '保存出战阵容' : '保存双方阵容并重新开战');
   }
   document.getElementById('modal-team').classList.add('open');
 }
@@ -6103,21 +6749,514 @@ document.getElementById('btn-rescan-assets').onclick = async () => {
   showBanner('🔄 已重新加载素材清单！', 'linear-gradient(180deg, #4dabf7, #1c7ed6)', 950);
 };
 
+// ==================== 14.8 自定义房间 P2P 联机与双人备战室引擎 (V0.46) ====================
+const remoteActionQueue = [];
+
+function drainRemoteActionQueue() {
+  if (state.mode !== 'pvp' || state.isAnimating || state.gameOver || remoteActionQueue.length === 0) return;
+  const act = remoteActionQueue.shift();
+  if (!act) return;
+  if (act.type === 'ACTION_MOVE') {
+    if (state.turn === 'enemy') executeMove(act.r1, act.c1, act.r2, act.c2, true);
+  } else if (act.type === 'ACTION_EVOLVE') {
+    if (state.turn === 'enemy') evolvePet('enemy', act.petIdx, true);
+  } else if (act.type === 'ACTION_TIMEOUT') {
+    if (state.turn === 'enemy') switchTurn();
+  }
+}
+
+function showEmoteBubble(side, text) {
+  const el = document.createElement('div');
+  el.className = `emote-bubble ${side === 'player' ? 'left' : 'right'}`;
+  el.textContent = text;
+  DOM.fxDomLayer.appendChild(el);
+  SoundFX.select();
+  setTimeout(() => el.remove(), 2150);
+}
+
+const NetRoom = {
+  PREFIX: 'petgame-v47-',
+  ICE_SERVERS: [
+    { urls: 'stun:stun.miwifi.com:3478' },
+    { urls: 'stun:stun.qq.com:3478' },
+    { urls: 'stun:stun.l.google.com:19302' },
+    { urls: 'stun:stun1.l.google.com:19302' }
+  ],
+  active: false,
+  isHost: false,
+  code: '',
+  transport: 'none', // 'peerjs' | 'broadcast'
+  peer: null,
+  conn: null,
+  bc: null,
+  bcClientId: Math.random().toString(36).slice(2, 10),
+  connected: false,
+  guestReady: false,
+  peerTeam: ['pyrofox', 'umbracat'],
+  localRematch: false,
+  peerRematch: false,
+  matchCount: 0,
+  rules: { maxHp: 100, turnSeconds: 50, cascadeMode: 'balanced' },
+
+  generateCode() {
+    return String(100000 + Math.floor(Math.random() * 900000));
+  },
+
+  setEntryStatus(msg, cls = '') {
+    const el = document.getElementById('room-entry-status');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'room-status-hint' + (cls ? ' ' + cls : '');
+  },
+
+  cleanupTransports() {
+    if (this.conn) { try { this.conn.close(); } catch (_) {} this.conn = null; }
+    if (this.peer) { try { this.peer.destroy(); } catch (_) {} this.peer = null; }
+    if (this.bc) { try { this.bc.close(); } catch (_) {} this.bc = null; }
+    this.transport = 'none';
+    this.connected = false;
+  },
+
+  leaveRoom(silent = false) {
+    if (this.connected) {
+      this.send({ type: 'PEER_LEFT' });
+    }
+    this.cleanupTransports();
+    this.active = false;
+    this.isHost = false;
+    this.code = '';
+    this.guestReady = false;
+    this.localRematch = false;
+    this.peerRematch = false;
+    remoteActionQueue.length = 0;
+    document.getElementById('modal-room-lobby')?.classList.remove('open');
+    if (!silent) {
+      showBanner('🚪 已离开房间', 'linear-gradient(180deg, #868e96, #495057)', 850);
+    }
+  },
+
+  send(msg) {
+    if (!this.active) return;
+    if (this.transport === 'peerjs' && this.conn && this.conn.open) {
+      try { this.conn.send(msg); } catch (_) {}
+    } else if (this.transport === 'broadcast' && this.bc) {
+      try { this.bc.postMessage({ from: this.bcClientId, payload: msg }); } catch (_) {}
+    }
+  },
+
+  createRoom() {
+    this.cleanupTransports();
+    this.active = true;
+    this.isHost = true;
+    this.code = this.generateCode();
+    this.guestReady = false;
+    this.localRematch = false;
+    this.peerRematch = false;
+    this.matchCount = 0;
+    this.rules = { maxHp: 100, turnSeconds: 50, cascadeMode: 'balanced' };
+
+    closeAllModals();
+    this.renderLobby('⏳ 正在开启房间通道...');
+    document.getElementById('modal-room-lobby').classList.add('open');
+
+    // 1. 同时开启同浏览器本地通道（方便本机双标签页秒连测试）
+    if (typeof BroadcastChannel !== 'undefined') {
+      this.bc = new BroadcastChannel(this.PREFIX + this.code);
+      this.bc.onmessage = (ev) => {
+        const d = ev.data;
+        if (!d || d.from === this.bcClientId) return;
+        if (d.payload?.type === 'BC_PING' && !this.connected) {
+          this.transport = 'broadcast';
+          this.connected = true;
+          this.send({ type: 'BC_PONG', rules: this.rules });
+          this.onPeerConnected('📡 本地直连成功');
+          return;
+        }
+        if (this.transport === 'broadcast') this.handleMessage(d.payload);
+      };
+    }
+
+    // 2. 启动 PeerJS 云端信令实现跨手机 WebRTC 直连
+    if (typeof Peer === 'undefined') {
+      this.renderLobby('📡 仅本地双窗模式（未联网加载 PeerJS）');
+      return;
+    }
+
+    try {
+      const peerId = this.PREFIX + this.code;
+      this.peer = new Peer(peerId, { config: { iceServers: this.ICE_SERVERS } });
+      this.peer.on('open', () => {
+        if (!this.active) return;
+        this.renderLobby('🌐 房间已开启 · 等待好友输入邀请码');
+      });
+      this.peer.on('connection', (conn) => {
+        if (!this.active) { conn.close(); return; }
+        if (this.connected && this.conn && this.conn.open) {
+          conn.on('open', () => {
+            conn.send({ type: 'ROOM_FULL' });
+            setTimeout(() => conn.close(), 150);
+          });
+          return;
+        }
+        this.conn = conn;
+        this.transport = 'peerjs';
+        this.bindPeerConn(conn);
+      });
+      this.peer.on('error', (err) => {
+        if (!this.active) return;
+        if (err.type === 'unavailable-id') {
+          // 6 位码冲突极小概率：自动重新生成一次
+          this.createRoom();
+        } else {
+          this.renderLobby('📡 本地可用（云端信令暂不可达）');
+        }
+      });
+    } catch (e) {
+      this.renderLobby('📡 本地双窗模式就绪');
+    }
+  },
+
+  joinRoom(rawCode) {
+    const code = String(rawCode || '').replace(/\D/g, '').slice(0, 6);
+    if (code.length !== 6) {
+      this.setEntryStatus('请输入完整的 6 位数字邀请码！', 'err');
+      return;
+    }
+    this.cleanupTransports();
+    this.active = true;
+    this.isHost = false;
+    this.code = code;
+    this.guestReady = false;
+    this.localRematch = false;
+    this.peerRematch = false;
+    this.setEntryStatus('⏳ 正在连接房间 ' + code + ' ...');
+
+    // 先尝试 260ms 本地 BroadcastChannel 握手（同浏览器双标签页毫秒级直连）
+    let resolvedLocal = false;
+    if (typeof BroadcastChannel !== 'undefined') {
+      this.bc = new BroadcastChannel(this.PREFIX + code);
+      this.bc.onmessage = (ev) => {
+        const d = ev.data;
+        if (!d || d.from === this.bcClientId) return;
+        if (d.payload?.type === 'BC_PONG' && !this.connected) {
+          resolvedLocal = true;
+          this.transport = 'broadcast';
+          this.connected = true;
+          if (d.payload.rules) this.rules = { ...this.rules, ...d.payload.rules };
+          this.send({ type: 'HELLO', team: state.playerTeamIds });
+          closeAllModals();
+          this.onPeerConnected('📡 已连入房主（本地直连）');
+          document.getElementById('modal-room-lobby').classList.add('open');
+          return;
+        }
+        if (this.transport === 'broadcast') this.handleMessage(d.payload);
+      };
+      this.bc.postMessage({ from: this.bcClientId, payload: { type: 'BC_PING' } });
+    }
+
+    setTimeout(() => {
+      if (resolvedLocal || !this.active) return;
+      if (typeof Peer === 'undefined') {
+        this.setEntryStatus('❌ 未检测到网络信令（且本机未找到该本地房间）', 'err');
+        this.cleanupTransports();
+        this.active = false;
+        return;
+      }
+
+      try {
+        this.peer = new Peer({ config: { iceServers: this.ICE_SERVERS } });
+        let connectTimeout = setTimeout(() => {
+          if (!this.connected && this.active) {
+            this.setEntryStatus('❌ 连接超时：请检查 6 位邀请码是否正确或房主是否在线', 'err');
+            this.cleanupTransports();
+            this.active = false;
+          }
+        }, 12000);
+
+        this.peer.on('open', () => {
+          if (!this.active) return;
+          const conn = this.peer.connect(this.PREFIX + code, { reliable: true });
+          this.conn = conn;
+          this.transport = 'peerjs';
+          this.bindPeerConn(conn, () => {
+            clearTimeout(connectTimeout);
+            this.send({ type: 'HELLO', team: state.playerTeamIds });
+            closeAllModals();
+            document.getElementById('modal-room-lobby').classList.add('open');
+          });
+        });
+        this.peer.on('error', (err) => {
+          clearTimeout(connectTimeout);
+          if (!this.active) return;
+          const msg = err.type === 'peer-unavailable'
+            ? '❌ 未找到该房间号，请确认好友已创建房间'
+            : '❌ 连接失败，请稍后重试';
+          this.setEntryStatus(msg, 'err');
+          this.cleanupTransports();
+          this.active = false;
+        });
+      } catch (e) {
+        this.setEntryStatus('❌ 无法初始化联机连接', 'err');
+        this.cleanupTransports();
+        this.active = false;
+      }
+    }, 260);
+  },
+
+  bindPeerConn(conn, onOpenExtra = null) {
+    conn.on('open', () => {
+      if (!this.active) return;
+      this.connected = true;
+      if (this.isHost) {
+        this.send({ type: 'HOST_WELCOME', rules: this.rules });
+      }
+      this.onPeerConnected('🌐 好友已实时直连');
+      if (onOpenExtra) onOpenExtra();
+    });
+    conn.on('data', (data) => this.handleMessage(data));
+    conn.on('close', () => this.onPeerDisconnected());
+    conn.on('error', () => this.onPeerDisconnected());
+  },
+
+  onPeerConnected(label) {
+    SoundFX.bonusMove();
+    this.renderLobby(label);
+    showBanner(this.isHost ? '🎉 好友已加入房间！' : '🎉 成功加入好友房间！', 'linear-gradient(180deg, #51cf66, #2f9e44)', 1000);
+  },
+
+  onPeerDisconnected() {
+    if (!this.active) return;
+    const wasInBattle = state.currentScreen === 'battle' && state.mode === 'pvp';
+    this.connected = false;
+    this.guestReady = false;
+    this.localRematch = false;
+    this.peerRematch = false;
+    if (this.isHost) {
+      if (this.conn) { try { this.conn.close(); } catch (_) {} this.conn = null; }
+      if (wasInBattle) {
+        returnToHome(true);
+        document.getElementById('modal-room-lobby').classList.add('open');
+      }
+      this.renderLobby('⏳ 好友已离开 · 等待重新加入');
+      showBanner('⚠️ 好友已断开连接', 'linear-gradient(180deg, #ffa94d, #e8590c)', 1200);
+    } else {
+      this.cleanupTransports();
+      this.active = false;
+      if (wasInBattle) returnToHome(true);
+      closeAllModals();
+      showBanner('⚠️ 房主已关闭房间或断开连接', 'linear-gradient(180deg, #ff6b6b, #e03131)', 1400);
+    }
+  },
+
+  handleMessage(msg) {
+    if (!msg || !msg.type) return;
+    switch (msg.type) {
+      case 'ROOM_FULL':
+        this.setEntryStatus('❌ 该房间已满（2/2）', 'err');
+        this.cleanupTransports();
+        this.active = false;
+        break;
+      case 'HOST_WELCOME':
+        if (msg.rules) this.rules = { ...this.rules, ...msg.rules };
+        this.renderLobby('🌐 已连入好友房间');
+        break;
+      case 'HELLO':
+      case 'TEAM_SYNC':
+        if (Array.isArray(msg.team) && msg.team.length === 2) {
+          this.peerTeam = [...msg.team];
+        }
+        this.renderLobby();
+        break;
+      case 'SET_READY':
+        this.guestReady = !!msg.ready;
+        SoundFX.select();
+        this.renderLobby();
+        break;
+      case 'RULES_UPDATE':
+        if (msg.rules) {
+          this.rules = { ...this.rules, ...msg.rules };
+          this.renderLobby();
+        }
+        break;
+      case 'START_MATCH': {
+        this.localRematch = false;
+        this.peerRematch = false;
+        const myTeam = this.isHost ? msg.hostTeam : msg.guestTeam;
+        const oppTeam = this.isHost ? msg.guestTeam : msg.hostTeam;
+        const myTurnFirst = this.isHost ? (msg.firstTurn === 'host') : (msg.firstTurn === 'guest');
+        enterBattle({
+          mode: 'pvp',
+          seed: msg.seed,
+          rules: msg.rules,
+          myTeam,
+          oppTeam,
+          myTurnFirst
+        });
+        break;
+      }
+      case 'ACTION_MOVE':
+      case 'ACTION_EVOLVE':
+      case 'ACTION_TIMEOUT':
+        if (state.currentScreen === 'battle' && state.mode === 'pvp') {
+          remoteActionQueue.push(msg);
+          drainRemoteActionQueue();
+        }
+        break;
+      case 'HINT_SELECT':
+        if (state.currentScreen === 'battle' && state.mode === 'pvp' && state.turn === 'enemy') {
+          showRemoteHint(msg.r, msg.c);
+        }
+        break;
+      case 'HINT_CLEAR':
+        clearRemoteHint();
+        break;
+      case 'EMOTE':
+        if (state.currentScreen === 'battle' && state.mode === 'pvp' && msg.text) {
+          showEmoteBubble('enemy', msg.text);
+        }
+        break;
+      case 'REMATCH_REQ':
+        this.peerRematch = true;
+        if (this.localRematch) {
+          if (this.isHost) this.launchMatch();
+        } else {
+          showBanner('🔥 好友邀请再来一局！', 'linear-gradient(180deg, #ffa94d, #e8590c)', 1400);
+          const btn = document.getElementById('btn-play-again');
+          if (btn && state.mode === 'pvp') btn.textContent = '🔥 同意好友再来一局！';
+        }
+        break;
+      case 'RETURN_LOBBY':
+        this.returnToLobbyLocal();
+        showBanner('🏠 已返回双人备战室', 'linear-gradient(180deg, #4dabf7, #1c7ed6)', 900);
+        break;
+      case 'PEER_LEFT':
+        this.onPeerDisconnected();
+        break;
+    }
+  },
+
+  launchMatch() {
+    if (!this.isHost || !this.connected) return;
+    this.matchCount += 1;
+    const seed = ((Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0) || 1234567;
+    const firstTurn = (this.matchCount % 2 === 1)
+      ? (Math.random() < 0.5 ? 'host' : 'guest')
+      : (this._lastFirstTurn === 'host' ? 'guest' : 'host');
+    this._lastFirstTurn = firstTurn;
+
+    const payload = {
+      type: 'START_MATCH',
+      seed,
+      firstTurn,
+      hostTeam: [...state.playerTeamIds],
+      guestTeam: [...this.peerTeam],
+      rules: { ...this.rules }
+    };
+    this.send(payload);
+    this.handleMessage(payload);
+  },
+
+  returnToLobbyLocal() {
+    this.guestReady = false;
+    this.localRematch = false;
+    this.peerRematch = false;
+    returnToHome(true);
+    this.renderLobby(this.connected ? '🌐 好友在线 · 可调整阵容或规则' : '⏳ 等待好友加入...');
+    document.getElementById('modal-room-lobby').classList.add('open');
+  },
+
+  renderLobby(customConnText = null) {
+    const digitsEl = document.getElementById('lobby-code-digits');
+    if (digitsEl) digitsEl.textContent = this.code ? this.code.split('').join(' ') : '------';
+
+    const pillEl = document.getElementById('lobby-conn-pill');
+    if (pillEl) {
+      if (customConnText) pillEl.textContent = customConnText;
+      else pillEl.textContent = this.connected ? '🌐 双方已连接' : '⏳ 等待好友输入邀请码...';
+      pillEl.classList.toggle('connected', this.connected);
+    }
+
+    const avSelf = document.getElementById('lobby-avatar-self');
+    const avPeer = document.getElementById('lobby-avatar-peer');
+    if (avSelf) avSelf.innerHTML = `<img src="${getAvatarArt('player')}" alt="我方">`;
+    if (avPeer) avPeer.innerHTML = `<img src="${getAvatarArt('enemy')}" alt="好友">`;
+
+    document.getElementById('lobby-role-self').textContent = this.isHost ? '👑 房主' : '🎮 访客';
+    document.getElementById('lobby-role-peer').textContent = this.connected
+      ? (this.isHost ? '🎮 好友已加入' : '👑 房主在线')
+      : '⏳ 等待加入';
+
+    const petsSelf = document.getElementById('lobby-pets-self');
+    if (petsSelf) {
+      petsSelf.innerHTML = state.playerTeamIds.map(id => {
+        const p = PET_POOL[id];
+        return `<div class="lobby-pet-mini"><img src="${getPetArt(id, false, false)}" alt="${p?.name || id}"></div>`;
+      }).join('');
+    }
+
+    const seatSelf = document.getElementById('lobby-seat-self');
+    const seatPeer = document.getElementById('lobby-seat-peer');
+    const stSelf = document.getElementById('lobby-status-self');
+    const stPeer = document.getElementById('lobby-status-peer');
+
+    if (this.isHost) {
+      seatSelf.classList.add('ready');
+      stSelf.textContent = '👑 房主已就位';
+      seatPeer.classList.toggle('ready', this.connected && this.guestReady);
+      stPeer.textContent = !this.connected ? '虚位以待...' : (this.guestReady ? '✅ 已准备' : '挑选中...');
+    } else {
+      seatSelf.classList.toggle('ready', this.guestReady);
+      stSelf.textContent = this.guestReady ? '✅ 已准备' : '待准备';
+      seatPeer.classList.toggle('ready', this.connected);
+      stPeer.textContent = this.connected ? '👑 等待房主开战' : '连接中...';
+    }
+
+    // 同步规则按钮状态（仅房主可修改，访客只读实时同步）
+    document.querySelectorAll('.lobby-rule-opts').forEach(group => {
+      const key = group.dataset.rule;
+      const curVal = String(this.rules[key]);
+      group.querySelectorAll('.rule-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.val === curVal);
+        btn.disabled = !this.isHost;
+      });
+    });
+
+    const actionBtn = document.getElementById('btn-lobby-action');
+    if (this.isHost) {
+      const canStart = this.connected && this.guestReady;
+      actionBtn.disabled = !canStart;
+      actionBtn.textContent = !this.connected
+        ? '⏳ 等待好友输入邀请码加入...'
+        : (this.guestReady ? '⚔️ 开始好友对决！' : '⏳ 等待好友点击「准备就绪」...');
+    } else {
+      actionBtn.disabled = !this.connected;
+      actionBtn.textContent = this.guestReady ? '🔄 取消准备' : '✅ 准备就绪';
+    }
+  }
+};
+
+function copyTextWithFallback(text, okMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      showBanner(okMsg, 'linear-gradient(180deg, #51cf66, #2f9e44)', 950);
+    }).catch(() => {
+      window.prompt('请手动复制以下内容：', text);
+    });
+  } else {
+    window.prompt('请手动复制以下内容：', text);
+  }
+}
+
 const COMING_SOON_INFO = {
   ranked: {
     icon: '🏆',
     title: '🏆 竞技匹配',
-    desc: '实时在线排位匹配、段位晋升与赛季奖励将在联网版本中开放，当前可先在「人机对决」中磨炼阵容与策略！'
+    desc: '实时在线排位匹配、段位晋升与赛季奖励将在联网版本中开放，当前可先体验「人机对决」或「自定义房间」好友对战！'
   },
   casual: {
     icon: '🎉',
     title: '🎉 娱乐匹配',
-    desc: '不计段位的轻松休闲匹配模式与特殊趣味规则正在开发中，敬请期待！'
-  },
-  custom: {
-    icon: '🏠',
-    title: '🏠 自定义房间',
-    desc: '支持创建房间号、自定义规则与邀请好友面对面对战，将在后续版本上线！'
+    desc: '不计段位的轻松休闲匹配模式正在开发中，现在也可以在「自定义房间」里开启「狂欢爽消」规则和朋友一起玩！'
   },
   tasks: {
     icon: '📋',
@@ -6147,6 +7286,16 @@ function openPlayModesModal() {
   document.getElementById('modal-play-modes').classList.add('open');
 }
 
+function openCustomRoomEntry(prefillCode = '') {
+  SoundFX.init();
+  SoundFX.select();
+  closeAllModals();
+  const inp = document.getElementById('input-room-code');
+  if (inp) inp.value = prefillCode;
+  NetRoom.setEntryStatus(prefillCode ? '✨ 已自动填入邀请码，点击下方「加入房间」即可入房！' : '', prefillCode ? 'ok' : '');
+  document.getElementById('modal-custom-entry').classList.add('open');
+}
+
 function syncSoundButtons() {
   ['btn-setting-sound', 'btn-pause-sound'].forEach(id => {
     const btn = document.getElementById(id);
@@ -6157,11 +7306,88 @@ function syncSoundButtons() {
   });
 }
 
-// 绑定主界面、暂停菜单与结算弹窗事件
+// 绑定主界面、自定义房间、备战室、战内表情、暂停菜单与结算弹窗事件
 document.getElementById('btn-open-modes').onclick = openPlayModesModal;
-document.getElementById('btn-mode-ai').onclick = enterBattle;
-document.getElementById('btn-result-home').onclick = returnToHome;
-document.getElementById('btn-home-quick-team').onclick = () => { SoundFX.select(); openTeamModal(); };
+document.getElementById('btn-mode-ai').onclick = () => enterBattle(null);
+document.getElementById('btn-mode-custom').onclick = () => openCustomRoomEntry();
+
+document.getElementById('btn-create-room').onclick = () => { SoundFX.select(); NetRoom.createRoom(); };
+document.getElementById('btn-join-room').onclick = () => {
+  SoundFX.select();
+  NetRoom.joinRoom(document.getElementById('input-room-code').value);
+};
+document.getElementById('input-room-code').addEventListener('input', (e) => {
+  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+});
+
+document.getElementById('btn-copy-code').onclick = () => {
+  SoundFX.select();
+  copyTextWithFallback(NetRoom.code, `📋 已复制邀请码：${NetRoom.code}`);
+};
+document.getElementById('btn-copy-link').onclick = () => {
+  SoundFX.select();
+  const baseUrl = location.href.split('?')[0].split('#')[0];
+  const shareUrl = `${baseUrl}?room=${NetRoom.code}`;
+  copyTextWithFallback(shareUrl, '🔗 已复制好友直达邀请链接！');
+};
+document.getElementById('btn-lobby-edit-team').onclick = () => {
+  SoundFX.select();
+  openTeamModal('lobby');
+};
+document.querySelectorAll('.lobby-rule-opts').forEach(group => {
+  const key = group.dataset.rule;
+  group.querySelectorAll('.rule-chip').forEach(btn => {
+    btn.onclick = () => {
+      if (!NetRoom.isHost) return;
+      SoundFX.select();
+      const raw = btn.dataset.val;
+      NetRoom.rules[key] = (key === 'cascadeMode') ? raw : Number(raw);
+      NetRoom.renderLobby();
+      NetRoom.send({ type: 'RULES_UPDATE', rules: NetRoom.rules });
+    };
+  });
+});
+document.getElementById('btn-lobby-action').onclick = () => {
+  SoundFX.select();
+  if (NetRoom.isHost) {
+    NetRoom.launchMatch();
+  } else {
+    NetRoom.guestReady = !NetRoom.guestReady;
+    NetRoom.send({ type: 'SET_READY', ready: NetRoom.guestReady });
+    NetRoom.renderLobby();
+  }
+};
+document.getElementById('btn-lobby-leave').onclick = () => NetRoom.leaveRoom();
+document.getElementById('btn-lobby-close').onclick = () => NetRoom.leaveRoom();
+
+// 战内快捷表情栏
+document.getElementById('btn-battle-emote').onclick = (e) => {
+  e.stopPropagation();
+  SoundFX.select();
+  document.getElementById('emote-picker-bar').classList.toggle('open');
+};
+document.querySelectorAll('.emote-opt-btn').forEach(btn => {
+  btn.onclick = (e) => {
+    e.stopPropagation();
+    const txt = btn.dataset.emote;
+    document.getElementById('emote-picker-bar').classList.remove('open');
+    showEmoteBubble('player', txt);
+    if (state.mode === 'pvp') NetRoom.send({ type: 'EMOTE', text: txt });
+  };
+});
+document.getElementById('battle-stage').addEventListener('click', () => {
+  document.getElementById('emote-picker-bar')?.classList.remove('open');
+});
+
+document.getElementById('btn-result-home').onclick = () => returnToHome(false);
+document.getElementById('btn-result-lobby').onclick = () => {
+  SoundFX.select();
+  if (state.mode === 'pvp' && NetRoom.active) {
+    NetRoom.send({ type: 'RETURN_LOBBY' });
+    NetRoom.returnToLobbyLocal();
+  }
+};
+document.getElementById('btn-home-quick-team').onclick = () => { SoundFX.select(); openTeamModal('home'); };
 document.getElementById('btn-home-rules').onclick = () => { SoundFX.select(); document.getElementById('modal-rules').classList.add('open'); };
 document.getElementById('btn-home-assets').onclick = () => { SoundFX.select(); renderAssetStatusModal(); document.getElementById('modal-assets').classList.add('open'); };
 document.getElementById('btn-home-settings').onclick = () => { SoundFX.select(); syncSoundButtons(); document.getElementById('modal-settings').classList.add('open'); };
@@ -6175,7 +7401,7 @@ document.getElementById('btn-pause-resume').onclick = () => {
   SoundFX.select();
   document.getElementById('modal-pause').classList.remove('open');
 };
-document.getElementById('btn-pause-home').onclick = returnToHome;
+document.getElementById('btn-pause-home').onclick = () => returnToHome(false);
 
 ['btn-setting-sound', 'btn-pause-sound'].forEach(id => {
   const btn = document.getElementById(id);
@@ -6203,18 +7429,47 @@ document.querySelectorAll('[data-soon]').forEach(btn => {
 
 document.getElementById('tab-player').onclick = () => { editingSide = 'player'; updateTeamTabsUI(); renderTeamModalList(); };
 document.getElementById('tab-enemy').onclick = () => { editingSide = 'enemy'; updateTeamTabsUI(); renderTeamModalList(); };
-document.getElementById('btn-play-again').onclick = startNewGame;
-document.getElementById('btn-result-team').onclick = () => { closeAllModals(); openTeamModal(); };
+document.getElementById('btn-play-again').onclick = () => {
+  if (state.mode === 'pvp') {
+    if (!NetRoom.connected) {
+      showBanner('⚠️ 好友已离线，无法再来一局', 'linear-gradient(180deg, #ff6b6b, #e03131)', 1000);
+      return;
+    }
+    SoundFX.select();
+    NetRoom.localRematch = true;
+    NetRoom.send({ type: 'REMATCH_REQ' });
+    const btn = document.getElementById('btn-play-again');
+    if (NetRoom.peerRematch) {
+      if (NetRoom.isHost) NetRoom.launchMatch();
+      else { btn.disabled = true; btn.textContent = '⏳ 正在开启新一局...'; }
+    } else {
+      btn.disabled = true;
+      btn.textContent = '⏳ 等待好友同意再来一局...';
+    }
+  } else {
+    startNewGame(null);
+  }
+};
+document.getElementById('btn-result-team').onclick = () => { closeAllModals(); openTeamModal('battle'); };
 document.getElementById('btn-confirm-team').onclick = () => {
   if (tempPlayerTeam.length === 2 && tempEnemyTeam.length === 2) {
     state.playerTeamIds = [...tempPlayerTeam];
-    state.enemyTeamIds = [...tempEnemyTeam];
-    if (state.currentScreen === 'home') {
+    if (teamModalContext !== 'lobby') {
+      state.enemyTeamIds = [...tempEnemyTeam];
+    }
+    if (teamModalContext === 'lobby') {
+      document.getElementById('modal-team').classList.remove('open');
+      if (!NetRoom.isHost) {
+        NetRoom.send({ type: 'TEAM_SYNC', team: state.playerTeamIds });
+      }
+      NetRoom.renderLobby();
+      showBanner('✅ 盲选阵容已保存！', 'linear-gradient(180deg, #51cf66, #2f9e44)', 900);
+    } else if (state.currentScreen === 'home') {
       closeAllModals();
       renderHomeShowcase();
       showBanner('✅ 出战阵容已更新！', 'linear-gradient(180deg, #51cf66, #2f9e44)', 900);
     } else {
-      startNewGame();
+      startNewGame(null);
     }
   }
 };
@@ -6238,10 +7493,17 @@ function bootGame() {
     renderHomeShowcase();
     syncSoundButtons();
     startBlinkLoop();
-    if (location.hash === '#battle') {
-      enterBattle();
+    const urlRoom = new URLSearchParams(location.search).get('room');
+    if (urlRoom && /^\d{6}$/.test(urlRoom)) {
+      openCustomRoomEntry(urlRoom);
+    } else if (location.hash === '#battle') {
+      enterBattle(null);
     } else if (location.hash === '#modes') {
       openPlayModesModal();
+    } else if (location.hash === '#custom') {
+      openCustomRoomEntry();
+    } else if (location.hash === '#lobby') {
+      NetRoom.createRoom();
     }
     // 异步校验外置资源可用性（零 404，仅校验清单中存在的文件）
     setTimeout(() => {
