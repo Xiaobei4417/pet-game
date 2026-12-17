@@ -6524,6 +6524,7 @@ const CloudSyncClient = {
   },
 
   isCloudBasePgConfigured() {
+    if (location.protocol === 'file:') return false; // 浏览器限制 file:// (Origin: null) 无法通过腾讯云 CORS 校验，自动回退本地模式
     const c = this._cfg();
     return c.mode === 'cloudbase_pg' && !!c.env && !!c.accessKey;
   },
@@ -6565,6 +6566,15 @@ const CloudSyncClient = {
           this.onlineVerified = false;
           this.lastError = 'NOT_INITIALIZED';
           return { ok: false, code: 'NOT_INITIALIZED', error: '腾讯云数据库尚未初始化，请在控制台 SQL 编辑器运行初始化脚本' };
+        }
+        if (/failed to fetch|networkerror|load failed|cors/i.test(msg)) {
+          this.onlineVerified = false;
+          this.lastError = 'CORS_OR_NETWORK';
+          return {
+            ok: false,
+            code: 'CORS_OR_NETWORK',
+            error: `连接腾讯云跨域受限：请在腾讯云「HTTP 网关 → 路由策略 → 跨域设置」添加域名 ${location.origin}（保存后 1~2 分钟生效）`
+          };
         }
         return { ok: false, code, error: msg };
       }
@@ -10359,10 +10369,12 @@ function renderAccountModal() {
   const authBanner = document.getElementById('acc-cloud-banner');
   const authBannerTxt = document.getElementById('acc-cloud-banner-text');
   if (authBanner && authBannerTxt) {
-    const isHealthy = cloudOn && (CloudSyncClient.onlineVerified || CloudSyncClient.lastError !== 'NOT_INITIALIZED');
+    const isHealthy = cloudOn && (CloudSyncClient.onlineVerified || !CloudSyncClient.lastError);
     authBanner.classList.toggle('online', isHealthy);
     if (isTcb) {
-      if (CloudSyncClient.lastError === 'NOT_INITIALIZED') {
+      if (CloudSyncClient.lastError === 'CORS_OR_NETWORK') {
+        authBannerTxt.textContent = `🔴 当前域名尚未加入腾讯云跨域白名单（请添加 ${location.origin}）`;
+      } else if (CloudSyncClient.lastError === 'NOT_INITIALIZED') {
         authBannerTxt.textContent = '🟠 腾讯云开发已连通，等待执行初始化 SQL 建表';
       } else if (CloudSyncClient.onlineVerified) {
         authBannerTxt.textContent = '🟢 腾讯云开发云端已连接（上海节点 · 跨设备实时同步）';
@@ -10372,7 +10384,9 @@ function renderAccountModal() {
     } else if (cloudOn) {
       authBannerTxt.textContent = '🟢 国内云端已启用：注册/登录与对战金币自动跨设备同步';
     } else {
-      authBannerTxt.textContent = '🟡 当前为本地存储模式（可一键接入国内云端）';
+      authBannerTxt.textContent = location.protocol === 'file:'
+        ? '🟡 当前为本地双击离线模式（请通过线上网址游玩以启用腾讯云同步）'
+        : '🟡 当前为本地存储模式（可一键接入国内云端）';
     }
   }
   const cloudStatus = document.getElementById('cloud-tab-status');
