@@ -1,7 +1,7 @@
 // 自动生成，请勿手动修改。请通过 tools/同步素材.bat 更新。
 window.ASSET_MANIFEST = {
     "version":  1,
-    "generatedAt":  "2026-12-17 20:35:53",
+    "generatedAt":  "2026-12-18 00:41:47",
     "assets":  {
                    "avatar_enemy":  {
                                         "file":  "assets/avatars/avatar_enemy.png",
@@ -262,6 +262,13 @@ window.ASSET_MANIFEST = {
                                          "height":  144,
                                          "sizeKB":  30.2
                                      },
+                   "ui_mode_ranked":  {
+                                          "file":  "assets/ui/ui_mode_ranked.png",
+                                          "hash":  "a479e58b",
+                                          "width":  144,
+                                          "height":  144,
+                                          "sizeKB":  39.6
+                                      },
                    "ui_move":  {
                                    "file":  "assets/ui/ui_move.png",
                                    "hash":  "6b318f30",
@@ -276,6 +283,55 @@ window.ASSET_MANIFEST = {
                                          "height":  106,
                                          "sizeKB":  22.2
                                      },
+                   "ui_rank_bronze":  {
+                                          "file":  "assets/ui/ui_rank_bronze.png",
+                                          "hash":  "0a881237",
+                                          "width":  144,
+                                          "height":  144,
+                                          "sizeKB":  27.6
+                                      },
+                   "ui_rank_diamond":  {
+                                           "file":  "assets/ui/ui_rank_diamond.png",
+                                           "hash":  "15a4d62f",
+                                           "width":  144,
+                                           "height":  144,
+                                           "sizeKB":  25.9
+                                       },
+                   "ui_rank_gold":  {
+                                        "file":  "assets/ui/ui_rank_gold.png",
+                                        "hash":  "a047ebc6",
+                                        "width":  144,
+                                        "height":  144,
+                                        "sizeKB":  26.2
+                                    },
+                   "ui_rank_king":  {
+                                        "file":  "assets/ui/ui_rank_king.png",
+                                        "hash":  "a69a2922",
+                                        "width":  144,
+                                        "height":  144,
+                                        "sizeKB":  25.5
+                                    },
+                   "ui_rank_platinum":  {
+                                            "file":  "assets/ui/ui_rank_platinum.png",
+                                            "hash":  "189f2b92",
+                                            "width":  144,
+                                            "height":  144,
+                                            "sizeKB":  24.8
+                                        },
+                   "ui_rank_silver":  {
+                                          "file":  "assets/ui/ui_rank_silver.png",
+                                          "hash":  "1d8e06cf",
+                                          "width":  144,
+                                          "height":  144,
+                                          "sizeKB":  24.5
+                                      },
+                   "ui_shop_banner":  {
+                                          "file":  "assets/ui/ui_shop_banner.png",
+                                          "hash":  "a53c3527",
+                                          "width":  160,
+                                          "height":  160,
+                                          "sizeKB":  46.1
+                                      },
                    "ui_timer":  {
                                     "file":  "assets/ui/ui_timer.png",
                                     "hash":  "adc0b190",

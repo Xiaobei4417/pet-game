@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>宠物对战消消乐 V0.50 — 腾讯云开发云端账号版</title>
+<title>宠物对战消消乐 V0.51 — 在线竞技排位与宠物商城</title>
 <style>
   /* ==================== 1. 全局重置与暖色调绘本竖屏框架 ==================== */
   * {
@@ -821,6 +821,351 @@
     background: #ebfaee;
     border-color: #51cf66;
     color: #1e6b2d;
+  }
+
+  /* ==================== 1.65 V0.51 大厅段位徽章条、竞技/娱乐卡片、匹配与商城样式 ==================== */
+  .home-rank-strip {
+    position: relative;
+    z-index: 11;
+    display: flex;
+    justify-content: center;
+    padding: 2px 16px 0;
+    flex-shrink: 0;
+  }
+  .home-rank-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 12px 3px 6px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(64, 82, 162, 0.84) 0%, rgba(42, 56, 126, 0.88) 100%);
+    border: 1.5px solid rgba(255, 232, 168, 0.82);
+    box-shadow: 0 3px 10px rgba(24, 34, 82, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(4px);
+    color: #fffdf5;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .home-rank-pill:active { transform: scale(0.95); }
+  .home-rank-pill img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.38));
+  }
+  .home-rank-pts {
+    color: #ffe066;
+    font-variant-numeric: tabular-nums;
+  }
+  .home-rank-arrow {
+    font-size: 10px;
+    color: #cde3ff;
+    opacity: 0.9;
+  }
+
+  .mode-card.playable-ranked {
+    border-color: #d9480f;
+    background: linear-gradient(180deg, #fff5f5 0%, #ffe0d6 58%, #ffc9b8 100%);
+    box-shadow: inset 0 2px 3px #ffffff, 0 4px 0 #a62c0b, 0 0 14px rgba(240, 80, 40, 0.28);
+  }
+  .mode-card.playable-ranked:active { box-shadow: 0 1px 0 #a62c0b; }
+  .mode-card.playable-ranked .mode-badge { background: linear-gradient(180deg, #ff7b54, #d9480f); }
+  .mode-card.playable-ranked .mode-icon-box { background: radial-gradient(circle at 35% 30%, #fffdf8, #ffd6c4); border-color: #e8590c; }
+  .mode-card.playable-ranked .mode-title { color: #8c2208; }
+  .mode-card.playable-ranked .mode-sub { color: #a33818; }
+
+  .mode-card.playable-casual {
+    border-color: #1c7ed6;
+    background: linear-gradient(180deg, #f0f9ff 0%, #d2eeff 58%, #b2e2ff 100%);
+    box-shadow: inset 0 2px 3px #ffffff, 0 4px 0 #145ea8, 0 0 14px rgba(56, 168, 255, 0.28);
+  }
+  .mode-card.playable-casual:active { box-shadow: 0 1px 0 #145ea8; }
+  .mode-card.playable-casual .mode-badge { background: linear-gradient(180deg, #4dabf7, #1c7ed6); }
+  .mode-card.playable-casual .mode-icon-box { background: radial-gradient(circle at 35% 30%, #ffffff, #c4e8ff); border-color: #228be6; }
+  .mode-card.playable-casual .mode-title { color: #124b8a; }
+  .mode-card.playable-casual .mode-sub { color: #1f64a8; }
+
+  .mode-icon-box img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+  }
+
+  /* 匹配搜索弹窗 */
+  .mm-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 8px 4px;
+  }
+  .mm-radar {
+    position: relative;
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fffdf0 0%, #ffe8a3 64%, #ffd066 100%);
+    border: 3px solid #d98218;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(180, 96, 12, 0.28);
+  }
+  .mm-radar::before, .mm-radar::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(245, 166, 35, 0.65);
+    animation: mmPulse 1.8s ease-out infinite;
+  }
+  .mm-radar::after { animation-delay: 0.9s; }
+  @keyframes mmPulse {
+    0%   { transform: scale(0.92); opacity: 0.9; }
+    100% { transform: scale(1.36); opacity: 0; }
+  }
+  .mm-radar img {
+    position: relative;
+    z-index: 2;
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgba(80, 40, 10, 0.28));
+  }
+  .mm-timer {
+    font-size: 24px;
+    font-weight: 900;
+    color: #7d3616;
+    font-variant-numeric: tabular-nums;
+  }
+  .mm-status {
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #5a311c;
+    min-height: 20px;
+  }
+  .mm-sub {
+    font-size: 11px;
+    font-weight: 800;
+    color: #875a3c;
+    background: #fff6e0;
+    border: 1.5px solid #dfc08d;
+    border-radius: 12px;
+    padding: 6px 10px;
+    width: 100%;
+    line-height: 1.5;
+  }
+
+  /* 结算段位积分卡片 */
+  .result-rank-box {
+    display: none;
+    margin: 0 0 10px;
+    padding: 9px 12px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #f3f7ff 0%, #dce9ff 100%);
+    border: 2px solid #4c72d6;
+    box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.9);
+  }
+  .result-rank-box.show { display: flex; align-items: center; gap: 10px; }
+  .result-rank-box img { width: 46px; height: 46px; object-fit: contain; flex-shrink: 0; }
+  .result-rank-info { flex: 1; min-width: 0; text-align: left; }
+  .result-rank-head { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 900; color: #28428c; }
+  .result-rank-delta { font-size: 13.5px; font-weight: 900; }
+  .result-rank-delta.up { color: #2b8a3e; }
+  .result-rank-delta.down { color: #d62839; }
+  .result-rank-sub { font-size: 11px; font-weight: 800; color: #4762a8; margin-top: 2px; }
+
+  /* 段位详情弹窗 */
+  .rank-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+    padding: 10px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #fff9ea 0%, #fde6b4 100%);
+    border: 2px solid #d49635;
+    margin-bottom: 10px;
+  }
+  .rank-hero img { width: 72px; height: 72px; object-fit: contain; filter: drop-shadow(0 5px 8px rgba(80, 42, 10, 0.25)); }
+  .rank-prog-track {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(120, 74, 24, 0.22);
+    border: 1.5px solid #c79038;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .rank-prog-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ffbd2e 0%, #ff7b00 100%);
+    transition: width 0.35s ease;
+  }
+  .rank-tier-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .rank-tier-cell {
+    padding: 7px 4px;
+    border-radius: 13px;
+    background: #fffdf8;
+    border: 2px solid #d9bfa0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    text-align: center;
+  }
+  .rank-tier-cell.current {
+    background: linear-gradient(180deg, #fffbe6, #ffea9f);
+    border-color: #e68a00;
+    box-shadow: 0 0 10px rgba(255, 196, 56, 0.45);
+  }
+  .rank-tier-cell img { width: 42px; height: 42px; object-fit: contain; }
+  .rank-tier-name { font-size: 11px; font-weight: 900; color: #5a2e14; }
+  .rank-tier-range { font-size: 9.5px; font-weight: 800; color: #8c5d38; }
+
+  /* 宠物商城弹窗 (#modal-shop) */
+  .shop-hero {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #fff6e6 0%, #ffe3b8 100%);
+    border: 2px solid #d98c2b;
+    margin-bottom: 8px;
+  }
+  .shop-hero img { width: 54px; height: 54px; object-fit: contain; flex-shrink: 0; }
+  .shop-discount-banner {
+    padding: 7px 10px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #ff5978 0%, #ff8c42 100%);
+    color: #fffef9;
+    font-size: 11px;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 10px;
+    box-shadow: 0 3px 8px rgba(214, 48, 72, 0.28);
+  }
+  .shop-discount-banner.used {
+    background: linear-gradient(90deg, #8c6d52 0%, #6e523a 100%);
+    box-shadow: none;
+  }
+  .shop-pet-list { display: flex; flex-direction: column; gap: 10px; }
+  .shop-pet-card {
+    position: relative;
+    padding: 10px;
+    border-radius: 16px;
+    background: #fffdf8;
+    border: 2px solid #d4b28a;
+    box-shadow: 0 3px 10px rgba(74, 42, 18, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .shop-pet-card.owned {
+    background: linear-gradient(180deg, #f3fff5 0%, #dff9e4 100%);
+    border-color: #40c057;
+  }
+  .shop-discount-ribbon {
+    position: absolute;
+    top: -8px;
+    right: 10px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ff6b81, #e03131);
+    border: 1.5px solid #fffdf5;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 900;
+    box-shadow: 0 2px 6px rgba(180, 20, 40, 0.4);
+  }
+  .shop-pet-top { display: flex; align-items: center; gap: 10px; }
+  .shop-pet-art {
+    width: 66px;
+    height: 66px;
+    border-radius: 16px;
+    background: radial-gradient(circle at 35% 30%, #ffffff, #f3e2c4);
+    border: 2px solid #c99d68;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .shop-pet-art img { width: 58px; height: 58px; object-fit: contain; }
+  .shop-pet-meta { flex: 1; min-width: 0; }
+  .shop-pet-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1.5px dashed #e2cba9;
+  }
+  .shop-price-orig {
+    font-size: 11px;
+    font-weight: 800;
+    color: #9e7f64;
+    text-decoration: line-through;
+    margin-right: 4px;
+  }
+  .shop-price-now {
+    font-size: 15px;
+    font-weight: 900;
+    color: #c95600;
+  }
+  .shop-buy-btn {
+    padding: 7px 14px;
+    border-radius: 12px;
+    border: 2px solid #9e5608;
+    background: linear-gradient(180deg, #ffeb7a, #ffc424 55%, #f08c00);
+    color: #542500;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #8a4906;
+  }
+  .shop-buy-btn:active { transform: translateY(1px); box-shadow: none; }
+  .shop-buy-btn.owned-btn {
+    border-color: #2b8a3e;
+    background: linear-gradient(180deg, #69db7c, #2f9e44);
+    color: #fff;
+    box-shadow: 0 2px 0 #1f6b2f;
+  }
+  .shop-starter-strip {
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-radius: 13px;
+    background: #fff6e0;
+    border: 1.5px solid #dfc08d;
+    font-size: 11px;
+    font-weight: 800;
+    color: #6b4222;
+  }
+
+  .team-pet-item.locked {
+    opacity: 0.78;
+    background: #f5ede0;
+    border-style: dashed;
+    border-color: #c79a63;
+  }
+  .team-lock-pill {
+    font-size: 10px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffe08a, #f5a623);
+    color: #5c2800;
+    border: 1px solid #a65d08;
+    white-space: nowrap;
   }
 
   /* ==================== 1.7 选择玩法弹窗 (#modal-play-modes) ==================== */
@@ -2431,7 +2776,10 @@
   #modal-team { z-index: 86; }
   #modal-soon { z-index: 88; }
   #modal-account { z-index: 90; }
-  #modal-quick-login { z-index: 92; }
+  #modal-shop { z-index: 90; }
+  #modal-rank-info { z-index: 91; }
+  #modal-matchmaking { z-index: 93; }
+  #modal-quick-login { z-index: 94; }
 
   .modal-card {
     width: 100%;
@@ -3098,7 +3446,7 @@
   <!-- ==================== 主界面大厅 (V0.49 全新童话城堡草地重制版) ==================== -->
   <div id="home-screen" class="game-screen active">
     <div class="home-backdrop-veil"></div>
-    <span class="home-ver-chip">V0.50</span>
+    <span class="home-ver-chip">V0.51</span>
 
     <!-- 顶部琉璃天空蓝 HUD：头像资料 + 金币 + 钻石 + 设置 -->
     <div class="home-top-bar">
@@ -3156,6 +3504,16 @@
       <button class="home-top-icon-btn" id="btn-home-rank" type="button" title="驯宠师排行榜">
         <img id="img-icon-rank" src="assets/ui/ui_icon_rank.png" alt="排行榜">
         <span class="home-icon-caption">排行榜</span>
+      </button>
+    </div>
+
+    <!-- V0.51 竞技段位徽章展示条 -->
+    <div class="home-rank-strip">
+      <button class="home-rank-pill" id="btn-home-rank-tier" type="button" title="点击查看竞技排位段位体系">
+        <img id="home-rank-emblem" src="assets/ui/ui_rank_bronze.png" alt="段位">
+        <span id="home-rank-name">青铜驯宠师</span>
+        <span class="home-rank-pts" id="home-rank-pts">0 分</span>
+        <span class="home-rank-arrow">▸</span>
       </button>
     </div>
 
@@ -3418,11 +3776,22 @@
           <div class="result-reward-gain" id="result-reward-gain">💰 +100 金币</div>
           <div class="result-reward-total" id="result-reward-total">当前余额：💰 100 · 💎 0</div>
         </div>
+        <div class="result-rank-box" id="result-rank-box">
+          <img id="result-rank-img" src="assets/ui/ui_rank_bronze.png" alt="段位">
+          <div class="result-rank-info">
+            <div class="result-rank-head">
+              <span id="result-rank-tier">青铜驯宠师</span>
+              <span class="result-rank-delta up" id="result-rank-delta">+30 积分</span>
+            </div>
+            <div class="result-rank-sub" id="result-rank-sub">当前积分：30 分 · 距下一段位还差 170 分</div>
+          </div>
+        </div>
         <div class="stat-row"><span>总回合数</span><span id="stat-turns">0</span></div>
         <div class="stat-row"><span>我方释放技能次数</span><span id="stat-skills">0</span></div>
         <div class="stat-row"><span>我方完成进化次数</span><span id="stat-evolves">0</span></div>
         <div class="stat-row"><span>我方累计获得果实</span><span id="stat-fruits">0</span></div>
         <button class="btn-primary" id="btn-play-again">再来一局</button>
+        <button class="btn-evolve" id="btn-result-requeue" style="display:none;">🔍 继续随机匹配下一局</button>
         <button class="btn-secondary" id="btn-result-team">更换双方宠物阵容</button>
         <button class="btn-secondary" id="btn-result-lobby" style="display:none;">🏠 返回备战室（改阵容/规则）</button>
         <button class="btn-secondary" id="btn-result-home">🏠 返回主界面</button>
@@ -3444,7 +3813,7 @@
         </div>
         <div class="setting-row">
           <span>📦 当前版本</span>
-          <span style="color:#a15a26;">V0.50 腾讯云开发云端账号版</span>
+          <span style="color:#a15a26;">V0.51 在线竞技排位与宠物商城版</span>
         </div>
         <button class="btn-secondary" id="btn-setting-account" type="button">👤 账号管理与国内云端同步</button>
         <button class="btn-secondary" id="btn-setting-rules" type="button">📖 查看玩法详解</button>
@@ -3482,7 +3851,7 @@
     </div>
   </div>
 
-  <!-- ==================== 选择玩法弹窗 (V0.41) ==================== -->
+  <!-- ==================== 选择玩法弹窗 (V0.51 四大模式全开放) ==================== -->
   <div class="modal-overlay" id="modal-play-modes">
     <div class="modal-card">
       <div class="modal-header">
@@ -3491,35 +3860,107 @@
       </div>
       <div class="modal-body">
         <div class="mode-grid">
-          <button class="mode-card" data-soon="ranked" type="button">
-            <span class="mode-badge">敬请期待</span>
-            <div class="mode-icon-box">🏆</div>
+          <button class="mode-card playable-ranked" id="btn-mode-ranked" type="button">
+            <span class="mode-badge">排位赛</span>
+            <div class="mode-icon-box"><img id="img-mode-ranked" src="assets/ui/ui_mode_ranked.png" alt="竞技匹配"></div>
             <div class="mode-title">竞技匹配</div>
-            <div class="mode-sub">段位积分排位<br>公平策略对决</div>
+            <div class="mode-sub">随机排位 · 胜+30/负-15分<br>胜 +150💰 / 负 +80💰</div>
           </button>
 
-          <button class="mode-card" data-soon="casual" type="button">
-            <span class="mode-badge">敬请期待</span>
+          <button class="mode-card playable-casual" id="btn-mode-casual" type="button">
+            <span class="mode-badge">随机匹配</span>
             <div class="mode-icon-box">🎉</div>
             <div class="mode-title">娱乐匹配</div>
-            <div class="mode-sub">轻松随机匹配<br>趣味休闲切磋</div>
+            <div class="mode-sub">纯随机轻松对战<br>不计段位 · 胜+120💰/负+60💰</div>
           </button>
 
           <button class="mode-card playable" id="btn-mode-ai" type="button">
-            <span class="mode-badge">已开放</span>
+            <span class="mode-badge">人机实战</span>
             <div class="mode-icon-box">🤖</div>
             <div class="mode-title">人机对决</div>
             <div class="mode-sub">智能 AI 实战<br>胜 +100💰 / 负 +30💰</div>
           </button>
 
           <button class="mode-card playable-room" id="btn-mode-custom" type="button">
-            <span class="mode-badge">已开放</span>
+            <span class="mode-badge">好友开黑</span>
             <div class="mode-icon-box">🏠</div>
             <div class="mode-title">自定义房间</div>
             <div class="mode-sub">6 位码好友实时对战<br>胜 +150💰 / 负 +100💰</div>
           </button>
         </div>
-        <div class="mode-modal-tip">✨ 当前已开放「人机对决」与「自定义房间」好友联机！</div>
+        <div class="mode-modal-tip">✨ 四大玩法已全面开放！竞技与娱乐支持全服实时纯随机匹配！</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 在线随机匹配搜索中弹窗 (V0.51) ==================== -->
+  <div class="modal-overlay" id="modal-matchmaking">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="mm-modal-title">⚔️ 在线竞技匹配</div>
+      </div>
+      <div class="modal-body">
+        <div class="mm-box">
+          <div class="mm-radar">
+            <img id="mm-radar-img" src="assets/ui/ui_mode_ranked.png" alt="匹配中">
+          </div>
+          <div class="mm-timer" id="mm-timer">00:00</div>
+          <div class="mm-status" id="mm-status">正在全服寻找同时匹配的对手...</div>
+          <div class="mm-sub" id="mm-sub">
+            纯随机即时匹配：只要有其他玩家同时点击匹配，将立刻撮合开战！
+          </div>
+          <button class="btn-danger" id="btn-cancel-matchmaking" type="button">✕ 取消匹配</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 竞技段位积分体系弹窗 (V0.51) ==================== -->
+  <div class="modal-overlay" id="modal-rank-info">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">🏅 竞技排位段位体系</div>
+        <button class="modal-close" data-close="modal-rank-info">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="rank-hero">
+          <img id="rank-hero-img" src="assets/ui/ui_rank_bronze.png" alt="当前段位">
+          <div style="font-size:16px;font-weight:900;color:#6b2e0c;" id="rank-hero-name">青铜驯宠师</div>
+          <div style="font-size:12px;font-weight:900;color:#b85d00;" id="rank-hero-pts">当前排位积分：0 分</div>
+          <div class="rank-prog-track"><div class="rank-prog-fill" id="rank-hero-prog" style="width:0%"></div></div>
+          <div style="font-size:10.5px;font-weight:800;color:#7a4b24;" id="rank-hero-next">距下一段位还差 200 分</div>
+        </div>
+        <div class="rank-tier-grid" id="rank-tier-grid"></div>
+        <div style="margin-top:8px;padding:7px 10px;border-radius:12px;background:#fff6e0;border:1.5px solid #dfc08d;font-size:11px;font-weight:800;color:#7a4b24;line-height:1.5;">
+          ⚔️ <b>排位积分规则：</b>竞技匹配 胜 <b>+30分</b>（+150💰） / 负 <b>-15分</b>（+80💰，最低0分） / 投降 <b>-20分</b>（0💰）。娱乐匹配不扣分！
+        </div>
+        <button class="btn-primary" id="btn-rank-go-match" type="button">⚔️ 立即前往竞技匹配</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 宠物商城弹窗 (V0.51 光/暗宠物首购5折) ==================== -->
+  <div class="modal-overlay" id="modal-shop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">🏪 萌宠商店</div>
+        <button class="modal-close" data-close="modal-shop">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="shop-hero">
+          <img id="img-shop-banner" src="assets/ui/ui_shop_banner.png" alt="宠物商店">
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:14px;font-weight:900;color:#6b2e0c;">稀有光 / 暗萌宠专柜</div>
+            <div style="font-size:11.5px;font-weight:900;color:#b85d00;margin-top:3px;">当前持有金币：<span id="shop-my-coins">💰 0</span></div>
+          </div>
+        </div>
+        <div class="shop-discount-banner" id="shop-discount-banner">
+          🎉 新人首购 5 折特惠：首次购买任意宠物仅需 500 金币（第二次恢复原价 1000 金币）！
+        </div>
+        <div class="shop-pet-list" id="shop-pet-list"></div>
+        <div class="shop-starter-strip">
+          ✅ <b>默认赠送萌宠（已永久拥有）：</b>💧 碧波狐 · 🔥 炽焰狐 · 🍃 青叶芽
+        </div>
       </div>
     </div>
   </div>
@@ -3821,9 +4262,9 @@
 
 <script src="https://static.cloudbase.net/cloudbase-js-sdk/3.11.3/cloudbase.full.js" onerror="var s=document.createElement('script');s.src='https://static.cloudbase.net/cloudbase-js-sdk/latest/cloudbase.full.js';document.head.appendChild(s);"></script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';document.head.appendChild(s);"></script>
-<script src="data/cloud-config.js?v=50"></script>
-<script src="data/pets.js?v=50"></script>
-<script src="data/manifest.js?v=50"></script>
+<script src="data/cloud-config.js?v=51"></script>
+<script src="data/pets.js?v=51"></script>
+<script src="data/manifest.js?v=51"></script>
 <script>
 /**
  * ============================================================================
@@ -5056,8 +5497,16 @@ function buildAssetManifestSchema() {
     { key: 'ui_icon_tasks',  file: 'assets/ui/ui_icon_tasks.png',     label: '任务中心图标', size: '144×144 透明底', uiType: 'ui_icon_tasks' },
     { key: 'ui_icon_pack',   file: 'assets/ui/ui_icon_pack.png',      label: '超值礼包图标', size: '144×144 透明底', uiType: 'ui_icon_pack' },
     { key: 'ui_icon_rank',   file: 'assets/ui/ui_icon_rank.png',      label: '排行榜图标',   size: '144×144 透明底', uiType: 'ui_icon_rank' },
-    { key: 'ui_icon_event',  file: 'assets/ui/ui_icon_event.png',     label: '限时活动图标', size: '144×144 透明底', uiType: 'ui_icon_event' },
-    { key: 'ui_icon_newbie', file: 'assets/ui/ui_icon_newbie.png',    label: '新手福利图标', size: '144×144 透明底', uiType: 'ui_icon_newbie' }
+    { key: 'ui_icon_event',    file: 'assets/ui/ui_icon_event.png',    label: '限时活动图标', size: '144×144 透明底', uiType: 'ui_icon_event' },
+    { key: 'ui_icon_newbie',   file: 'assets/ui/ui_icon_newbie.png',   label: '新手福利图标', size: '144×144 透明底', uiType: 'ui_icon_newbie' },
+    { key: 'ui_rank_bronze',   file: 'assets/ui/ui_rank_bronze.png',   label: '青铜段位徽章', size: '144×144 透明底', uiType: 'ui_rank_bronze' },
+    { key: 'ui_rank_silver',   file: 'assets/ui/ui_rank_silver.png',   label: '白银段位徽章', size: '144×144 透明底', uiType: 'ui_rank_silver' },
+    { key: 'ui_rank_gold',     file: 'assets/ui/ui_rank_gold.png',     label: '黄金段位徽章', size: '144×144 透明底', uiType: 'ui_rank_gold' },
+    { key: 'ui_rank_platinum', file: 'assets/ui/ui_rank_platinum.png', label: '铂金段位徽章', size: '144×144 透明底', uiType: 'ui_rank_platinum' },
+    { key: 'ui_rank_diamond',  file: 'assets/ui/ui_rank_diamond.png',  label: '钻石段位徽章', size: '144×144 透明底', uiType: 'ui_rank_diamond' },
+    { key: 'ui_rank_king',     file: 'assets/ui/ui_rank_king.png',     label: '王者段位徽章', size: '144×144 透明底', uiType: 'ui_rank_king' },
+    { key: 'ui_shop_banner',   file: 'assets/ui/ui_shop_banner.png',   label: '萌宠商店图标', size: '160×160 透明底', uiType: 'ui_shop_banner' },
+    { key: 'ui_mode_ranked',   file: 'assets/ui/ui_mode_ranked.png',   label: '竞技匹配图标', size: '144×144 透明底', uiType: 'ui_mode_ranked' }
   );
 
   EXTERNAL_ASSET_MANIFEST = list;
@@ -5083,7 +5532,15 @@ const AssetRegistry = {
     ui_icon_pack: null,
     ui_icon_rank: null,
     ui_icon_event: null,
-    ui_icon_newbie: null
+    ui_icon_newbie: null,
+    ui_rank_bronze: null,
+    ui_rank_silver: null,
+    ui_rank_gold: null,
+    ui_rank_platinum: null,
+    ui_rank_diamond: null,
+    ui_rank_king: null,
+    ui_shop_banner: null,
+    ui_mode_ranked: null
   },
 
   applyAsset(item, url, source, meta = {}) {
@@ -5162,7 +5619,9 @@ const AssetRegistry = {
       ['img-icon-pack', 'ui_icon_pack'],
       ['img-icon-rank', 'ui_icon_rank'],
       ['img-icon-event', 'ui_icon_event'],
-      ['img-icon-newbie', 'ui_icon_newbie']
+      ['img-icon-newbie', 'ui_icon_newbie'],
+      ['img-mode-ranked', 'ui_mode_ranked'],
+      ['img-shop-banner', 'ui_shop_banner']
     ];
     homeIconMap.forEach(([domId, key]) => {
       const el = document.getElementById(domId);
@@ -5945,6 +6404,7 @@ const SoundFX = {
 const state = {
   currentScreen: 'home', // 'home' | 'battle'
   mode: 'ai',            // 'ai' | 'pvp'
+  matchType: 'ai',       // 'ai' | 'custom' | 'ranked' | 'casual'
   sessionId: 0,
   rng: null,             // PvP 模式下使用确定性种子 PRNG，保证双方棋盘/随机事件 100% 同步
   maxHp: MAX_HP,
@@ -6213,8 +6673,66 @@ const CloudSyncClient = {
       this._lbCache = { ts: now, list: res.list };
     }
     return res;
+  },
+
+  matchJoin({ mode, accountId, nickname, rankPoints, teamIds, roomCode }) {
+    if (this.getActiveMode() === 'cloudbase_pg') {
+      return this._callTcbRpc('pet_match_join', {
+        p_mode: mode,
+        p_account_id: accountId,
+        p_nickname: nickname,
+        p_rank_points: rankPoints || 0,
+        p_team_ids: teamIds || ['aquafennec', 'sproutling'],
+        p_room_code: roomCode || ''
+      });
+    }
+    return Promise.resolve({ ok: false, error: '当前未启用云端匹配' });
+  },
+
+  matchPoll(ticketId) {
+    if (this.getActiveMode() === 'cloudbase_pg') {
+      return this._callTcbRpc('pet_match_poll', { p_ticket_id: ticketId });
+    }
+    return Promise.resolve({ ok: false, error: '当前未启用云端匹配' });
+  },
+
+  matchCancel(ticketId) {
+    if (this.getActiveMode() === 'cloudbase_pg' && ticketId) {
+      return this._callTcbRpc('pet_match_cancel', { p_ticket_id: ticketId });
+    }
+    return Promise.resolve({ ok: true });
   }
 };
+
+// V0.51 初始免费宠 / 商店可购宠 / 竞技积分段位体系
+const STARTER_PETS = ['aquafennec', 'sproutling', 'pyrofox'];
+const SHOP_PETS = ['lumibunny', 'umbracat'];
+const SHOP_PET_BASE_PRICE = 1000;
+
+const RANK_TIERS = [
+  { id: 'bronze',   name: '青铜驯宠师', min: 0,    assetKey: 'ui_rank_bronze',   file: 'assets/ui/ui_rank_bronze.png' },
+  { id: 'silver',   name: '白银驯宠师', min: 200,  assetKey: 'ui_rank_silver',   file: 'assets/ui/ui_rank_silver.png' },
+  { id: 'gold',     name: '黄金驯宠师', min: 500,  assetKey: 'ui_rank_gold',     file: 'assets/ui/ui_rank_gold.png' },
+  { id: 'platinum', name: '铂金驯宠师', min: 900,  assetKey: 'ui_rank_platinum', file: 'assets/ui/ui_rank_platinum.png' },
+  { id: 'diamond',  name: '钻石驯宠师', min: 1400, assetKey: 'ui_rank_diamond',  file: 'assets/ui/ui_rank_diamond.png' },
+  { id: 'king',     name: '王者驯宠师', min: 2000, assetKey: 'ui_rank_king',     file: 'assets/ui/ui_rank_king.png' }
+];
+
+function getRankTierInfo(rawPoints) {
+  const pts = Math.max(0, Math.floor(Number(rawPoints) || 0));
+  let idx = 0;
+  for (let i = 0; i < RANK_TIERS.length; i++) {
+    if (pts >= RANK_TIERS[i].min) idx = i;
+  }
+  const tier = RANK_TIERS[idx];
+  const nextTier = RANK_TIERS[idx + 1] || null;
+  const toNext = nextTier ? Math.max(0, nextTier.min - pts) : 0;
+  const progressPct = nextTier
+    ? Math.max(4, Math.min(100, Math.round(((pts - tier.min) / (nextTier.min - tier.min)) * 100)))
+    : 100;
+  const emblemUrl = AssetRegistry.uiUrls[tier.assetKey] || tier.file;
+  return { tier, nextTier, points: pts, toNext, progressPct, emblemUrl, tierIndex: idx };
+}
 
 function getTodayDateKey() {
   const d = new Date();
@@ -6330,8 +6848,19 @@ const AccountService = {
     return [...(window.PET_CONFIG?.defaultPlayerTeam || ['aquafennec', 'sproutling'])];
   },
 
-  _validTeam(teamIds) {
-    if (Array.isArray(teamIds) && teamIds.length === 2 && teamIds.every(id => !!PET_POOL[id])) {
+  _normalizeOwnedPets(rawList) {
+    const set = new Set(STARTER_PETS);
+    if (Array.isArray(rawList)) {
+      rawList.forEach(id => {
+        if (PET_POOL[id]) set.add(id);
+      });
+    }
+    return Array.from(set);
+  },
+
+  _validTeam(teamIds, ownedPets = null) {
+    const owned = ownedPets ? new Set(ownedPets) : new Set(this.getOwnedPets());
+    if (Array.isArray(teamIds) && teamIds.length === 2 && teamIds.every(id => !!PET_POOL[id] && owned.has(id))) {
       return [...teamIds];
     }
     return this._defaultTeam();
@@ -6340,6 +6869,7 @@ const AccountService = {
   _normalize(raw) {
     const now = Date.now();
     const isGuest = raw?.isGuest !== false && raw?.id === this.GUEST_ID;
+    const ownedPets = this._normalizeOwnedPets(raw?.ownedPets);
     return {
       id: raw?.id || this.GUEST_ID,
       username: isGuest ? '' : String(raw?.username || raw?.nickname || '驯宠师').trim(),
@@ -6350,6 +6880,7 @@ const AccountService = {
       pendingSync: !!raw?.pendingSync,
       coins: Math.max(0, Math.floor(Number(raw?.coins) || 0)),
       diamonds: Math.max(0, Math.floor(Number(raw?.diamonds) || 0)),
+      rankPoints: Math.max(0, Math.floor(Number(raw?.rankPoints) || 0)),
       wins: Math.max(0, Math.floor(Number(raw?.wins) || 0)),
       losses: Math.max(0, Math.floor(Number(raw?.losses) || 0)),
       pvpWins: Math.max(0, Math.floor(Number(raw?.pvpWins) || 0)),
@@ -6357,10 +6888,47 @@ const AccountService = {
       surrenders: Math.max(0, Math.floor(Number(raw?.surrenders) || 0)),
       lastDailyCheckin: String(raw?.lastDailyCheckin || ''),
       checkinStreak: Math.max(0, Math.floor(Number(raw?.checkinStreak) || 0)),
-      playerTeamIds: this._validTeam(raw?.playerTeamIds),
+      ownedPets,
+      shopPetPurchases: Math.max(0, Math.floor(Number(raw?.shopPetPurchases) || 0)),
+      playerTeamIds: this._validTeam(raw?.playerTeamIds, ownedPets),
       createdAt: Number(raw?.createdAt) || now,
       updatedAt: Number(raw?.updatedAt) || now
     };
+  },
+
+  getOwnedPets() {
+    return this.current?.ownedPets || [...STARTER_PETS];
+  },
+
+  ownsPet(petId) {
+    return this.getOwnedPets().includes(petId);
+  },
+
+  getShopPetPrice() {
+    const purchases = this.current?.shopPetPurchases || 0;
+    return purchases === 0 ? Math.round(SHOP_PET_BASE_PRICE * 0.5) : SHOP_PET_BASE_PRICE;
+  },
+
+  buyShopPet(petId) {
+    if (!this.current) this.init();
+    if (!SHOP_PETS.includes(petId) || !PET_POOL[petId]) {
+      return { ok: false, error: '该宠物不可购买' };
+    }
+    if (this.ownsPet(petId)) {
+      return { ok: false, error: '你已经拥有这只宠物啦！' };
+    }
+    const price = this.getShopPetPrice();
+    const isDiscount = (this.current.shopPetPurchases || 0) === 0;
+    if (this.current.coins < price) {
+      return { ok: false, error: `金币不足！当前 💰 ${this.current.coins}，还差 ${price - this.current.coins} 金币` };
+    }
+    this.current.coins -= price;
+    this.current.ownedPets = this._normalizeOwnedPets([...this.current.ownedPets, petId]);
+    this.current.shopPetPurchases = (this.current.shopPetPurchases || 0) + 1;
+    this.adapter.saveAccount(this.current);
+    renderAccountHUD();
+    this.scheduleCloudSync();
+    return { ok: true, pet: PET_POOL[petId], pricePaid: price, wasDiscount: isDiscount, account: this.current };
   },
 
   _ensureGuest() {
@@ -6470,6 +7038,7 @@ const AccountService = {
       passwordHash: passHash,
       coins: base ? base.coins : 0,
       diamonds: base ? base.diamonds : 0,
+      rankPoints: base ? base.rankPoints : 0,
       wins: base ? base.wins : 0,
       losses: base ? base.losses : 0,
       pvpWins: base ? base.pvpWins : 0,
@@ -6477,6 +7046,8 @@ const AccountService = {
       surrenders: base ? base.surrenders : 0,
       lastDailyCheckin: base ? base.lastDailyCheckin : '',
       checkinStreak: base ? base.checkinStreak : 0,
+      ownedPets: base ? base.ownedPets : [...STARTER_PETS],
+      shopPetPurchases: base ? base.shopPetPurchases : 0,
       playerTeamIds: base ? base.playerTeamIds : this._defaultTeam(),
       createdAt: Date.now(),
       updatedAt: Date.now()
@@ -6623,10 +7194,16 @@ const AccountService = {
     this.scheduleCloudSync();
   },
 
-  recordMatchResult({ won, mode, surrendered, coins }) {
+  recordMatchResult({ won, mode, matchType = 'ai', surrendered, coins, rankDelta = 0 }) {
     if (!this.current) this.init();
     const gain = Math.max(0, Math.floor(Number(coins) || 0));
+    const oldRp = this.current.rankPoints || 0;
+    const oldTierIdx = getRankTierInfo(oldRp).tierIndex;
+    const newRp = Math.max(0, oldRp + Math.round(Number(rankDelta) || 0));
+    const newTierIdx = getRankTierInfo(newRp).tierIndex;
+
     this.current.coins += gain;
+    this.current.rankPoints = newRp;
     if (won) {
       this.current.wins += 1;
       if (mode === 'pvp') this.current.pvpWins += 1;
@@ -6638,7 +7215,16 @@ const AccountService = {
     this.adapter.saveAccount(this.current);
     renderAccountHUD();
     this.scheduleCloudSync();
-    return { coinsGained: gain, totalCoins: this.current.coins, totalDiamonds: this.current.diamonds };
+    return {
+      coinsGained: gain,
+      totalCoins: this.current.coins,
+      totalDiamonds: this.current.diamonds,
+      oldRankPoints: oldRp,
+      newRankPoints: newRp,
+      actualRankDelta: newRp - oldRp,
+      promoted: newTierIdx > oldTierIdx,
+      demoted: newTierIdx < oldTierIdx
+    };
   },
 
   exportSaveCode() {
@@ -6652,6 +7238,7 @@ const AccountService = {
       passwordHash: this.current.passwordHash,
       coins: this.current.coins,
       diamonds: this.current.diamonds,
+      rankPoints: this.current.rankPoints,
       wins: this.current.wins,
       losses: this.current.losses,
       pvpWins: this.current.pvpWins,
@@ -6659,19 +7246,21 @@ const AccountService = {
       surrenders: this.current.surrenders,
       lastDailyCheckin: this.current.lastDailyCheckin,
       checkinStreak: this.current.checkinStreak,
+      ownedPets: this.current.ownedPets,
+      shopPetPurchases: this.current.shopPetPurchases,
       playerTeamIds: this.current.playerTeamIds,
       exportedAt: Date.now()
     };
     const encoded = utf8ToBase64Url(JSON.stringify(payload));
-    const checksum = fnv1aHex('PG50::' + encoded, 0x811c9dc5);
-    return `PG50-${encoded}-${checksum}`;
+    const checksum = fnv1aHex('PG51::' + encoded, 0x811c9dc5);
+    return `PG51-${encoded}-${checksum}`;
   },
 
   importSaveCode(rawCode) {
     const cleaned = String(rawCode || '').trim().replace(/\s+/g, '');
-    const m = cleaned.match(/^(PG4[89]|PG50)-([A-Za-z0-9_-]+)-([0-9a-fA-F]{8})$/);
+    const m = cleaned.match(/^(PG4[89]|PG5[01])-([A-Za-z0-9_-]+)-([0-9a-fA-F]{8})$/);
     if (!m) {
-      return { ok: false, error: '存档码格式无效（应以 PG50- / PG49- / PG48- 开头）' };
+      return { ok: false, error: '存档码格式无效（应以 PG51- / PG50- / PG49- / PG48- 开头）' };
     }
     const [, prefix, encoded, sig] = m;
     const expected = fnv1aHex(prefix + '::' + encoded, 0x811c9dc5);
@@ -6733,12 +7322,29 @@ function renderAccountHUD() {
   if (dailyDot) {
     dailyDot.classList.toggle('hidden', AccountService.hasClaimedDailyToday(acc));
   }
+  const rankInfo = getRankTierInfo(acc.rankPoints);
+  const rankImg = document.getElementById('home-rank-emblem');
+  const rankName = document.getElementById('home-rank-name');
+  const rankPts = document.getElementById('home-rank-pts');
+  if (rankImg) rankImg.src = rankInfo.emblemUrl;
+  if (rankName) rankName.textContent = rankInfo.tier.name;
+  if (rankPts) rankPts.textContent = `${rankInfo.points} 分`;
 }
 
-function calculateBattleReward(playerWon, mode, surrendered = false) {
+function calculateBattleReward(playerWon, mode, surrendered = false, matchType = 'ai') {
   if (surrendered) return 0;
-  if (mode === 'pvp') return playerWon ? 150 : 100;
+  if (mode === 'pvp') {
+    if (matchType === 'ranked') return playerWon ? 150 : 80;
+    if (matchType === 'casual') return playerWon ? 120 : 60;
+    return playerWon ? 150 : 100;
+  }
   return playerWon ? 100 : 30;
+}
+
+function calculateRankDelta(playerWon, matchType, surrendered = false) {
+  if (matchType !== 'ranked') return 0;
+  if (surrendered) return -20;
+  return playerWon ? 30 : -15;
 }
 
 // ==================== 7. 初始化静态 UI 与主动画循环 ====================
@@ -6902,6 +7508,7 @@ function startNewGame(pvpOptions = null) {
 
   const isPvp = !!(pvpOptions && pvpOptions.mode === 'pvp');
   state.mode = isPvp ? 'pvp' : 'ai';
+  state.matchType = isPvp ? (pvpOptions.matchType || 'custom') : 'ai';
   state.rng = isPvp ? createSeededRng(pvpOptions.seed) : null;
   state.maxHp = isPvp ? (pvpOptions.rules?.maxHp || MAX_HP) : MAX_HP;
   state.turnSeconds = isPvp ? (pvpOptions.rules?.turnSeconds ?? TURN_SECONDS) : TURN_SECONDS;
@@ -6936,20 +7543,21 @@ function startNewGame(pvpOptions = null) {
     const myName = AccountService.getDisplayName();
     if (isPvp) {
       nameL.textContent = myName;
-      nameR.textContent = NetRoom.peerName || (NetRoom.isHost ? '好友(访客)' : '好友(房主)');
+      nameR.textContent = NetRoom.peerName || (state.matchType === 'ranked' ? '排位对手' : (state.matchType === 'casual' ? '匹配对手' : (NetRoom.isHost ? '好友(访客)' : '好友(房主)')));
     } else {
       nameL.textContent = myName;
       nameR.textContent = 'AI 驯宠师';
     }
   }
   const pillR = document.querySelector('#card-enemy .turn-pill');
-  if (pillR) pillR.textContent = isPvp ? '⚔️ 好友行动' : '🤖 敌方行动';
+  if (pillR) pillR.textContent = isPvp ? '⚔️ 对手行动' : '🤖 敌方行动';
 
   closeAllModals();
   initBoardNoMatches();
   renderAll(true);
+  const modePrefix = state.matchType === 'ranked' ? '🏆 排位赛 · ' : (state.matchType === 'casual' ? '🎉 娱乐赛 · ' : '');
   showBanner(
-    state.turn === 'player' ? '⚔️ 我方先手回合！' : (isPvp ? '⚔️ 好友先手回合...' : '🤖 敌方回合...'),
+    state.turn === 'player' ? `${modePrefix}我方先手回合！` : (isPvp ? `${modePrefix}对手先手回合...` : '🤖 敌方回合...'),
     state.turn === 'player' ? 'linear-gradient(180deg, #51cf66, #2f9e44)' : 'linear-gradient(180deg, #ff6b6b, #e03131)'
   );
   startTurnTimer();
@@ -8276,27 +8884,37 @@ function endGame(playerWon, opts = {}) {
   else SoundFX.lose();
 
   const isPvp = state.mode === 'pvp';
+  const matchType = state.matchType || (isPvp ? 'custom' : 'ai');
+  const isRanked = matchType === 'ranked';
+  const isCasual = matchType === 'casual';
+  const isAutoMatch = isRanked || isCasual;
   const surrendered = !!opts.surrendered;
   const opponentSurrendered = !!opts.opponentSurrendered;
 
-  const coinReward = calculateBattleReward(playerWon, state.mode, surrendered);
+  const coinReward = calculateBattleReward(playerWon, state.mode, surrendered, matchType);
+  const rankDelta = calculateRankDelta(playerWon, matchType, surrendered);
   const rewardRes = AccountService.recordMatchResult({
     won: playerWon,
     mode: state.mode,
+    matchType,
     surrendered,
-    coins: coinReward
+    coins: coinReward,
+    rankDelta
   });
 
+  const modeLabel = isRanked ? '排位竞技' : (isCasual ? '娱乐匹配' : (isPvp ? '好友对战' : '人机对决'));
   if (surrendered) {
     document.getElementById('result-title').textContent = '🏳️ 已投降';
-    document.getElementById('result-subtitle').textContent = '你选择了投降，本局直接判负且无金币奖励。';
+    document.getElementById('result-subtitle').textContent = isRanked
+      ? '你选择了投降，本局直接判负、扣除 20 排位积分且无金币奖励。'
+      : '你选择了投降，本局直接判负且无金币奖励。';
   } else if (opponentSurrendered) {
     document.getElementById('result-title').textContent = '🏆 对手投降 · 获胜！';
-    document.getElementById('result-subtitle').textContent = '对手已主动投降，恭喜赢得这场好友对决！';
+    document.getElementById('result-subtitle').textContent = `对手已主动投降，恭喜赢得这场${modeLabel}！`;
   } else {
     document.getElementById('result-title').textContent = playerWon ? '🏆 对战胜利！' : '💔 对战失败...';
     document.getElementById('result-subtitle').textContent = isPvp
-      ? (playerWon ? '漂亮！你赢得了这场好友对决！' : '惜败一筹，点击「再来一局」立刻复仇！')
+      ? (playerWon ? `漂亮！你赢得了这场${modeLabel}！` : `惜败一筹，再接再厉冲刺更高段位吧！`)
       : (playerWon ? '恭喜击败人机对手，你的策略与进化连携大获全胜！' : '差一点就赢了！合理收集果实触发进化与满溢回血吧！');
   }
 
@@ -8307,8 +8925,25 @@ function endGame(playerWon, opts = {}) {
     rewardBox.classList.toggle('zero', coinReward === 0);
     rewardGain.textContent = surrendered
       ? '💰 +0 金币（投降无奖励）'
-      : `💰 +${coinReward} 金币（${isPvp ? (playerWon ? '好友对战胜利' : '好友对战参与') : (playerWon ? '人机对决胜利' : '人机对决鼓励')}）`;
+      : `💰 +${coinReward} 金币（${modeLabel}${playerWon ? '胜利' : '参与'}）`;
     rewardTotal.textContent = `当前余额：💰 ${rewardRes.totalCoins.toLocaleString()} · 💎 ${rewardRes.totalDiamonds.toLocaleString()}`;
+  }
+
+  const rankBox = document.getElementById('result-rank-box');
+  if (rankBox) {
+    rankBox.classList.toggle('show', isRanked);
+    if (isRanked) {
+      const info = getRankTierInfo(rewardRes.newRankPoints);
+      document.getElementById('result-rank-img').src = info.emblemUrl;
+      document.getElementById('result-rank-tier').textContent = rewardRes.promoted ? `🎉 晋级 · ${info.tier.name}！` : info.tier.name;
+      const dEl = document.getElementById('result-rank-delta');
+      const dVal = rewardRes.actualRankDelta;
+      dEl.textContent = dVal >= 0 ? `+${dVal} 积分` : `${dVal} 积分`;
+      dEl.className = 'result-rank-delta ' + (dVal >= 0 ? 'up' : 'down');
+      document.getElementById('result-rank-sub').textContent = info.nextTier
+        ? `当前积分：${info.points} 分 · 距「${info.nextTier.name}」还差 ${info.toNext} 分`
+        : `当前积分：${info.points} 分 · 已登顶最高王者段位！`;
+    }
   }
 
   document.getElementById('stat-turns').textContent = state.stats.turns;
@@ -8317,18 +8952,31 @@ function endGame(playerWon, opts = {}) {
   document.getElementById('stat-fruits').textContent = state.stats.totalPlayerFruits;
 
   const btnAgain = document.getElementById('btn-play-again');
+  const btnRequeue = document.getElementById('btn-result-requeue');
   const btnTeam = document.getElementById('btn-result-team');
   const btnLobby = document.getElementById('btn-result-lobby');
-  if (isPvp) {
+  if (isAutoMatch) {
+    btnAgain.style.display = 'none';
+    if (btnRequeue) {
+      btnRequeue.style.display = '';
+      btnRequeue.textContent = isRanked ? '⚔️ 继续匹配下一场排位赛' : '🎉 继续随机娱乐匹配';
+    }
+    btnTeam.style.display = 'none';
+    btnLobby.style.display = 'none';
+  } else if (isPvp) {
     NetRoom.localRematch = false;
     NetRoom.peerRematch = false;
+    btnAgain.style.display = '';
     btnAgain.textContent = '🔄 再来一局';
     btnAgain.disabled = false;
+    if (btnRequeue) btnRequeue.style.display = 'none';
     btnTeam.style.display = 'none';
     btnLobby.style.display = '';
   } else {
+    btnAgain.style.display = '';
     btnAgain.textContent = '再来一局';
     btnAgain.disabled = false;
+    if (btnRequeue) btnRequeue.style.display = 'none';
     btnTeam.style.display = '';
     btnLobby.style.display = 'none';
   }
@@ -8384,29 +9032,43 @@ function updateTeamTabsUI() {
 
 function renderTeamModalList() {
   const list = document.getElementById('team-list');
-  const currentArr = editingSide === 'player' ? tempPlayerTeam : tempEnemyTeam;
+  const isPlayerSide = editingSide === 'player' || teamModalContext === 'lobby';
+  const currentArr = isPlayerSide ? tempPlayerTeam : tempEnemyTeam;
+  const shopPrice = AccountService.getShopPetPrice();
+  const isFirstDiscount = (AccountService.current?.shopPetPurchases || 0) === 0;
   list.innerHTML = '';
 
   PET_IDS.forEach(id => {
     const pet = PET_POOL[id];
     const elem = ELEMENTS[pet.element];
-    const picked = currentArr.includes(id);
+    const owned = !isPlayerSide || AccountService.ownsPet(id);
+    const picked = owned && currentArr.includes(id);
     const item = document.createElement('div');
-    item.className = 'team-pet-item' + (picked ? ' picked' : '');
+    item.className = 'team-pet-item' + (picked ? ' picked' : '') + (!owned ? ' locked' : '');
     item.innerHTML = `
       <div class="team-pet-icon"><img src="${getPetArt(pet.id, false, false)}" alt="${pet.name}"></div>
       <div class="team-pet-info">
         <div class="team-pet-name">
           <span>${pet.name}</span>
           <span style="font-size:10px;padding:2px 7px;border-radius:999px;color:#fff;background:${elem.color};">${elem.name} · 耗能${pet.maxEnergy}</span>
+          ${!owned ? `<span class="team-lock-pill">🔒 商城${isFirstDiscount ? '5折 ' : ''}${shopPrice}💰</span>` : ''}
         </div>
         <div class="team-pet-desc">【${pet.skillName}】${pet.desc}</div>
         <div class="team-pet-evo">✨ 进化(${pet.evolveCost}🍓)：${pet.evolvedDesc}</div>
       </div>
-      <div style="font-size:18px;">${picked ? '✅' : '⬜'}</div>
+      <div style="font-size:18px;">${!owned ? '🔒' : (picked ? '✅' : '⬜')}</div>
     `;
     item.onclick = () => {
       SoundFX.select();
+      if (!owned) {
+        if (teamModalContext === 'lobby') {
+          showBanner('🔒 请先离开房间前往「商城」购买解锁该宠物！', 'linear-gradient(180deg, #ffa94d, #e8590c)', 1100);
+          return;
+        }
+        openShopModal();
+        showBanner(`🏪 前往商城解锁「${pet.name}」${isFirstDiscount ? '（新人首购5折！）' : ''}`, 'linear-gradient(180deg, #ffbd2e, #e07a00)', 1100);
+        return;
+      }
       if (currentArr.includes(id)) {
         if (currentArr.length > 1) currentArr.splice(currentArr.indexOf(id), 1);
       } else {
@@ -8501,7 +9163,7 @@ function showEmoteBubble(side, text) {
 }
 
 const NetRoom = {
-  PREFIX: 'petgame-v50-',
+  PREFIX: 'petgame-v51-',
   ICE_SERVERS: [
     { urls: 'stun:stun.miwifi.com:3478' },
     { urls: 'stun:stun.qq.com:3478' },
@@ -8510,6 +9172,8 @@ const NetRoom = {
   ],
   active: false,
   isHost: false,
+  autoMatch: false,
+  matchType: 'custom', // 'custom' | 'ranked' | 'casual'
   code: '',
   transport: 'none', // 'peerjs' | 'broadcast'
   peer: null,
@@ -8518,7 +9182,7 @@ const NetRoom = {
   bcClientId: Math.random().toString(36).slice(2, 10),
   connected: false,
   guestReady: false,
-  peerTeam: ['pyrofox', 'umbracat'],
+  peerTeam: ['pyrofox', 'aquafennec'],
   peerName: '',
   localRematch: false,
   peerRematch: false,
@@ -8551,6 +9215,8 @@ const NetRoom = {
     this.cleanupTransports();
     this.active = false;
     this.isHost = false;
+    this.autoMatch = false;
+    this.matchType = 'custom';
     this.code = '';
     this.guestReady = false;
     this.peerName = '';
@@ -8572,21 +9238,25 @@ const NetRoom = {
     }
   },
 
-  createRoom() {
+  createRoom(opts = {}) {
     this.cleanupTransports();
     this.active = true;
     this.isHost = true;
-    this.code = this.generateCode();
+    this.autoMatch = !!opts.autoMatch;
+    this.matchType = opts.matchType || 'custom';
+    this.code = opts.fixedCode || this.generateCode();
     this.guestReady = false;
-    this.peerName = '';
+    this.peerName = opts.peerName || '';
     this.localRematch = false;
     this.peerRematch = false;
     this.matchCount = 0;
     this.rules = { maxHp: 100, turnSeconds: 50, cascadeMode: 'balanced' };
 
-    closeAllModals();
-    this.renderLobby('⏳ 正在开启房间通道...');
-    document.getElementById('modal-room-lobby').classList.add('open');
+    if (!this.autoMatch) {
+      closeAllModals();
+      this.renderLobby('⏳ 正在开启房间通道...');
+      document.getElementById('modal-room-lobby').classList.add('open');
+    }
 
     // 1. 同时开启同浏览器本地通道（方便本机双标签页秒连测试）
     if (typeof BroadcastChannel !== 'undefined') {
@@ -8645,7 +9315,7 @@ const NetRoom = {
     }
   },
 
-  joinRoom(rawCode) {
+  joinRoom(rawCode, opts = {}) {
     const code = String(rawCode || '').replace(/\D/g, '').slice(0, 6);
     if (code.length !== 6) {
       this.setEntryStatus('请输入完整的 6 位数字邀请码！', 'err');
@@ -8654,11 +9324,14 @@ const NetRoom = {
     this.cleanupTransports();
     this.active = true;
     this.isHost = false;
+    this.autoMatch = !!opts.autoMatch;
+    this.matchType = opts.matchType || 'custom';
     this.code = code;
-    this.guestReady = false;
+    this.guestReady = this.autoMatch;
+    if (opts.peerName) this.peerName = opts.peerName;
     this.localRematch = false;
     this.peerRematch = false;
-    this.setEntryStatus('⏳ 正在连接房间 ' + code + ' ...');
+    if (!this.autoMatch) this.setEntryStatus('⏳ 正在连接房间 ' + code + ' ...');
 
     // 先尝试 260ms 本地 BroadcastChannel 握手（同浏览器双标签页毫秒级直连）
     let resolvedLocal = false;
@@ -8673,10 +9346,12 @@ const NetRoom = {
           this.connected = true;
           if (d.payload.rules) this.rules = { ...this.rules, ...d.payload.rules };
           if (d.payload.nickname) this.peerName = String(d.payload.nickname);
-          this.send({ type: 'HELLO', team: state.playerTeamIds, nickname: AccountService.getDisplayName() });
-          closeAllModals();
-          this.onPeerConnected('📡 已连入房主（本地直连）');
-          document.getElementById('modal-room-lobby').classList.add('open');
+          this.send({ type: 'HELLO', team: state.playerTeamIds, nickname: AccountService.getDisplayName(), autoReady: this.autoMatch });
+          if (!this.autoMatch) {
+            closeAllModals();
+            this.onPeerConnected('📡 已连入房主（本地直连）');
+            document.getElementById('modal-room-lobby').classList.add('open');
+          }
           return;
         }
         if (this.transport === 'broadcast') this.handleMessage(d.payload);
@@ -8687,7 +9362,7 @@ const NetRoom = {
     setTimeout(() => {
       if (resolvedLocal || !this.active) return;
       if (typeof Peer === 'undefined') {
-        this.setEntryStatus('❌ 未检测到网络信令（且本机未找到该本地房间）', 'err');
+        if (!this.autoMatch) this.setEntryStatus('❌ 未检测到网络信令（且本机未找到该本地房间）', 'err');
         this.cleanupTransports();
         this.active = false;
         return;
@@ -8697,7 +9372,11 @@ const NetRoom = {
         this.peer = new Peer({ config: { iceServers: this.ICE_SERVERS } });
         let connectTimeout = setTimeout(() => {
           if (!this.connected && this.active) {
-            this.setEntryStatus('❌ 连接超时：请检查 6 位邀请码是否正确或房主是否在线', 'err');
+            if (this.autoMatch) {
+              Matchmaker.handleConnectFailure('连接对手超时，请重试匹配');
+            } else {
+              this.setEntryStatus('❌ 连接超时：请检查 6 位邀请码是否正确或房主是否在线', 'err');
+            }
             this.cleanupTransports();
             this.active = false;
           }
@@ -8710,9 +9389,11 @@ const NetRoom = {
           this.transport = 'peerjs';
           this.bindPeerConn(conn, () => {
             clearTimeout(connectTimeout);
-            this.send({ type: 'HELLO', team: state.playerTeamIds, nickname: AccountService.getDisplayName() });
-            closeAllModals();
-            document.getElementById('modal-room-lobby').classList.add('open');
+            this.send({ type: 'HELLO', team: state.playerTeamIds, nickname: AccountService.getDisplayName(), autoReady: this.autoMatch });
+            if (!this.autoMatch) {
+              closeAllModals();
+              document.getElementById('modal-room-lobby').classList.add('open');
+            }
           });
         });
         this.peer.on('error', (err) => {
@@ -8750,6 +9431,7 @@ const NetRoom = {
 
   onPeerConnected(label) {
     SoundFX.bonusMove();
+    if (this.autoMatch) return;
     this.renderLobby(label);
     showBanner(this.isHost ? '🎉 好友已加入房间！' : '🎉 成功加入好友房间！', 'linear-gradient(180deg, #51cf66, #2f9e44)', 1000);
   },
@@ -8757,13 +9439,27 @@ const NetRoom = {
   onPeerDisconnected() {
     if (!this.active) return;
     const wasInBattle = state.currentScreen === 'battle' && state.mode === 'pvp';
+    const isAuto = this.autoMatch;
     this.connected = false;
     this.guestReady = false;
     this.localRematch = false;
     this.peerRematch = false;
+
+    // 在线匹配（竞技/娱乐）对局中对手掉线/离开：未结束则判对手逃跑己方胜；已结束则不干扰结算弹窗
+    if (isAuto) {
+      this.cleanupTransports();
+      this.active = false;
+      this.autoMatch = false;
+      if (wasInBattle && !state.gameOver) {
+        showBanner('⚠️ 对手已断线逃跑，判定你获得胜利！', 'linear-gradient(180deg, #51cf66, #2f9e44)', 1300);
+        endGame(true, { opponentSurrendered: true });
+      }
+      return;
+    }
+
     if (this.isHost) {
       if (this.conn) { try { this.conn.close(); } catch (_) {} this.conn = null; }
-      if (wasInBattle) {
+      if (wasInBattle && !state.gameOver) {
         returnToHome(true);
         document.getElementById('modal-room-lobby').classList.add('open');
       }
@@ -8772,8 +9468,10 @@ const NetRoom = {
     } else {
       this.cleanupTransports();
       this.active = false;
-      if (wasInBattle) returnToHome(true);
-      closeAllModals();
+      if (wasInBattle && !state.gameOver) {
+        returnToHome(true);
+        closeAllModals();
+      }
       showBanner('⚠️ 房主已关闭房间或断开连接', 'linear-gradient(180deg, #ff6b6b, #e03131)', 1400);
     }
   },
@@ -8797,6 +9495,12 @@ const NetRoom = {
           this.peerTeam = [...msg.team];
         }
         if (msg.nickname) this.peerName = String(msg.nickname);
+        if (this.isHost && this.autoMatch && msg.autoReady) {
+          this.guestReady = true;
+          Matchmaker.stopUIOnly();
+          this.launchMatch();
+          return;
+        }
         this.renderLobby();
         break;
       case 'SET_READY':
@@ -8813,11 +9517,13 @@ const NetRoom = {
       case 'START_MATCH': {
         this.localRematch = false;
         this.peerRematch = false;
+        if (typeof Matchmaker !== 'undefined') Matchmaker.stopUIOnly();
         const myTeam = this.isHost ? msg.hostTeam : msg.guestTeam;
         const oppTeam = this.isHost ? msg.guestTeam : msg.hostTeam;
         const myTurnFirst = this.isHost ? (msg.firstTurn === 'host') : (msg.firstTurn === 'guest');
         enterBattle({
           mode: 'pvp',
+          matchType: msg.matchType || this.matchType || 'custom',
           seed: msg.seed,
           rules: msg.rules,
           myTeam,
@@ -8884,6 +9590,7 @@ const NetRoom = {
 
     const payload = {
       type: 'START_MATCH',
+      matchType: this.matchType || 'custom',
       seed,
       firstTurn,
       hostTeam: [...state.playerTeamIds],
@@ -9167,8 +9874,299 @@ document.getElementById('dock-pets').onclick = () => {
   openTeamModal('home');
 };
 document.getElementById('dock-stages').onclick = () => openPlayModesModal();
-document.getElementById('dock-shop').onclick = () => openComingSoonModal('shop');
+document.getElementById('dock-shop').onclick = () => openShopModal();
 document.getElementById('dock-friends').onclick = () => openCustomRoomEntry();
+
+// ==================== 14.85 在线纯随机匹配引擎 (竞技/娱乐)、段位体系与宠物商店 (V0.51) ====================
+const Matchmaker = {
+  searching: false,
+  mode: 'ranked', // 'ranked' | 'casual'
+  ticketId: '',
+  roomCode: '',
+  startedAt: 0,
+  timerHandle: null,
+  pollHandle: null,
+  localBc: null,
+  localClientId: Math.random().toString(36).slice(2, 10),
+
+  _setStatus(text) {
+    const el = document.getElementById('mm-status');
+    if (el) el.textContent = text;
+  },
+
+  _formatElapsed(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return `${m}:${s}`;
+  },
+
+  stopUIOnly() {
+    this.searching = false;
+    clearInterval(this.timerHandle);
+    clearInterval(this.pollHandle);
+    this.timerHandle = null;
+    this.pollHandle = null;
+    if (this.localBc) { try { this.localBc.close(); } catch (_) {} this.localBc = null; }
+    this.ticketId = '';
+    document.getElementById('modal-matchmaking')?.classList.remove('open');
+  },
+
+  handleConnectFailure(msg) {
+    this.stopUIOnly();
+    showBanner('⚠️ ' + msg, 'linear-gradient(180deg, #ff6b6b, #e03131)', 1400);
+  },
+
+  async cancel() {
+    const tid = this.ticketId;
+    this.stopUIOnly();
+    if (NetRoom.active && NetRoom.autoMatch) NetRoom.leaveRoom(true);
+    if (tid) CloudSyncClient.matchCancel(tid).catch(() => {});
+    showBanner('已取消在线匹配', 'linear-gradient(180deg, #868e96, #495057)', 850);
+  },
+
+  async start(matchType = 'ranked') {
+    SoundFX.init();
+    SoundFX.select();
+    if (this.searching) return;
+
+    this.searching = true;
+    this.mode = matchType === 'ranked' ? 'ranked' : 'casual';
+    this.ticketId = '';
+    this.roomCode = NetRoom.generateCode();
+    this.startedAt = Date.now();
+
+    closeAllModals();
+    const acc = AccountService.current || AccountService.init();
+    const rankInfo = getRankTierInfo(acc?.rankPoints || 0);
+    const isRanked = this.mode === 'ranked';
+
+    document.getElementById('mm-modal-title').textContent = isRanked ? '⚔️ 在线竞技匹配' : '🎉 在线娱乐匹配';
+    document.getElementById('mm-radar-img').src = isRanked ? rankInfo.emblemUrl : (AssetRegistry.uiUrls.ui_mode_ranked || 'assets/ui/ui_mode_ranked.png');
+    document.getElementById('mm-timer').textContent = '00:00';
+    this._setStatus('正在全服随机寻找同时匹配的训练家...');
+    document.getElementById('mm-sub').textContent = isRanked
+      ? `当前段位：${rankInfo.tier.name}（${rankInfo.points}分）· 胜+30分/+150💰 · 负-15分/+80💰`
+      : '娱乐模式纯随机匹配：不计排位段位 · 胜+120💰 / 负+60💰';
+    document.getElementById('modal-matchmaking').classList.add('open');
+
+    this.timerHandle = setInterval(() => {
+      if (!this.searching) return;
+      const elapsed = Math.floor((Date.now() - this.startedAt) / 1000);
+      document.getElementById('mm-timer').textContent = this._formatElapsed(elapsed);
+    }, 500);
+
+    // 1. 同浏览器多标签页极速随机撮合（BroadcastChannel，零延迟支持本机双窗实测）
+    let localMatched = false;
+    if (typeof BroadcastChannel !== 'undefined') {
+      const chName = `petgame-v51-mm-${this.mode}`;
+      this.localBc = new BroadcastChannel(chName);
+      this.localBc.onmessage = (ev) => {
+        const d = ev.data;
+        if (!this.searching || localMatched || !d || d.from === this.localClientId) return;
+        if (d.type === 'MM_SEEK') {
+          // 自己作为房主应答并开启隐形自动对局房间
+          localMatched = true;
+          const hostCode = this.roomCode;
+          NetRoom.createRoom({ autoMatch: true, matchType: this.mode, fixedCode: hostCode, peerName: d.nickname });
+          this.localBc.postMessage({
+            type: 'MM_ACCEPT',
+            from: this.localClientId,
+            to: d.from,
+            roomCode: hostCode,
+            nickname: AccountService.getDisplayName()
+          });
+          this._setStatus(`🎉 匹配成功！对手：${d.nickname}，正在进入战场...`);
+          if (this.ticketId) CloudSyncClient.matchCancel(this.ticketId).catch(() => {});
+        } else if (d.type === 'MM_ACCEPT' && d.to === this.localClientId) {
+          localMatched = true;
+          this._setStatus(`🎉 匹配成功！对手：${d.nickname}，正在进入战场...`);
+          if (this.ticketId) CloudSyncClient.matchCancel(this.ticketId).catch(() => {});
+          setTimeout(() => {
+            if (!this.searching) return;
+            NetRoom.joinRoom(d.roomCode, { autoMatch: true, matchType: this.mode, peerName: d.nickname });
+          }, 120);
+        }
+      };
+      this.localBc.postMessage({
+        type: 'MM_SEEK',
+        from: this.localClientId,
+        nickname: AccountService.getDisplayName(),
+        rankPoints: acc?.rankPoints || 0
+      });
+    }
+
+    // 2. 腾讯云开发 PostgreSQL 全服纯随机撮合（支持全国任意两台手机同时匹配）
+    if (CloudSyncClient.isEnabled()) {
+      const uniquePlayerKey = (acc?.isGuest ? `guest_${this.localClientId}` : acc.id);
+      const joinRes = await CloudSyncClient.matchJoin({
+        mode: this.mode,
+        accountId: uniquePlayerKey,
+        nickname: AccountService.getDisplayName(),
+        rankPoints: acc?.rankPoints || 0,
+        teamIds: state.playerTeamIds,
+        roomCode: this.roomCode
+      });
+      if (!this.searching || localMatched) return;
+
+      if (joinRes?.ok) {
+        if (joinRes.matched && joinRes.roomCode) {
+          this._setStatus(`🎉 匹配成功！对手：${joinRes.opponentName || '在线训练家'}，正在连线...`);
+          setTimeout(() => {
+            if (!this.searching) return;
+            NetRoom.joinRoom(joinRes.roomCode, {
+              autoMatch: true,
+              matchType: this.mode,
+              peerName: joinRes.opponentName || '在线训练家'
+            });
+          }, 260);
+          return;
+        }
+        // 进入队列等待：立刻以房主身份开启隐形自动房间等待对方连入
+        this.ticketId = joinRes.ticketId || '';
+        this.roomCode = joinRes.roomCode || this.roomCode;
+        NetRoom.createRoom({ autoMatch: true, matchType: this.mode, fixedCode: this.roomCode });
+        this._setStatus('🌐 已加入全服匹配池，等待同时匹配的对手...');
+
+        this.pollHandle = setInterval(async () => {
+          if (!this.searching || localMatched || !this.ticketId) return;
+          const poll = await CloudSyncClient.matchPoll(this.ticketId);
+          if (!this.searching || localMatched) return;
+          if (poll?.ok && poll.status === 'matched') {
+            clearInterval(this.pollHandle);
+            this.pollHandle = null;
+            this._setStatus(`🎉 匹配成功！对手：${poll.opponentName || '在线训练家'}，正在进入战场...`);
+          }
+        }, 1500);
+      } else {
+        this._setStatus('📡 等待本机/在线对手加入（云端匹配池初始化中）...');
+      }
+    }
+  }
+};
+
+function openRankInfoModal() {
+  SoundFX.select();
+  closeAllModals();
+  const pts = AccountService.current?.rankPoints || 0;
+  const info = getRankTierInfo(pts);
+  document.getElementById('rank-hero-img').src = info.emblemUrl;
+  document.getElementById('rank-hero-name').textContent = info.tier.name;
+  document.getElementById('rank-hero-pts').textContent = `当前排位积分：${info.points} 分`;
+  document.getElementById('rank-hero-prog').style.width = `${info.progressPct}%`;
+  document.getElementById('rank-hero-next').textContent = info.nextTier
+    ? `距下一段位「${info.nextTier.name}（${info.nextTier.min}分）」还差 ${info.toNext} 分`
+    : '👑 恭喜已登顶最高段位：王者驯宠师！';
+
+  const grid = document.getElementById('rank-tier-grid');
+  if (grid) {
+    grid.innerHTML = '';
+    RANK_TIERS.forEach((t, idx) => {
+      const next = RANK_TIERS[idx + 1];
+      const cell = document.createElement('div');
+      cell.className = 'rank-tier-cell' + (t.id === info.tier.id ? ' current' : '');
+      const imgUrl = AssetRegistry.uiUrls[t.assetKey] || t.file;
+      cell.innerHTML = `
+        <img src="${imgUrl}" alt="${t.name}">
+        <div class="rank-tier-name">${t.name.replace('驯宠师', '')}</div>
+        <div class="rank-tier-range">${next ? `${t.min}~${next.min - 1}分` : `${t.min}+分`}</div>
+      `;
+      grid.appendChild(cell);
+    });
+  }
+  document.getElementById('modal-rank-info').classList.add('open');
+}
+
+function renderShopModal() {
+  const acc = AccountService.current;
+  if (!acc) return;
+  const price = AccountService.getShopPetPrice();
+  const isFirstDiscount = (acc.shopPetPurchases || 0) === 0;
+
+  document.getElementById('shop-my-coins').textContent = `💰 ${acc.coins.toLocaleString()}`;
+  const banner = document.getElementById('shop-discount-banner');
+  if (banner) {
+    banner.classList.toggle('used', !isFirstDiscount);
+    banner.textContent = isFirstDiscount
+      ? '🎉 新人首购 5 折特惠：首次购买任意宠物仅需 500 金币（第二次恢复原价 1000 金币）！'
+      : '✨ 新人首购 5 折已使用，当前未拥有宠物均为原价 1000 金币';
+  }
+
+  const listEl = document.getElementById('shop-pet-list');
+  if (!listEl) return;
+  listEl.innerHTML = '';
+
+  SHOP_PETS.forEach(petId => {
+    const pet = PET_POOL[petId];
+    if (!pet) return;
+    const elem = ELEMENTS[pet.element];
+    const owned = AccountService.ownsPet(petId);
+    const card = document.createElement('div');
+    card.className = 'shop-pet-card' + (owned ? ' owned' : '');
+
+    card.innerHTML = `
+      ${!owned && isFirstDiscount ? '<span class="shop-discount-ribbon">🔥 新人首购 5 折</span>' : ''}
+      <div class="shop-pet-top">
+        <div class="shop-pet-art"><img src="${getPetArt(pet.id, false, false)}" alt="${pet.name}"></div>
+        <div class="shop-pet-meta">
+          <div class="team-pet-name">
+            <span>${pet.name}</span>
+            <span style="font-size:10px;padding:2px 7px;border-radius:999px;color:#fff;background:${elem.color};">${elem.name} · 耗能${pet.maxEnergy}</span>
+          </div>
+          <div class="team-pet-desc">【${pet.skillName}】${pet.desc}</div>
+          <div class="team-pet-evo">✨ 进化(${pet.evolveCost}🍓)：${pet.evolvedDesc}</div>
+        </div>
+      </div>
+      <div class="shop-pet-price-row">
+        <div>
+          ${owned
+            ? '<span style="font-size:12px;font-weight:900;color:#2b8a3e;">✅ 已永久拥有</span>'
+            : `${isFirstDiscount ? `<span class="shop-price-orig">💰 ${SHOP_PET_BASE_PRICE}</span>` : ''}<span class="shop-price-now">💰 ${price} 金币</span>`
+          }
+        </div>
+        <button class="shop-buy-btn ${owned ? 'owned-btn' : ''}" type="button" data-shop-pet="${petId}">
+          ${owned ? '🐾 去编队出战' : `💰 ${price} 立即购买`}
+        </button>
+      </div>
+    `;
+
+    const buyBtn = card.querySelector('[data-shop-pet]');
+    buyBtn.onclick = () => {
+      SoundFX.select();
+      if (owned) {
+        openTeamModal('home');
+        return;
+      }
+      const res = AccountService.buyShopPet(petId);
+      if (!res.ok) {
+        showBanner('⚠️ ' + res.error, 'linear-gradient(180deg, #ffa94d, #e8590c)', 1300);
+        return;
+      }
+      SoundFX.bonusMove();
+      renderShopModal();
+      const note = res.wasDiscount ? '（已享新人首购5折！）' : '';
+      showBanner(`🎉 购买成功！已解锁「${res.pet.name}」${note}`, 'linear-gradient(180deg, #51cf66, #2f9e44)', 1400);
+    };
+    listEl.appendChild(card);
+  });
+}
+
+function openShopModal() {
+  SoundFX.select();
+  closeAllModals();
+  renderShopModal();
+  document.getElementById('modal-shop').classList.add('open');
+}
+
+document.getElementById('btn-mode-ranked').onclick = () => Matchmaker.start('ranked');
+document.getElementById('btn-mode-casual').onclick = () => Matchmaker.start('casual');
+document.getElementById('btn-cancel-matchmaking').onclick = () => Matchmaker.cancel();
+document.getElementById('btn-home-rank-tier').onclick = openRankInfoModal;
+document.getElementById('btn-rank-go-match').onclick = () => Matchmaker.start('ranked');
+document.getElementById('btn-result-requeue').onclick = () => {
+  const nextMode = state.matchType === 'ranked' ? 'ranked' : 'casual';
+  returnToHome(false);
+  Matchmaker.start(nextMode);
+};
 
 // V0.49 每日登录签到弹窗
 function openDailyCheckinModal() {
@@ -9241,41 +10239,47 @@ async function openLeaderboardModal() {
   }
   if (!isCloud) {
     rows = AccountService.adapter.listAccounts()
-      .map(a => ({ nickname: a.nickname, wins: a.wins || 0, coins: a.coins || 0 }))
-      .sort((a, b) => (b.wins - a.wins) || (b.coins - a.coins))
+      .map(a => ({ nickname: a.nickname, rankPoints: a.rankPoints || 0, wins: a.wins || 0, coins: a.coins || 0 }))
+      .sort((a, b) => (b.rankPoints - a.rankPoints) || (b.wins - a.wins) || (b.coins - a.coins))
       .slice(0, 10);
   }
 
   if (banner && textEl) {
     banner.classList.toggle('online', isCloud);
     textEl.textContent = isCloud
-      ? '🟢 全服云端排行榜（按胜场与金币实时排序）'
-      : '🟡 本机排行榜（在账号中心接入国内云端后自动升级全服榜）';
+      ? '🟢 全服云端排行榜（按竞技积分 · 胜场 · 金币实时排序）'
+      : '🟡 本机排行榜（联网后自动显示全服竞技排位榜）';
   }
 
   listEl.innerHTML = '';
   const myName = AccountService.getDisplayName();
   if (rows.length === 0) {
-    listEl.innerHTML = '<div style="text-align:center;padding:12px;color:#875a3c;font-weight:800;">暂无上榜记录，快去打一局赢金币吧！</div>';
+    listEl.innerHTML = '<div style="text-align:center;padding:12px;color:#875a3c;font-weight:800;">暂无上榜记录，快去打一局排位赢积分吧！</div>';
     return;
   }
   rows.forEach((r, idx) => {
     const row = document.createElement('div');
     row.className = 'lb-row' + (r.nickname === myName ? ' me' : '');
     const rankCls = idx === 0 ? 'top1' : (idx === 1 ? 'top2' : (idx === 2 ? 'top3' : ''));
+    const tierInfo = getRankTierInfo(r.rankPoints || 0);
     const left = document.createElement('div');
-    left.style.cssText = 'display:flex;align-items:center;gap:8px;';
+    left.style.cssText = 'display:flex;align-items:center;gap:6px;min-width:0;';
     const badge = document.createElement('span');
     badge.className = 'lb-rank-badge ' + rankCls;
     badge.textContent = String(idx + 1);
+    const emblem = document.createElement('img');
+    emblem.src = tierInfo.emblemUrl;
+    emblem.alt = tierInfo.tier.name;
+    emblem.style.cssText = 'width:22px;height:22px;object-fit:contain;flex-shrink:0;';
     const nameSpan = document.createElement('span');
     nameSpan.textContent = r.nickname;
     left.appendChild(badge);
+    left.appendChild(emblem);
     left.appendChild(nameSpan);
 
     const right = document.createElement('div');
-    right.style.cssText = 'font-size:11px;color:#7a4b24;';
-    right.textContent = `🏆 ${r.wins}胜 · 💰 ${Number(r.coins || 0).toLocaleString()}`;
+    right.style.cssText = 'font-size:10.5px;color:#7a4b24;white-space:nowrap;';
+    right.textContent = `${tierInfo.points}分 · ${r.wins}胜 · 💰${Number(r.coins || 0).toLocaleString()}`;
     row.appendChild(left);
     row.appendChild(right);
     listEl.appendChild(row);
@@ -9795,6 +10799,10 @@ function bootGame() {
       openAccountModal('cloud');
     } else if (location.hash === '#daily') {
       openDailyCheckinModal();
+    } else if (location.hash === '#shop') {
+      openShopModal();
+    } else if (location.hash === '#rank') {
+      openRankInfoModal();
     } else if (startupAcc.returningRegistered && startupAcc.lastAccount) {
       openQuickLoginModal(startupAcc.lastAccount);
     }
