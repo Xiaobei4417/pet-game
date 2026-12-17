@@ -1,6 +1,6 @@
 {
     "version":  1,
-    "generatedAt":  "2026-12-17 14:49:47",
+    "generatedAt":  "2026-12-17 20:35:53",
     "assets":  {
                    "avatar_enemy":  {
                                         "file":  "assets/avatars/avatar_enemy.png",
@@ -58,12 +58,19 @@
                                      "height":  1280,
                                      "sizeKB":  135.7
                                  },
+                   "bg_home":  {
+                                   "file":  "assets/bg/bg_home.jpg",
+                                   "hash":  "4ad970ba",
+                                   "width":  720,
+                                   "height":  1280,
+                                   "sizeKB":  132
+                               },
                    "pet_dark_1":  {
                                       "file":  "assets/pets/pet_dark_1.png",
-                                      "hash":  "d0ab529b",
-                                      "width":  256,
+                                      "hash":  "0a7affec",
+                                      "width":  239,
                                       "height":  256,
-                                      "sizeKB":  79.5
+                                      "sizeKB":  91.5
                                   },
                    "pet_dark_2":  {
                                       "file":  "assets/pets/pet_dark_2.png",
@@ -74,10 +81,10 @@
                                   },
                    "pet_fire_1":  {
                                       "file":  "assets/pets/pet_fire_1.png",
-                                      "hash":  "beab54d6",
-                                      "width":  256,
+                                      "hash":  "d7b0deeb",
+                                      "width":  238,
                                       "height":  256,
-                                      "sizeKB":  90.6
+                                      "sizeKB":  115.1
                                   },
                    "pet_fire_2":  {
                                       "file":  "assets/pets/pet_fire_2.png",
@@ -88,10 +95,10 @@
                                   },
                    "pet_grass_1":  {
                                        "file":  "assets/pets/pet_grass_1.png",
-                                       "hash":  "966d914a",
-                                       "width":  256,
+                                       "hash":  "b002ebd8",
+                                       "width":  198,
                                        "height":  256,
-                                       "sizeKB":  89.5
+                                       "sizeKB":  82.6
                                    },
                    "pet_grass_2":  {
                                        "file":  "assets/pets/pet_grass_2.png",
@@ -116,10 +123,10 @@
                                    },
                    "pet_water_1":  {
                                        "file":  "assets/pets/pet_water_1.png",
-                                       "hash":  "8905e78f",
+                                       "hash":  "5aa7622b",
                                        "width":  256,
-                                       "height":  256,
-                                       "sizeKB":  90.8
+                                       "height":  240,
+                                       "sizeKB":  108
                                    },
                    "pet_water_2":  {
                                        "file":  "assets/pets/pet_water_2.png",
@@ -177,6 +184,20 @@
                                           "height":  728,
                                           "sizeKB":  246
                                       },
+                   "ui_coin":  {
+                                   "file":  "assets/ui/ui_coin.png",
+                                   "hash":  "86cf5358",
+                                   "width":  128,
+                                   "height":  128,
+                                   "sizeKB":  29.4
+                               },
+                   "ui_diamond":  {
+                                      "file":  "assets/ui/ui_diamond.png",
+                                      "hash":  "6ae3ab71",
+                                      "width":  128,
+                                      "height":  128,
+                                      "sizeKB":  21.5
+                                  },
                    "ui_fruit_icon":  {
                                          "file":  "assets/ui/ui_fruit_icon.png",
                                          "hash":  "b881d2c2",
@@ -191,6 +212,55 @@
                                     "height":  64,
                                     "sizeKB":  5.7
                                 },
+                   "ui_home_podium":  {
+                                          "file":  "assets/ui/ui_home_podium.png",
+                                          "hash":  "85174ec9",
+                                          "width":  320,
+                                          "height":  199,
+                                          "sizeKB":  111.1
+                                      },
+                   "ui_icon_daily":  {
+                                         "file":  "assets/ui/ui_icon_daily.png",
+                                         "hash":  "9ef15e90",
+                                         "width":  144,
+                                         "height":  144,
+                                         "sizeKB":  36.9
+                                     },
+                   "ui_icon_event":  {
+                                         "file":  "assets/ui/ui_icon_event.png",
+                                         "hash":  "5c5bed4b",
+                                         "width":  144,
+                                         "height":  144,
+                                         "sizeKB":  24.8
+                                     },
+                   "ui_icon_newbie":  {
+                                          "file":  "assets/ui/ui_icon_newbie.png",
+                                          "hash":  "6ff36d7d",
+                                          "width":  144,
+                                          "height":  144,
+                                          "sizeKB":  33.3
+                                      },
+                   "ui_icon_pack":  {
+                                        "file":  "assets/ui/ui_icon_pack.png",
+                                        "hash":  "3d7b2c52",
+                                        "width":  144,
+                                        "height":  144,
+                                        "sizeKB":  42.9
+                                    },
+                   "ui_icon_rank":  {
+                                        "file":  "assets/ui/ui_icon_rank.png",
+                                        "hash":  "291a02dd",
+                                        "width":  144,
+                                        "height":  144,
+                                        "sizeKB":  32.5
+                                    },
+                   "ui_icon_tasks":  {
+                                         "file":  "assets/ui/ui_icon_tasks.png",
+                                         "hash":  "b65247fd",
+                                         "width":  144,
+                                         "height":  144,
+                                         "sizeKB":  30.2
+                                     },
                    "ui_move":  {
                                    "file":  "assets/ui/ui_move.png",
                                    "hash":  "6b318f30",

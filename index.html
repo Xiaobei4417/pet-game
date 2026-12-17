@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>宠物对战消消乐 V0.47 — 全宠物技能重做版</title>
+<title>宠物对战消消乐 V0.49 — 全新童话主界面与国内云端账号</title>
 <style>
   /* ==================== 1. 全局重置与暖色调绘本竖屏框架 ==================== */
   * {
@@ -73,250 +73,403 @@
     display: flex;
   }
 
-  /* ==================== 1.6 经典手游大厅主界面 (#home-screen) ==================== */
+  /* ==================== 1.6 V0.49 全新童话梦幻手游大厅 (#home-screen) ==================== */
   #home-screen {
-    background: linear-gradient(180deg, #8fd3ff 0%, #d4f2ff 44%, #95db76 74%, #5ca644 100%);
+    background: linear-gradient(180deg, #74c4ff 0%, #bce7ff 46%, #94dc72 78%, #57a640 100%);
     background-size: cover;
-    background-position: center;
+    background-position: center bottom;
     background-repeat: no-repeat;
   }
 
-  /* 柔光绘本大气层遮罩，确保按钮与宠物清晰醒目 */
+  /* 顶部柔蓝天空微遮罩，提升顶栏可读性同时保留城堡草地通透感 */
   .home-backdrop-veil {
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(circle at 50% 42%, rgba(255, 252, 232, 0.24) 0%, rgba(255, 245, 210, 0.04) 48%, rgba(45, 26, 14, 0.28) 100%),
-      linear-gradient(180deg, rgba(64, 34, 14, 0.26) 0%, rgba(255, 255, 255, 0) 24%, rgba(255, 255, 255, 0) 68%, rgba(42, 22, 10, 0.42) 100%);
+      linear-gradient(180deg, rgba(48, 96, 178, 0.28) 0%, rgba(120, 185, 255, 0.04) 22%, rgba(255, 255, 255, 0) 64%, rgba(36, 74, 24, 0.28) 100%);
     pointer-events: none;
     z-index: 1;
   }
 
-  /* 顶部训练家信息条 */
+  /* 顶部琉璃天空蓝 HUD 状态栏 */
   .home-top-bar {
     position: relative;
-    z-index: 10;
-    padding: 10px 10px 8px;
+    z-index: 14;
+    padding: 10px 10px 6px;
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    background:
-      repeating-linear-gradient(90deg, rgba(255,235,195,0.06) 0px, rgba(255,235,195,0.06) 14px, transparent 14px, transparent 28px),
-      linear-gradient(180deg, rgba(154, 96, 54, 0.96) 0%, rgba(114, 65, 32, 0.96) 100%);
-    border-bottom: 3px solid #4a2812;
-    box-shadow:
-      inset 0 2px 0 rgba(255, 232, 185, 0.45),
-      0 5px 14px rgba(42, 20, 8, 0.35);
-    flex-shrink: 0;
-  }
-
-  .home-profile {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-    flex: 1;
-  }
-  .home-profile .avatar-medal {
-    width: 42px;
-    height: 42px;
-  }
-  .home-profile-info {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 0;
-  }
-  .home-player-name {
-    font-size: 12.5px;
-    font-weight: 900;
-    color: #fffdf7;
-    text-shadow: 0 1.5px 0 #592b0e;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    white-space: nowrap;
-  }
-  .home-lv-tag {
-    font-size: 9.5px;
-    font-weight: 900;
-    color: #5c2b05;
-    background: linear-gradient(180deg, #fff3b0, #ffc93c);
-    border: 1.5px solid #8a4908;
-    border-radius: 999px;
-    padding: 0 6px;
-    line-height: 1.45;
-  }
-  .home-res-row {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .home-res-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    padding: 1px 7px;
-    border-radius: 999px;
-    background: rgba(54, 26, 12, 0.65);
-    border: 1.5px solid rgba(255, 224, 166, 0.55);
-    color: #fff5db;
-    font-size: 10px;
-    font-weight: 900;
-    line-height: 1.45;
-  }
-
-  .home-top-actions {
-    display: flex;
-    align-items: center;
     gap: 6px;
     flex-shrink: 0;
   }
 
-  /* 标题牌匾 */
-  .home-title-wrap {
+  /* 左上角训练家头像 + 紫蓝磨砂胶囊（昵称 + Lv + 经验条） */
+  .home-profile {
     position: relative;
-    z-index: 8;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    flex: 1 1 auto;
+    max-width: 158px;
+    cursor: pointer;
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .home-profile:active {
+    transform: scale(0.95);
+  }
+  .home-profile .avatar-medal {
+    position: relative;
+    z-index: 3;
+    width: 46px;
+    height: 46px;
+    padding: 3px;
+    background: linear-gradient(145deg, #ffffff 0%, #c6d8ff 48%, #738ce0 100%);
+    border: 2px solid #596ec2;
+    box-shadow: 0 3px 10px rgba(34, 52, 118, 0.36), inset 0 1px 2px #fff;
+  }
+  .home-profile .avatar-medal-inner {
+    border: 1.5px solid #ffffff;
+    background: radial-gradient(circle at 35% 25%, #fff5f8, #ffd6e8);
+  }
+  .home-profile-pill {
+    position: relative;
+    z-index: 1;
+    margin-left: -14px;
+    padding: 4px 10px 5px 18px;
+    min-width: 0;
+    flex: 1;
+    border-radius: 0 18px 18px 0;
+    background: linear-gradient(180deg, rgba(114, 134, 212, 0.88) 0%, rgba(79, 98, 178, 0.9) 100%);
+    border: 1.5px solid rgba(230, 240, 255, 0.72);
+    box-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.45),
+      0 3px 10px rgba(32, 48, 108, 0.3);
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .home-player-name {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 1.5px 2px rgba(32, 44, 98, 0.72);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .home-player-name-text {
+    max-width: 80px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .home-cloud-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: #ffe066;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 5px rgba(255, 224, 102, 0.85);
+  }
+  .home-cloud-dot.online {
+    background: #51cf66;
+    box-shadow: 0 0 6px rgba(81, 207, 102, 0.95);
+  }
+  .home-lv-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .home-lv-tag {
+    font-size: 9px;
+    font-weight: 900;
+    color: #fff6c2;
+    text-shadow: 0 1px 1px rgba(28, 38, 92, 0.75);
+    line-height: 1.1;
+    flex-shrink: 0;
+  }
+  .home-lv-tag.guest {
+    color: #e4ecff;
+  }
+  .home-exp-track {
+    flex: 1;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(28, 38, 86, 0.62);
+    border: 1px solid rgba(205, 226, 255, 0.38);
+    overflow: hidden;
+  }
+  .home-exp-fill {
+    height: 100%;
+    width: 30%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #5ee7ff 0%, #3bc9ff 100%);
+    transition: width 0.35s ease;
+  }
+
+  /* 顶部双货币琉璃胶囊（金币 + 钻石 + 绿色加号） */
+  .home-currency-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .home-res-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 28px;
+    padding: 0 4px 0 24px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(64, 92, 168, 0.88) 0%, rgba(44, 68, 138, 0.92) 100%);
+    border: 1.5px solid rgba(214, 234, 255, 0.65);
+    box-shadow:
+      inset 0 2px 3px rgba(24, 38, 86, 0.45),
+      0 3px 8px rgba(28, 46, 102, 0.28);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 1.5px 2px rgba(20, 32, 74, 0.8);
+    cursor: pointer;
+    transition: transform 0.14s ease;
+  }
+  .home-res-pill:active {
+    transform: scale(0.95);
+  }
+  .home-res-icon {
+    position: absolute;
+    left: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 3px rgba(26, 36, 78, 0.42));
+    pointer-events: none;
+  }
+  .home-res-val {
+    min-width: 24px;
+    text-align: center;
+    padding: 0 2px;
+  }
+  .home-res-plus {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #9cf268 0%, #40c057 58%, #2b8a3e 100%);
+    border: 1.5px solid #e6ffd6;
+    box-shadow: 0 2px 4px rgba(18, 72, 26, 0.4);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 右上角圆润天空蓝设置按钮 */
+  .home-gear-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid #e2f2ff;
+    background: linear-gradient(180deg, #74b9ff 0%, #3b82f6 58%, #2563eb 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow:
+      inset 0 2px 3px rgba(255, 255, 255, 0.65),
+      0 3px 0 #1d4ed8,
+      0 5px 12px rgba(28, 56, 134, 0.36);
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .home-gear-btn:active {
+    transform: translateY(2px) scale(0.92);
+    box-shadow: 0 1px 0 #1d4ed8;
+  }
+  .home-gear-btn svg {
+    width: 20px;
+    height: 20px;
+    filter: drop-shadow(0 1.5px 1px rgba(20, 48, 120, 0.45));
+  }
+
+  /* 顶部四宫格活动图标排（每日登录 / 任务中心 / 超值礼包 / 排行榜） */
+  .home-shortcut-strip {
+    position: relative;
+    z-index: 12;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding: 4px 16px 2px;
+    flex-shrink: 0;
+  }
+  .home-top-icon-btn {
+    position: relative;
+    border: none;
+    background: transparent;
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-top: 12px;
-    padding: 0 16px;
-    flex-shrink: 0;
+    gap: 2px;
+    cursor: pointer;
+    padding: 2px;
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  .home-logo-plaque {
-    position: relative;
-    padding: 8px 22px 9px;
-    border-radius: 22px;
-    background: linear-gradient(180deg, #fff9ea 0%, #f9e3b8 62%, #efc988 100%);
-    border: 3px solid #7d451e;
-    box-shadow:
-      inset 0 2px 3px rgba(255, 255, 255, 0.92),
-      inset 0 -3px 5px rgba(176, 114, 48, 0.35),
-      0 5px 0 #5a2f12,
-      0 10px 22px rgba(48, 24, 8, 0.36);
-    text-align: center;
+  .home-top-icon-btn:active {
+    transform: scale(0.9);
   }
-  .home-logo-title {
-    font-size: 21px;
+  .home-top-icon-btn img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgba(34, 52, 98, 0.34));
+  }
+  .home-icon-caption {
+    font-size: 11px;
     font-weight: 900;
-    letter-spacing: 1px;
-    color: #7d3616;
+    color: #ffffff;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
     text-shadow:
-      0 1.5px 0 #fffdf7,
-      0 3px 6px rgba(130, 66, 20, 0.25);
-    line-height: 1.2;
+      0 1.5px 0 #324b8a,
+      0 -1px 0 #324b8a,
+      1.2px 0 0 #324b8a,
+      -1.2px 0 0 #324b8a,
+      0 3px 6px rgba(22, 34, 72, 0.55);
   }
-  .home-logo-sub {
-    margin-top: 2px;
-    font-size: 10.5px;
-    font-weight: 900;
-    color: #a15a26;
-    letter-spacing: 1.2px;
-  }
-  .home-ver-chip {
+  .home-dot-badge {
     position: absolute;
-    top: -10px;
-    right: -10px;
-    font-size: 9.5px;
-    font-weight: 900;
-    color: #fffdf7;
-    background: linear-gradient(180deg, #ff9f43 0%, #e8590c 100%);
-    border: 2px solid #7a3010;
+    top: 0;
+    right: 8px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
     border-radius: 999px;
-    padding: 1px 8px;
-    box-shadow: 0 2px 0 #5c220a;
+    background: linear-gradient(180deg, #ff6b7a, #e03131);
+    border: 1.5px solid #ffffff;
+    color: #fff;
+    font-size: 8.5px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(140, 20, 20, 0.45);
+  }
+  .home-dot-badge.hidden {
+    display: none;
   }
 
-  /* 中央大厅区域：两侧悬浮快捷入口 + 中央出战宠物展示 */
+  /* 隐蔽精致的版本小铭牌（右上角飘浮不抢主画面） */
+  .home-ver-chip {
+    position: absolute;
+    top: 52px;
+    right: 10px;
+    z-index: 11;
+    font-size: 9px;
+    font-weight: 900;
+    color: #ffffff;
+    background: rgba(56, 86, 168, 0.68);
+    border: 1px solid rgba(225, 240, 255, 0.65);
+    border-radius: 999px;
+    padding: 1px 7px;
+    backdrop-filter: blur(3px);
+    pointer-events: none;
+  }
+
+  /* 中央城堡草地出战宠物展示舞台 */
   .home-center-stage {
     position: relative;
     z-index: 8;
     flex: 1;
     min-height: 220px;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px 10px;
-  }
-
-  .home-side-rail {
-    position: absolute;
-    top: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    z-index: 12;
-  }
-  .home-side-rail.left { left: 10px; }
-  .home-side-rail.right { right: 10px; }
-
-  .home-float-btn {
-    position: relative;
-    width: 54px;
-    padding: 6px 4px 5px;
-    border-radius: 16px;
-    border: 2.5px solid #73401c;
-    background: linear-gradient(180deg, #fff9ec 0%, #f5dfb8 100%);
-    box-shadow:
-      inset 0 2px 2px rgba(255, 255, 255, 0.9),
-      0 3px 0 #542c10,
-      0 6px 12px rgba(42, 20, 8, 0.3);
-    display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2px;
-    cursor: pointer;
-    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  .home-float-btn:active {
-    transform: translateY(2px) scale(0.94);
-    box-shadow: 0 1px 0 #542c10;
-  }
-  .home-float-icon {
-    font-size: 20px;
-    line-height: 1.1;
-    filter: drop-shadow(0 2px 2px rgba(80, 42, 16, 0.25));
-  }
-  .home-float-label {
-    font-size: 10px;
-    font-weight: 900;
-    color: #5e3219;
-    white-space: nowrap;
-  }
-  .home-dot-badge {
-    position: absolute;
-    top: -4px;
-    right: -4px;
-    padding: 1px 5px;
-    border-radius: 999px;
-    background: linear-gradient(180deg, #ff7b89, #e03131);
-    border: 1.5px solid #fff7e6;
-    color: #fff;
-    font-size: 8px;
-    font-weight: 900;
-    box-shadow: 0 2px 4px rgba(120, 20, 20, 0.4);
+    justify-content: flex-end;
+    padding: 10px 8px 12px;
   }
 
-  /* 出战宠物展示台 */
   .home-showcase-wrap {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 8px;
     width: 100%;
-    padding: 12px 58px 0;
   }
+
+  .home-showcase-arena {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 390px;
+    padding: 0 10px;
+  }
+
   .home-showcase-pets {
     display: flex;
     align-items: flex-end;
-    justify-content: center;
-    gap: 14px;
+    justify-content: space-between;
     width: 100%;
+    gap: 10px;
   }
+
+  /* 中央闪耀 3D 金橙 VS 徽章（参考图核心视觉焦点） */
+  .home-vs-emblem {
+    position: absolute;
+    left: 50%;
+    bottom: 66px;
+    transform: translateX(-50%);
+    z-index: 5;
+    width: 66px;
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .home-vs-emblem::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 236, 140, 0.85) 0%, rgba(255, 190, 66, 0.32) 48%, rgba(255, 190, 66, 0) 74%);
+    animation: vsGlowPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes vsGlowPulse {
+    0%, 100% { transform: scale(0.94); opacity: 0.82; }
+    50%      { transform: scale(1.1); opacity: 1; }
+  }
+  .home-vs-text {
+    position: relative;
+    font-size: 36px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -1px;
+    background: linear-gradient(180deg, #fffdf0 0%, #ffe066 48%, #ff9f1c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 3px 0 #b85600) drop-shadow(0 0 12px rgba(255, 196, 56, 0.85));
+    padding-right: 4px;
+  }
+
+  /* 石质圆台宠物站台卡片 */
   .home-pet-card {
     position: relative;
+    flex: 1;
+    max-width: 162px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -328,130 +481,346 @@
   }
   .home-pet-podium {
     position: relative;
-    width: 112px;
-    height: 112px;
+    width: 148px;
+    height: 148px;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
   }
-  .home-pet-podium::before {
-    content: "";
+  .home-podium-stone {
     position: absolute;
-    bottom: 2px;
-    width: 96px;
-    height: 26px;
-    border-radius: 50%;
-    background: radial-gradient(ellipse at center, rgba(255, 248, 205, 0.82) 0%, rgba(145, 224, 118, 0.55) 55%, rgba(62, 130, 48, 0) 78%);
-    border: 2px solid rgba(255, 250, 225, 0.55);
-    box-shadow: 0 6px 14px rgba(40, 74, 24, 0.35);
-    z-index: 0;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 144px;
+    height: 86px;
+    object-fit: contain;
+    z-index: 1;
+    filter: drop-shadow(0 8px 10px rgba(34, 62, 24, 0.42));
+    pointer-events: none;
   }
-  .home-pet-podium img {
+  .home-pet-sprite {
     position: relative;
     z-index: 2;
-    width: 104px;
-    height: 104px;
+    width: 118px;
+    height: 118px;
+    margin-bottom: 30px;
     object-fit: contain;
-    filter: drop-shadow(0 8px 8px rgba(58, 34, 16, 0.34));
+    filter: drop-shadow(0 8px 10px rgba(40, 32, 18, 0.34));
     animation: petSoftBreathe 2.6s ease-in-out infinite;
   }
-  .home-pet-card:nth-child(2) .home-pet-podium img {
+  .home-pet-card:nth-child(2) .home-pet-sprite {
     animation-delay: 1.3s;
+    transform: scaleX(-1);
+    animation-name: petSoftBreatheMirror;
   }
+  @keyframes petSoftBreatheMirror {
+    0%, 100% { transform: scaleX(-1) translateY(0) scaleY(1); }
+    50%      { transform: scaleX(-1) translateY(-4px) scaleY(1.03); }
+  }
+  /* 石台底部紫色磨砂属性名牌 */
   .home-pet-pill {
     position: relative;
-    z-index: 3;
-    margin-top: -2px;
+    z-index: 4;
+    margin-top: -18px;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 2px 9px 2px 5px;
+    gap: 5px;
+    padding: 3px 12px 3px 6px;
     border-radius: 999px;
-    background: rgba(255, 250, 238, 0.94);
-    border: 2px solid #8c562c;
-    box-shadow: 0 3px 6px rgba(56, 30, 12, 0.25);
-    font-size: 11px;
+    background: linear-gradient(180deg, rgba(94, 96, 152, 0.92) 0%, rgba(62, 66, 118, 0.94) 100%);
+    border: 1.5px solid rgba(228, 236, 255, 0.72);
+    box-shadow: 0 4px 10px rgba(24, 34, 68, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.38);
+    font-size: 11.5px;
     font-weight: 900;
-    color: #5a311c;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(20, 24, 58, 0.8);
     white-space: nowrap;
   }
   .home-pet-pill img {
-    width: 16px;
-    height: 16px;
+    width: 17px;
+    height: 17px;
     object-fit: contain;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
   }
   .home-team-hint {
+    margin-top: 2px;
     padding: 3px 12px;
     border-radius: 999px;
-    background: rgba(68, 38, 18, 0.62);
-    border: 1.5px solid rgba(255, 236, 188, 0.55);
-    color: #fff7e2;
-    font-size: 10.5px;
-    font-weight: 800;
+    background: rgba(46, 74, 138, 0.56);
+    border: 1.5px solid rgba(226, 242, 255, 0.65);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 900;
     cursor: pointer;
-    backdrop-filter: blur(2px);
+    backdrop-filter: blur(3px);
+    text-shadow: 0 1px 2px rgba(20, 34, 72, 0.65);
   }
 
-  /* 中下部核心开始战斗区域（移除底栏后保持舒适的视觉重心与底部留白） */
+  /* 中下部：左侧限时活动 + 中央大号琉璃金黄「▶ 开始对战」 + 右侧新手福利 */
   .home-cta-area {
     position: relative;
-    z-index: 10;
-    padding: 8px 28px 46px;
+    z-index: 12;
+    padding: 4px 12px 10px;
     display: flex;
-    flex-direction: column;
     align-items: center;
+    justify-content: space-between;
     gap: 8px;
     flex-shrink: 0;
   }
+
+  .home-side-promo {
+    width: 72px;
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .home-side-promo:active {
+    transform: scale(0.9);
+  }
+  .home-side-promo img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 7px rgba(32, 46, 22, 0.4));
+  }
+  .home-promo-pill {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(96, 82, 162, 0.92), rgba(66, 54, 128, 0.94));
+    border: 1.5px solid rgba(235, 226, 255, 0.72);
+    color: #ffffff;
+    font-size: 9.5px;
+    font-weight: 900;
+    line-height: 1.25;
+    text-align: center;
+    white-space: nowrap;
+    box-shadow: 0 3px 6px rgba(24, 24, 62, 0.36);
+  }
+  .home-promo-pill.pink {
+    background: linear-gradient(180deg, #ff6fa8 0%, #d63384 100%);
+    border-color: #ffd6e8;
+  }
+  .home-promo-timer {
+    display: block;
+    font-size: 8.5px;
+    color: #ffe885;
+    font-variant-numeric: tabular-nums;
+  }
+
   .btn-start-battle {
     position: relative;
-    width: 100%;
-    max-width: 288px;
-    padding: 16px 22px;
-    border-radius: 24px;
-    border: 3px solid #1f5c2a;
-    background: linear-gradient(180deg, #82e87a 0%, #40c057 46%, #2b8a3e 100%);
-    color: #fffef9;
-    font-size: 20px;
+    flex: 1;
+    max-width: 224px;
+    height: 60px;
+    padding: 0 18px;
+    border-radius: 22px;
+    border: 3px solid #ffe885;
+    background: linear-gradient(180deg, #ffeb7a 0%, #ffc424 48%, #f59200 100%);
+    color: #ffffff;
+    font-size: 21px;
     font-weight: 900;
-    letter-spacing: 2.5px;
-    text-shadow: 0 2px 0 #1b5224, 0 4px 8px rgba(18, 66, 26, 0.45);
+    letter-spacing: 2px;
+    text-shadow:
+      0 2px 0 #b85800,
+      0 -1px 0 #b85800,
+      1.5px 0 0 #b85800,
+      -1.5px 0 0 #b85800,
+      0 4px 8px rgba(130, 56, 0, 0.45);
     box-shadow:
-      inset 0 3px 3px rgba(255, 255, 255, 0.72),
-      inset 0 -3px 4px rgba(20, 74, 30, 0.35),
-      0 6px 0 #1b5224,
-      0 14px 26px rgba(24, 52, 18, 0.48);
+      inset 0 4px 4px rgba(255, 255, 255, 0.78),
+      inset 0 -4px 6px rgba(204, 98, 0, 0.42),
+      0 6px 0 #c96800,
+      0 12px 24px rgba(84, 48, 8, 0.45);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
+    gap: 8px;
     transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s;
   }
   .btn-start-battle::after {
     content: "";
     position: absolute;
-    top: 4px;
+    top: 5px;
     left: 16px;
     right: 16px;
-    height: 7px;
+    height: 9px;
     border-radius: 999px;
-    background: linear-gradient(90deg, rgba(255,255,255,0.55), rgba(255,255,255,0.18));
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.16));
     pointer-events: none;
   }
   .btn-start-battle:active {
-    transform: translateY(4px) scale(0.98);
+    transform: translateY(4px) scale(0.97);
     box-shadow:
-      inset 0 2px 3px rgba(255, 255, 255, 0.5),
-      0 2px 0 #1b5224,
-      0 4px 10px rgba(24, 52, 18, 0.4);
+      inset 0 2px 3px rgba(255, 255, 255, 0.55),
+      0 2px 0 #c96800,
+      0 4px 10px rgba(84, 48, 8, 0.38);
   }
-  .home-mode-caption {
+  .btn-start-play-icon {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 2px 0 #b85800);
+  }
+
+  /* 底部悬浮琉璃蓝紫 5 键导航栏（首页 / 宠物 / 关卡 / 商城 / 好友） */
+  .home-bottom-dock-wrap {
+    position: relative;
+    z-index: 15;
+    padding: 4px 10px 12px;
+    flex-shrink: 0;
+  }
+  .home-bottom-dock {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    padding: 5px 6px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(112, 134, 212, 0.94) 0%, rgba(74, 96, 178, 0.96) 100%);
+    border: 2px solid rgba(214, 232, 255, 0.78);
+    box-shadow:
+      inset 0 2px 3px rgba(255, 255, 255, 0.45),
+      inset 0 -3px 5px rgba(34, 48, 108, 0.35),
+      0 6px 18px rgba(20, 32, 74, 0.48);
+    backdrop-filter: blur(6px);
+  }
+  .dock-tab-btn {
+    position: relative;
+    border: none;
+    background: transparent;
+    padding: 5px 2px 4px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: #dbe8ff;
+    cursor: pointer;
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease;
+  }
+  .dock-tab-btn:active {
+    transform: scale(0.92);
+  }
+  .dock-tab-btn svg {
+    width: 24px;
+    height: 24px;
+    filter: drop-shadow(0 2px 3px rgba(26, 40, 96, 0.4));
+  }
+  .dock-tab-label {
+    font-size: 10.5px;
+    font-weight: 900;
+    color: #e8f2ff;
+    text-shadow: 0 1.5px 2px rgba(24, 36, 86, 0.75);
+  }
+  .dock-tab-btn.active {
+    background: linear-gradient(180deg, #74ebff 0%, #2bc4ff 52%, #1898e8 100%);
+    border: 2px solid #d4f8ff;
+    margin: -6px 2px -2px;
+    padding: 7px 2px 5px;
+    box-shadow:
+      inset 0 2px 4px rgba(255, 255, 255, 0.8),
+      0 4px 12px rgba(18, 132, 224, 0.55);
+  }
+  .dock-tab-btn.active .dock-tab-label {
+    color: #fff380;
+    text-shadow: 0 1.5px 2px rgba(14, 72, 134, 0.9);
+  }
+
+  /* V0.49 每日签到 & 排行榜 & 云端接入弹窗样式 */
+  .daily-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 8px 0 10px;
+  }
+  .daily-cell {
+    padding: 7px 4px;
+    border-radius: 13px;
+    background: #fffdf8;
+    border: 2px solid #d9bfa0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .daily-cell.claimed {
+    background: linear-gradient(180deg, #eefcf2, #d3f9d8);
+    border-color: #40c057;
+  }
+  .daily-cell.today {
+    background: linear-gradient(180deg, #fffbe6, #ffe899);
+    border-color: #e68a00;
+    box-shadow: 0 0 10px rgba(255, 196, 56, 0.5);
+  }
+  .daily-cell-day { font-size: 10px; font-weight: 900; color: #7d5233; }
+  .daily-cell-val { font-size: 11px; font-weight: 900; color: #a85400; }
+  .lb-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .lb-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 13px;
+    background: #fffdf8;
+    border: 1.5px solid #d9bfa0;
+    font-size: 12px;
+    font-weight: 900;
+  }
+  .lb-row.me {
+    background: linear-gradient(180deg, #fffbe8, #ffefc2);
+    border-color: #e69d22;
+  }
+  .lb-rank-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #efe0c6;
+    color: #6b3d1e;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-size: 11px;
     font-weight: 900;
-    color: #fff9e8;
-    text-shadow: 0 1.5px 3px rgba(48, 24, 8, 0.8);
-    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+  .lb-rank-badge.top1 { background: linear-gradient(180deg, #ffe066, #f59f00); color: #5c2b00; }
+  .lb-rank-badge.top2 { background: linear-gradient(180deg, #e9ecef, #adb5bd); color: #343a40; }
+  .lb-rank-badge.top3 { background: linear-gradient(180deg, #ffd8a8, #e8893c); color: #5c2808; }
+  .cloud-status-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: #fff6e0;
+    border: 1.5px solid #d4a359;
+    font-size: 11px;
+    font-weight: 900;
+    color: #6b3d1e;
+    margin-bottom: 8px;
+  }
+  .cloud-status-banner.online {
+    background: #ebfaee;
+    border-color: #51cf66;
+    color: #1e6b2d;
   }
 
   /* ==================== 1.7 选择玩法弹窗 (#modal-play-modes) ==================== */
@@ -2061,6 +2430,8 @@
   }
   #modal-team { z-index: 86; }
   #modal-soon { z-index: 88; }
+  #modal-account { z-index: 90; }
+  #modal-quick-login { z-index: 92; }
 
   .modal-card {
     width: 100%;
@@ -2176,6 +2547,310 @@
     box-shadow: inset 0 2px 2px #fff, 0 3px 0 #7a481c;
     cursor: pointer;
     margin-top: 8px;
+  }
+
+  .btn-danger {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    border: 2.5px solid #8c1d28;
+    background: linear-gradient(180deg, #ff7b89 0%, #e03131 58%, #b81d2a 100%);
+    color: #fffdf7;
+    font-size: 13.5px;
+    font-weight: 900;
+    text-shadow: 0 1.5px 0 #7a141e;
+    box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.45), 0 3px 0 #7a141e;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .btn-danger:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #7a141e;
+  }
+
+  /* V0.48 投降二次确认盒 & 结算金币奖励卡片 */
+  .surrender-confirm-box {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 15px;
+    background: linear-gradient(180deg, #fff3f3 0%, #ffe3e3 100%);
+    border: 2px solid #e03131;
+    text-align: center;
+    animation: modalPop 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .surrender-confirm-box.open {
+    display: block;
+  }
+  .surrender-confirm-text {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #8c1d28;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .surrender-confirm-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .surrender-confirm-actions button {
+    flex: 1;
+    margin-top: 0;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .result-reward-box {
+    margin: 0 0 10px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #fff8d9 0%, #ffe8a3 100%);
+    border: 2px solid #d4891c;
+    box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.85), 0 3px 8px rgba(130, 74, 14, 0.14);
+    text-align: center;
+  }
+  .result-reward-box.zero {
+    background: linear-gradient(180deg, #f7f1ea 0%, #ebdfd1 100%);
+    border-color: #b59b80;
+  }
+  .result-reward-gain {
+    font-size: 17px;
+    font-weight: 900;
+    color: #9e4d00;
+    text-shadow: 0 1px 0 #fffdf5;
+  }
+  .result-reward-box.zero .result-reward-gain {
+    color: #7d5b42;
+    font-size: 14px;
+  }
+  .result-reward-total {
+    margin-top: 3px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #7d4e24;
+  }
+
+  /* V0.48 账号管理与快速登录弹窗样式 */
+  .acc-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 11px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #fff9ea 0%, #f6e1b8 100%);
+    border: 2px solid #c99248;
+    margin-bottom: 10px;
+    box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.9);
+  }
+  .acc-summary-card .avatar-medal {
+    width: 48px;
+    height: 48px;
+  }
+  .acc-summary-meta {
+    flex: 1;
+    min-width: 0;
+  }
+  .acc-summary-name {
+    font-size: 14.5px;
+    font-weight: 900;
+    color: #5a2e14;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .acc-type-pill {
+    font-size: 9.5px;
+    font-weight: 900;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #d3f9d8;
+    border: 1px solid #40c057;
+    color: #1f6b2f;
+  }
+  .acc-type-pill.guest {
+    background: #efe2cb;
+    border-color: #bfa07a;
+    color: #7a5234;
+  }
+  .acc-summary-stats {
+    margin-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #7a4b24;
+  }
+  .acc-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .acc-tab {
+    flex: 1;
+    padding: 6px 4px;
+    border-radius: 12px;
+    border: 2px solid #b88c5e;
+    background: #efe0c6;
+    color: #7d5233;
+    font-size: 11.5px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .acc-tab.active {
+    background: linear-gradient(180deg, #fff2b2 0%, #ffd166 100%);
+    border-color: #9e5608;
+    color: #5a2c06;
+    box-shadow: inset 0 2px 2px #fff, 0 2px 0 #8a4906;
+  }
+  .acc-pane {
+    display: none;
+  }
+  .acc-pane.active {
+    display: block;
+  }
+  .acc-form-group {
+    margin-bottom: 8px;
+  }
+  .acc-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 900;
+    color: #6b3d1e;
+    margin-bottom: 3px;
+  }
+  .acc-input, .acc-textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 12px;
+    border: 2px solid #c49b6c;
+    background: #fffdf8;
+    color: #4f2912;
+    font-size: 13px;
+    font-weight: 800;
+    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
+    font-family: inherit;
+  }
+  .acc-input:focus, .acc-textarea:focus {
+    border-color: #e68a19;
+    box-shadow: 0 0 0 3px rgba(255, 196, 61, 0.28);
+  }
+  .acc-textarea {
+    min-height: 68px;
+    resize: none;
+    font-size: 11px;
+    word-break: break-all;
+    line-height: 1.4;
+  }
+  .acc-check-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #7a4b24;
+    margin: 6px 0 4px;
+    cursor: pointer;
+  }
+  .acc-msg {
+    min-height: 18px;
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    color: #a65910;
+  }
+  .acc-msg.err { color: #d62839; }
+  .acc-msg.ok  { color: #2b8a3e; }
+  .acc-saved-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .acc-saved-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 13px;
+    background: #fffdf8;
+    border: 1.5px solid #d4b690;
+  }
+  .acc-saved-item.current {
+    background: linear-gradient(180deg, #f2fff5 0%, #dbf8e2 100%);
+    border-color: #37b24d;
+  }
+  .acc-saved-info {
+    min-width: 0;
+    flex: 1;
+  }
+  .acc-saved-title {
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #5a2e14;
+  }
+  .acc-saved-sub {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #875a3c;
+  }
+  .acc-mini-btn {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1.5px solid #8a511c;
+    background: linear-gradient(180deg, #fff5cf, #ffd46b);
+    color: #5a2c08;
+    font-size: 10.5px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .acc-arch-note {
+    margin-top: 10px;
+    padding: 7px 9px;
+    border-radius: 11px;
+    background: #fff6e0;
+    border: 1.5px dashed #d4a359;
+    font-size: 10.5px;
+    color: #7d4e24;
+    line-height: 1.45;
+  }
+  .quick-login-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding: 4px 2px 2px;
+  }
+  .quick-login-hero .avatar-medal {
+    width: 64px;
+    height: 64px;
+  }
+  .quick-login-name {
+    font-size: 17px;
+    font-weight: 900;
+    color: #5a2e14;
+  }
+  .quick-login-res {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .quick-login-pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #fff5d6;
+    border: 1.5px solid #d49635;
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #6b3b12;
   }
 
   .team-tabs {
@@ -2407,89 +3082,143 @@
     .pet-sprite-wrap, .pet-sprite-img { width: 70px; height: 70px; }
     .pet-hud-plate { width: 102px; }
     #board-section { padding: 5px 8px 8px; }
-    .home-title-wrap { margin-top: 8px; }
-    .home-logo-title { font-size: 18px; }
-    .home-pet-podium { width: 96px; height: 96px; }
-    .home-pet-podium img { width: 88px; height: 88px; }
-    .btn-start-battle { padding: 12px 18px; font-size: 18px; }
+    .home-top-icon-btn img { width: 40px; height: 40px; }
+    .home-pet-podium { width: 126px; height: 126px; }
+    .home-podium-stone { width: 124px; height: 72px; }
+    .home-pet-sprite { width: 96px; height: 96px; margin-bottom: 24px; }
+    .home-vs-emblem { bottom: 52px; }
+    .btn-start-battle { height: 52px; font-size: 18px; }
+    .home-side-promo img { width: 42px; height: 42px; }
   }
 </style>
 </head>
 <body>
 
 <div id="game-shell">
-  <!-- ==================== 主界面大厅 (V0.40 经典手游大厅风) ==================== -->
+  <!-- ==================== 主界面大厅 (V0.49 全新童话城堡草地重制版) ==================== -->
   <div id="home-screen" class="game-screen active">
     <div class="home-backdrop-veil"></div>
+    <span class="home-ver-chip">V0.49</span>
 
-    <!-- 顶部玩家信息与系统快捷栏 -->
+    <!-- 顶部琉璃天空蓝 HUD：头像资料 + 金币 + 钻石 + 设置 -->
     <div class="home-top-bar">
-      <div class="home-profile">
+      <div class="home-profile" id="btn-home-profile" role="button" tabindex="0" title="点击管理账号与云端同步">
         <div class="avatar-medal">
           <div class="avatar-medal-inner" id="home-avatar-player"></div>
         </div>
-        <div class="home-profile-info">
+        <div class="home-profile-pill">
           <div class="home-player-name">
-            <span>驯宠师</span>
-            <span class="home-lv-tag">Lv.1</span>
+            <span class="home-player-name-text" id="home-player-name-text">游客驯宠师</span>
+            <span class="home-cloud-dot" id="home-cloud-dot" title="本地模式（可接入国内云端）"></span>
           </div>
-          <div class="home-res-row">
-            <span class="home-res-pill" title="金币（后续版本开放）">💰 1,280</span>
-            <span class="home-res-pill" title="体力（后续版本开放）">⚡ 30/30</span>
+          <div class="home-lv-row">
+            <span class="home-lv-tag guest" id="home-lv-tag">游客</span>
+            <div class="home-exp-track"><div class="home-exp-fill" id="home-exp-fill"></div></div>
           </div>
         </div>
       </div>
 
-      <div class="home-top-actions">
-        <button class="wood-icon-btn" id="btn-home-rules" title="玩法详解">📖</button>
-        <button class="wood-icon-btn" id="btn-home-assets" title="素材资源状态">📁</button>
-        <button class="wood-icon-btn" id="btn-home-settings" title="游戏设置">⚙️</button>
-      </div>
-    </div>
-
-    <!-- 游戏标题牌匾 -->
-    <div class="home-title-wrap">
-      <div class="home-logo-plaque">
-        <span class="home-ver-chip">V0.47</span>
-        <div class="home-logo-title">宠物对战消消乐</div>
-        <div class="home-logo-sub">✦ 暖色绘本 · 策略三消对决 ✦</div>
-      </div>
-    </div>
-
-    <!-- 中部：两侧快捷功能图标 + 中央出战宠物展示台 -->
-    <div class="home-center-stage">
-      <!-- 左侧快捷功能：每日任务 / 签到 -->
-      <div class="home-side-rail left">
-        <button class="home-float-btn" data-soon="tasks" type="button" title="每日任务与签到">
-          <span class="home-dot-badge">NEW</span>
-          <span class="home-float-icon">📋</span>
-          <span class="home-float-label">任务签到</span>
+      <div class="home-currency-group">
+        <button class="home-res-pill coins" id="btn-home-coins" type="button" title="金币（对战与签到获得）">
+          <img class="home-res-icon" id="img-ui-coin" src="assets/ui/ui_coin.png" alt="金币">
+          <span class="home-res-val" id="home-coins">0</span>
+          <span class="home-res-plus">+</span>
+        </button>
+        <button class="home-res-pill diamonds" id="btn-home-diamonds" type="button" title="钻石（稀有货币）">
+          <img class="home-res-icon" id="img-ui-diamond" src="assets/ui/ui_diamond.png" alt="钻石">
+          <span class="home-res-val" id="home-diamonds">0</span>
+          <span class="home-res-plus">+</span>
         </button>
       </div>
 
-      <!-- 中央出战宠物展示 -->
-      <div class="home-showcase-wrap">
-        <div class="home-showcase-pets" id="home-showcase-pets"></div>
-        <button class="home-team-hint" id="btn-home-quick-team" type="button">🐾 当前出战阵容 · 点击编队替换</button>
-      </div>
-
-      <!-- 右侧快捷功能：背包 / 道具 -->
-      <div class="home-side-rail right">
-        <button class="home-float-btn" data-soon="bag" type="button" title="背包与道具">
-          <span class="home-float-icon">🎒</span>
-          <span class="home-float-label">背包道具</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- 中下部：核心大入口「开始战斗」（点击弹出玩法选择窗口） -->
-    <div class="home-cta-area">
-      <button class="btn-start-battle" id="btn-open-modes" type="button">
-        <span>⚔️</span>
-        <span>开始战斗</span>
+      <button class="home-gear-btn" id="btn-home-settings" type="button" title="游戏设置 / 玩法 / 素材">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.14 7.14 0 0 0-1.63-.94l-.36-2.54a.49.49 0 0 0-.49-.42h-3.84a.49.49 0 0 0-.49.42l-.36 2.54c-.58.23-1.13.55-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.31.61.22l2.39-.96c.5.39 1.05.71 1.63.94l.36 2.54c.04.24.25.42.49.42h3.84c.24 0 .45-.18.49-.42l.36-2.54c.58-.23 1.13-.55 1.63-.94l2.39.96c.22.09.48 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Z"/>
+        </svg>
       </button>
-      <div class="home-mode-caption">点击选择玩法 · 竞技 / 娱乐 / 人机 / 自定义房间</div>
     </div>
+
+    <!-- 顶部 4 枚立体活动入口图标 -->
+    <div class="home-shortcut-strip">
+      <button class="home-top-icon-btn" id="btn-home-daily" type="button" title="每日登录领金币">
+        <span class="home-dot-badge" id="badge-daily-dot">!</span>
+        <img id="img-icon-daily" src="assets/ui/ui_icon_daily.png" alt="每日登录">
+        <span class="home-icon-caption">每日登录</span>
+      </button>
+      <button class="home-top-icon-btn" data-soon="tasks" type="button" title="任务中心">
+        <img id="img-icon-tasks" src="assets/ui/ui_icon_tasks.png" alt="任务中心">
+        <span class="home-icon-caption">任务中心</span>
+      </button>
+      <button class="home-top-icon-btn" data-soon="pack" type="button" title="超值礼包">
+        <img id="img-icon-pack" src="assets/ui/ui_icon_pack.png" alt="超值礼包">
+        <span class="home-icon-caption">超值礼包</span>
+      </button>
+      <button class="home-top-icon-btn" id="btn-home-rank" type="button" title="驯宠师排行榜">
+        <img id="img-icon-rank" src="assets/ui/ui_icon_rank.png" alt="排行榜">
+        <span class="home-icon-caption">排行榜</span>
+      </button>
+    </div>
+
+    <!-- 中部草地石台双宠展示区 + 闪耀 VS 徽章 -->
+    <div class="home-center-stage">
+      <div class="home-showcase-wrap">
+        <div class="home-showcase-arena">
+          <div class="home-vs-emblem" aria-hidden="true">
+            <span class="home-vs-text">VS</span>
+          </div>
+          <div class="home-showcase-pets" id="home-showcase-pets"></div>
+        </div>
+        <button class="home-team-hint" id="btn-home-quick-team" type="button">🐾 点击宠物查看技能 · 编队替换出战阵容</button>
+      </div>
+    </div>
+
+    <!-- 中下部：左侧限时活动 + 中央大号金黄「▶ 开始对战」 + 右侧新手福利 -->
+    <div class="home-cta-area">
+      <button class="home-side-promo" data-soon="event" type="button" title="限时活动">
+        <img id="img-icon-event" src="assets/ui/ui_icon_event.png" alt="限时活动">
+        <span class="home-promo-pill">限时活动<span class="home-promo-timer" id="home-event-timer">12:00:00</span></span>
+      </button>
+
+      <button class="btn-start-battle" id="btn-open-modes" type="button">
+        <span class="btn-start-play-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="#fffdf5">
+            <path d="M6.5 4.8c0-1.1 1.2-1.8 2.1-1.2l11.2 7.2c.9.6.9 1.8 0 2.4L8.6 20.4c-.9.6-2.1-.1-2.1-1.2V4.8Z"/>
+          </svg>
+        </span>
+        <span>开始对战</span>
+      </button>
+
+      <button class="home-side-promo" data-soon="newbie" type="button" title="新手福利">
+        <img id="img-icon-newbie" src="assets/ui/ui_icon_newbie.png" alt="新手福利">
+        <span class="home-promo-pill pink">新手福利</span>
+      </button>
+    </div>
+
+    <!-- 底部悬浮琉璃蓝紫 5 键导航栏 -->
+    <nav class="home-bottom-dock-wrap" aria-label="大厅主导航">
+      <div class="home-bottom-dock">
+        <button class="dock-tab-btn active" id="dock-home" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 3.2 10.4a1 1 0 0 0 .64 1.77H5.5v7.33c0 .83.67 1.5 1.5 1.5h3.5v-5.5h3V21H17c.83 0 1.5-.67 1.5-1.5v-7.33h1.66a1 1 0 0 0 .64-1.77L12 3.2Z"/></svg>
+          <span class="dock-tab-label">首页</span>
+        </button>
+        <button class="dock-tab-btn" id="dock-pets" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 10.5c1.1 0 2-1.1 2-2.5S8.6 5.5 7.5 5.5 5.5 6.6 5.5 8s.9 2.5 2 2.5Zm9 0c1.1 0 2-1.1 2-2.5s-.9-2.5-2-2.5-2 1.1-2 2.5.9 2.5 2 2.5ZM4.8 14.5c1 0 1.8-.9 1.8-2s-.8-2-1.8-2-1.8.9-1.8 2 .8 2 1.8 2Zm14.4 0c1 0 1.8-.9 1.8-2s-.8-2-1.8-2-1.8.9-1.8 2 .8 2 1.8 2ZM12 11.5c-2.6 0-5.2 2.2-5.2 4.9 0 1.7 1.3 2.6 2.9 2.6 1 0 1.7-.4 2.3-.4s1.3.4 2.3.4c1.6 0 2.9-.9 2.9-2.6 0-2.7-2.6-4.9-5.2-4.9Z"/></svg>
+          <span class="dock-tab-label">宠物</span>
+        </button>
+        <button class="dock-tab-btn" id="dock-stages" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 16.7l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 2.8Z"/></svg>
+          <span class="dock-tab-label">关卡</span>
+        </button>
+        <button class="dock-tab-btn" id="dock-shop" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 5h15l1.3 4.4c.3 1-.3 2.1-1.3 2.4V19a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4.5 19v-7.2c-1-.3-1.6-1.4-1.3-2.4L4.5 5Zm5 13.5h5v-4.5h-5v4.5Z"/></svg>
+          <span class="dock-tab-label">商城</span>
+        </button>
+        <button class="dock-tab-btn" id="dock-friends" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm7 1a2.8 2.8 0 1 0 0-5.6A2.8 2.8 0 0 0 16 12Zm-7 1.5c-3.1 0-5.8 1.6-5.8 4.2V19c0 .6.4 1 1 1h9.6c.6 0 1-.4 1-1v-1.3c0-2.6-2.7-4.2-5.8-4.2Zm7 .5c-.5 0-1 .1-1.5.2 1.2.9 2 2.1 2 3.5V20h3.7c.5 0 .8-.4.8-.9v-1c0-2.3-2.2-4.1-5-4.1Z"/></svg>
+          <span class="dock-tab-label">好友</span>
+        </button>
+      </div>
+    </nav>
   </div>
 
   <!-- ==================== 战斗界面容器 (#battle-screen) ==================== -->
@@ -2648,6 +3377,10 @@
         <p>• 消除 3 颗及以上 <b>草莓果实</b> 可收集果实，每位训练家最多持有 <b>5 颗果实</b>。</p>
         <p>• <b>宠物进化（3 果实）</b>：自己回合内持有 <b>≥ 3 颗果实</b> 且有剩余行动点时，点击未进化宠物头顶的 <b>「✨ 进化 (3🍓)」</b>，消耗 <b>3 颗果实 + 1 行动点</b> 即可进化为高阶 <b>★</b> 形态！</p>
         <p>• <b>满溢回血（5/5 上限）</b>：当果实已达 <b>5 颗上限</b> 或本次收集超出 5 颗时，果实封顶 5/5 并触发一次 <b>回复 5 点生命值</b>！</p>
+        <p style="margin-top:8px;"><strong>5. 对战金币奖励与投降机制：</strong></p>
+        <p>• <b>人机对决</b>：胜利奖励 <b>+100 💰</b>，失败奖励 <b>+30 💰</b>。</p>
+        <p>• <b>好友对战</b>：获胜方奖励 <b>+150 💰</b>，失败方奖励 <b>+100 💰</b>。</p>
+        <p>• <b>对局投降</b>：在暂停菜单点击「投降」会直接判负且 <b>不发放金币奖励</b>（好友对战中对手将自动获胜并领取 150 金币）。</p>
         <button class="btn-primary" data-close="modal-rules">明白，开始对战！</button>
       </div>
     </div>
@@ -2681,6 +3414,10 @@
       </div>
       <div class="modal-body">
         <div style="text-align:center; font-size:13.5px; font-weight:900; margin-bottom:10px;" id="result-subtitle">你的策略配合无懈可击！</div>
+        <div class="result-reward-box" id="result-reward-box">
+          <div class="result-reward-gain" id="result-reward-gain">💰 +100 金币</div>
+          <div class="result-reward-total" id="result-reward-total">当前余额：💰 100 · 💎 0</div>
+        </div>
         <div class="stat-row"><span>总回合数</span><span id="stat-turns">0</span></div>
         <div class="stat-row"><span>我方释放技能次数</span><span id="stat-skills">0</span></div>
         <div class="stat-row"><span>我方完成进化次数</span><span id="stat-evolves">0</span></div>
@@ -2707,8 +3444,9 @@
         </div>
         <div class="setting-row">
           <span>📦 当前版本</span>
-          <span style="color:#a15a26;">V0.47 全宠物技能重做版</span>
+          <span style="color:#a15a26;">V0.49 童话大厅与国内云端账号版</span>
         </div>
+        <button class="btn-secondary" id="btn-setting-account" type="button">👤 账号管理与国内云端同步</button>
         <button class="btn-secondary" id="btn-setting-rules" type="button">📖 查看玩法详解</button>
         <button class="btn-secondary" id="btn-setting-assets" type="button">📁 外置素材资源管理</button>
         <button class="btn-primary" data-close="modal-settings" type="button">完成</button>
@@ -2716,12 +3454,12 @@
     </div>
   </div>
 
-  <!-- ==================== 对局暂停菜单弹窗 (V0.43) ==================== -->
+  <!-- ==================== 对局暂停菜单弹窗 (V0.48 投降机制) ==================== -->
   <div class="modal-overlay" id="modal-pause">
     <div class="modal-card">
       <div class="modal-header">
         <div class="modal-title">⏸ 对局暂停</div>
-        <button class="modal-close" data-close="modal-pause">✕</button>
+        <button class="modal-close" id="btn-pause-close" type="button">✕</button>
       </div>
       <div class="modal-body">
         <div class="setting-row">
@@ -2729,7 +3467,17 @@
           <button class="setting-toggle-btn" id="btn-pause-sound" type="button">已开启</button>
         </div>
         <button class="btn-primary" id="btn-pause-resume" type="button">▶ 继续战斗</button>
-        <button class="btn-secondary" id="btn-pause-home" type="button">🚪 退出对局并返回大厅</button>
+        <button class="btn-danger" id="btn-pause-surrender" type="button">🏳️ 投降（无金币奖励）</button>
+        <div class="surrender-confirm-box" id="pause-surrender-confirm">
+          <div class="surrender-confirm-text">
+            ⚠️ 确认要投降吗？<br>
+            投降将直接判定本局失败，且<b>无法获得任何金币奖励</b>。
+          </div>
+          <div class="surrender-confirm-actions">
+            <button class="btn-secondary" id="btn-cancel-surrender" type="button">再想想</button>
+            <button class="btn-danger" id="btn-confirm-surrender" type="button">确认投降</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -2761,14 +3509,14 @@
             <span class="mode-badge">已开放</span>
             <div class="mode-icon-box">🤖</div>
             <div class="mode-title">人机对决</div>
-            <div class="mode-sub">5×7 元素消消乐<br>智能 AI 实战</div>
+            <div class="mode-sub">智能 AI 实战<br>胜 +100💰 / 负 +30💰</div>
           </button>
 
           <button class="mode-card playable-room" id="btn-mode-custom" type="button">
             <span class="mode-badge">已开放</span>
             <div class="mode-icon-box">🏠</div>
             <div class="mode-title">自定义房间</div>
-            <div class="mode-sub">6 位邀请码直连<br>好友实时对战</div>
+            <div class="mode-sub">6 位码好友实时对战<br>胜 +150💰 / 负 +100💰</div>
           </button>
         </div>
         <div class="mode-modal-tip">✨ 当前已开放「人机对决」与「自定义房间」好友联机！</div>
@@ -2903,11 +3651,177 @@
       </div>
     </div>
   </div>
+
+  <!-- ==================== 账号管理与存档码弹窗 (V0.48) ==================== -->
+  <div class="modal-overlay" id="modal-account">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">👤 训练家账号中心</div>
+        <button class="modal-close" data-close="modal-account">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="acc-summary-card">
+          <div class="avatar-medal">
+            <div class="avatar-medal-inner" id="acc-modal-avatar"></div>
+          </div>
+          <div class="acc-summary-meta">
+            <div class="acc-summary-name">
+              <span id="acc-summary-name">游客驯宠师</span>
+              <span class="acc-type-pill guest" id="acc-summary-type">游客模式</span>
+            </div>
+            <div class="acc-summary-stats">
+              <span id="acc-summary-coins">💰 0</span>
+              <span id="acc-summary-diamonds">💎 0</span>
+              <span id="acc-summary-record">战绩 0胜 0负</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-tabs">
+          <button class="acc-tab active" data-acc-tab="auth" type="button">登录/注册</button>
+          <button class="acc-tab" data-acc-tab="cloud" type="button">☁️云端接入</button>
+          <button class="acc-tab" data-acc-tab="backup" type="button">存档码</button>
+          <button class="acc-tab" data-acc-tab="switch" type="button">本机切换</button>
+        </div>
+
+        <!-- Tab 1: 登录 / 注册（自动适配国内云端或本地模式） -->
+        <div class="acc-pane active" id="acc-pane-auth">
+          <div class="cloud-status-banner" id="acc-cloud-banner">
+            <span id="acc-cloud-banner-text">🟡 当前为本地存储模式（点击「云端接入」可绑定国内云）</span>
+            <button class="acc-mini-btn" id="btn-goto-cloud-tab" type="button">配置云端</button>
+          </div>
+          <div class="acc-form-group">
+            <label class="acc-label" for="acc-input-user">账号昵称（2~16 位，免邮箱，支持中文/字母/数字）</label>
+            <input class="acc-input" id="acc-input-user" type="text" maxlength="16" placeholder="例如：快乐小北" autocomplete="username">
+          </div>
+          <div class="acc-form-group">
+            <label class="acc-label" for="acc-input-pass">登录密码（4~24 位）</label>
+            <input class="acc-input" id="acc-input-pass" type="password" maxlength="24" placeholder="请输入密码" autocomplete="current-password">
+          </div>
+          <label class="acc-check-row" id="acc-bind-guest-row">
+            <input type="checkbox" id="acc-bind-guest" checked>
+            <span>注册时继承当前游客金币、钻石与出战阵容</span>
+          </label>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-primary" id="btn-acc-login" type="button" style="flex:1;margin-top:6px;">🔑 登录账号</button>
+            <button class="btn-evolve" id="btn-acc-register" type="button" style="flex:1;margin-top:6px;">✨ 注册新账号</button>
+          </div>
+          <div class="acc-msg" id="acc-auth-msg"></div>
+        </div>
+
+        <!-- Tab 2: 中国大陆云端平滑升级接入（uniCloud 阿里云 / 腾讯云开发 CloudBase / 自建 REST） -->
+        <div class="acc-pane" id="acc-pane-cloud">
+          <div class="cloud-status-banner" id="cloud-tab-status">
+            <span id="cloud-tab-status-text">🟡 云端未配置（当前离线本地存储）</span>
+          </div>
+          <div class="acc-form-group">
+            <label class="acc-label" for="cloud-endpoint-input">🌐 国内云端接口地址（uniCloud 阿里云 / 腾讯云开发 / 自建 HTTPS）</label>
+            <input class="acc-input" id="cloud-endpoint-input" type="url" placeholder="例如：https://fc-mp-xxxx.next.bspapp.com/pet-account-api">
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-primary" id="btn-cloud-connect" type="button" style="flex:1;margin-top:4px;padding:9px;">🌐 测试连通并启用</button>
+            <button class="btn-secondary" id="btn-cloud-disable" type="button" style="flex:0.8;margin-top:4px;padding:9px;">切回本地</button>
+          </div>
+          <button class="btn-evolve" id="btn-cloud-sync-now" type="button" style="margin-top:8px;padding:9px;">☁️ 立即手动同步当前账号至云端</button>
+          <div class="acc-msg" id="acc-cloud-msg"></div>
+          <div class="acc-arch-note">
+            🌐 <b>专为中国大陆网络优化：</b>摒弃易被墙的海外服务，采用单入口 HTTPS JSON 协议。使用项目 <b>cloud/</b> 目录内置的 <b>uniCloud 阿里云免费空间</b> 或 <b>腾讯云开发 CloudBase</b> 模板 5 分钟即可部署，填入 <b>data/cloud-config.js</b> 全服玩家自动免翻墙跨设备同步！
+          </div>
+        </div>
+
+        <!-- Tab 3: 存档码导出与导入（兼容 PG48 / PG49） -->
+        <div class="acc-pane" id="acc-pane-backup">
+          <div class="acc-form-group">
+            <label class="acc-label">📤 导出当前账号存档码（发给微信/备忘录即可换设备恢复）</label>
+            <textarea class="acc-textarea" id="acc-export-box" readonly placeholder="点击下方按钮生成当前账号的专属加密校验存档码..."></textarea>
+            <div style="display:flex;gap:8px;margin-top:6px;">
+              <button class="btn-evolve" id="btn-acc-export" type="button" style="flex:1;margin-top:0;padding:8px;">📤 生成存档码</button>
+              <button class="btn-secondary" id="btn-acc-copy-code" type="button" style="flex:1;margin-top:0;padding:8px;">📋 复制存档码</button>
+            </div>
+          </div>
+          <div class="acc-form-group" style="margin-top:10px;">
+            <label class="acc-label" for="acc-import-box">📥 粘贴存档码恢复账号进度（支持 PG49 / PG48）</label>
+            <textarea class="acc-textarea" id="acc-import-box" placeholder="请粘贴以 PG49- 或 PG48- 开头的完整存档码..."></textarea>
+            <button class="btn-primary" id="btn-acc-import" type="button" style="margin-top:6px;padding:9px;">📥 验证并导入存档</button>
+          </div>
+          <div class="acc-msg" id="acc-backup-msg"></div>
+        </div>
+
+        <!-- Tab 4: 本机账号切换 / 退出登录 -->
+        <div class="acc-pane" id="acc-pane-switch">
+          <div style="font-size:11px;font-weight:800;color:#7a4b24;margin-bottom:4px;">本机已缓存的训练家账号（点击一键切换）：</div>
+          <div class="acc-saved-list" id="acc-saved-list"></div>
+          <button class="btn-secondary" id="btn-acc-logout-guest" type="button" style="margin-top:10px;">👤 退出当前账号并切回游客模式</button>
+          <div class="acc-msg" id="acc-switch-msg"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 每日登录签到弹窗 (V0.49) ==================== -->
+  <div class="modal-overlay" id="modal-daily">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">🎁 每日登录签到</div>
+        <button class="modal-close" data-close="modal-daily">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="text-align:center;font-size:12px;font-weight:800;color:#7a4b24;">每日登录可领取金币奖励，第 7 天额外赠送钻石！</div>
+        <div class="daily-grid" id="daily-grid"></div>
+        <button class="btn-primary" id="btn-claim-daily" type="button">🎁 领取今日签到奖励</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 驯宠师排行榜弹窗 (V0.49) ==================== -->
+  <div class="modal-overlay" id="modal-leaderboard">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">🏆 驯宠师排行榜</div>
+        <button class="modal-close" data-close="modal-leaderboard">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="cloud-status-banner" id="lb-source-banner">
+          <span id="lb-source-text">🟡 本机排行榜（接入国内云端后自动显示全服榜）</span>
+        </div>
+        <div class="lb-list" id="lb-list"></div>
+        <button class="btn-primary" data-close="modal-leaderboard" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 再次进入快捷登录上次账号弹窗 (V0.48/V0.49) ==================== -->
+  <div class="modal-overlay" id="modal-quick-login">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">🌟 欢迎回到宠物竞技场</div>
+        <button class="modal-close" id="btn-ql-close" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="quick-login-hero">
+          <div class="avatar-medal">
+            <div class="avatar-medal-inner" id="ql-avatar"></div>
+          </div>
+          <div style="font-size:11px;font-weight:900;color:#9e5608;">检测到上次登录的训练家账号</div>
+          <div class="quick-login-name" id="ql-name">驯宠师</div>
+          <div class="quick-login-res">
+            <span class="quick-login-pill" id="ql-coins">💰 0</span>
+            <span class="quick-login-pill" id="ql-diamonds">💎 0</span>
+            <span class="quick-login-pill" id="ql-record">0胜 0负</span>
+          </div>
+        </div>
+        <button class="btn-primary" id="btn-ql-continue" type="button">▶ 直接登录上次账号</button>
+        <button class="btn-secondary" id="btn-ql-switch" type="button">🔄 切换 / 注册其他账号</button>
+        <button class="btn-secondary" id="btn-ql-guest" type="button" style="opacity:0.9;">👤 暂不登录，游客试玩</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';document.head.appendChild(s);"></script>
-<script src="data/pets.js?v=47"></script>
-<script src="data/manifest.js?v=47"></script>
+<script src="data/cloud-config.js?v=49"></script>
+<script src="data/pets.js?v=49"></script>
+<script src="data/manifest.js?v=49"></script>
 <script>
 /**
  * ============================================================================
@@ -4132,7 +5046,16 @@ function buildAssetManifestSchema() {
     { key: 'ui_move',        file: 'assets/ui/ui_move.png',           label: '行动点六角金晶', size: '96×96 透明底',   uiType: 'ui_move' },
     { key: 'ui_heart',       file: 'assets/ui/ui_heart.png',          label: '血条3D红心图标', size: '64×64 透明底',   uiType: 'ui_heart' },
     { key: 'ui_fruit_icon',  file: 'assets/ui/ui_fruit_icon.png',     label: '果实进度小图标', size: '64×64 透明底',   uiType: 'ui_fruit_icon' },
-    { key: 'ui_board_frame', file: 'assets/ui/ui_board_frame.png',    label: '棋盘金叶雕花木框', size: '941×728 透明底', uiType: 'ui_board_frame' }
+    { key: 'ui_board_frame', file: 'assets/ui/ui_board_frame.png',    label: '棋盘金叶雕花木框', size: '941×728 透明底', uiType: 'ui_board_frame' },
+    { key: 'ui_home_podium', file: 'assets/ui/ui_home_podium.png',    label: '大厅石质宠物站台', size: '320×199 透明底', uiType: 'ui_home_podium' },
+    { key: 'ui_coin',        file: 'assets/ui/ui_coin.png',           label: '金币立体图标', size: '128×128 透明底', uiType: 'ui_coin' },
+    { key: 'ui_diamond',     file: 'assets/ui/ui_diamond.png',        label: '钻石立体图标', size: '128×128 透明底', uiType: 'ui_diamond' },
+    { key: 'ui_icon_daily',  file: 'assets/ui/ui_icon_daily.png',     label: '每日登录图标', size: '144×144 透明底', uiType: 'ui_icon_daily' },
+    { key: 'ui_icon_tasks',  file: 'assets/ui/ui_icon_tasks.png',     label: '任务中心图标', size: '144×144 透明底', uiType: 'ui_icon_tasks' },
+    { key: 'ui_icon_pack',   file: 'assets/ui/ui_icon_pack.png',      label: '超值礼包图标', size: '144×144 透明底', uiType: 'ui_icon_pack' },
+    { key: 'ui_icon_rank',   file: 'assets/ui/ui_icon_rank.png',      label: '排行榜图标',   size: '144×144 透明底', uiType: 'ui_icon_rank' },
+    { key: 'ui_icon_event',  file: 'assets/ui/ui_icon_event.png',     label: '限时活动图标', size: '144×144 透明底', uiType: 'ui_icon_event' },
+    { key: 'ui_icon_newbie', file: 'assets/ui/ui_icon_newbie.png',    label: '新手福利图标', size: '144×144 透明底', uiType: 'ui_icon_newbie' }
   );
 
   EXTERNAL_ASSET_MANIFEST = list;
@@ -4149,7 +5072,16 @@ const AssetRegistry = {
     ui_timer: null,
     ui_heart: null,
     ui_fruit_icon: null,
-    ui_board_frame: null
+    ui_board_frame: null,
+    ui_home_podium: null,
+    ui_coin: null,
+    ui_diamond: null,
+    ui_icon_daily: null,
+    ui_icon_tasks: null,
+    ui_icon_pack: null,
+    ui_icon_rank: null,
+    ui_icon_event: null,
+    ui_icon_newbie: null
   },
 
   applyAsset(item, url, source, meta = {}) {
@@ -4193,13 +5125,17 @@ const AssetRegistry = {
   },
 
   refreshGameVisuals() {
-    // 刷新头像、3D红心与果实小图标（含主界面头像）
+    // 刷新头像、3D红心与果实小图标（含主界面与账号弹窗头像）
     const ap = document.getElementById('avatar-player');
     const ae = document.getElementById('avatar-enemy');
     const hap = document.getElementById('home-avatar-player');
+    const ama = document.getElementById('acc-modal-avatar');
+    const qla = document.getElementById('ql-avatar');
     if (ap) ap.innerHTML = `<img src="${getAvatarArt('player')}" alt="我方训练家">`;
     if (ae) ae.innerHTML = `<img src="${getAvatarArt('enemy')}" alt="敌方训练家">`;
     if (hap) hap.innerHTML = `<img src="${getAvatarArt('player')}" alt="我方训练家">`;
+    if (ama) ama.innerHTML = `<img src="${getAvatarArt('player')}" alt="我方训练家">`;
+    if (qla) qla.innerHTML = `<img src="${getAvatarArt('player')}" alt="我方训练家">`;
 
     const heartUrl = this.uiUrls.ui_heart;
     document.querySelectorAll('.hp-heart-icon').forEach(el => {
@@ -4210,12 +5146,26 @@ const AssetRegistry = {
       el.innerHTML = `<img src="${berryUrl}" alt="果实">`;
     });
 
-    // 刷新主界面背景（优先 bg_home，未放置时自动复用 bg_battle）
+    // 刷新主界面背景与 V0.49 大厅立体图标
     const homeEl = document.getElementById('home-screen');
     if (homeEl) {
       const homeBg = this.uiUrls.bg_home || this.uiUrls.bg_battle;
       homeEl.style.backgroundImage = homeBg ? `url("${homeBg}")` : '';
     }
+    const homeIconMap = [
+      ['img-ui-coin', 'ui_coin'],
+      ['img-ui-diamond', 'ui_diamond'],
+      ['img-icon-daily', 'ui_icon_daily'],
+      ['img-icon-tasks', 'ui_icon_tasks'],
+      ['img-icon-pack', 'ui_icon_pack'],
+      ['img-icon-rank', 'ui_icon_rank'],
+      ['img-icon-event', 'ui_icon_event'],
+      ['img-icon-newbie', 'ui_icon_newbie']
+    ];
+    homeIconMap.forEach(([domId, key]) => {
+      const el = document.getElementById(domId);
+      if (el && this.uiUrls[key]) el.src = this.uiUrls[key];
+    });
 
     // 刷新战斗界面全屏透景背景（直接铺满 #battle-screen，顶部与棋盘自然悬浮其上）
     const battleScreenEl = document.getElementById('battle-screen');
@@ -5006,6 +5956,7 @@ const state = {
   timerHandle: null,
   isAnimating: false,
   gameOver: false,
+  _resultRecorded: false,
   selected: null,
 
   // 默认阵容优先读取 data/pets.json 配置
@@ -5073,6 +6024,623 @@ const DOM = {
 
 const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
+// ==================== 6.5 中国大陆云端平滑升级 + 本地缓存混合账号层 (V0.49) ====================
+// 架构说明：
+//   1. LocalAccountAdapter：零延迟本地缓存，弱网/离线完全可玩。
+//   2. CloudSyncClient：中国大陆直连单入口 HTTPS JSON 协议（兼容 uniCloud 阿里云免费空间 / 腾讯云开发 CloudBase / 阿里云 FC / 自建 Node）。
+//   3. AccountService：当 data/cloud-config.js 或账号中心配置了国内云端 endpoint 时，自动无缝切换为「云端为主 + 本地秒开缓存」混合模式；
+//      未配置时保持「本地多账号 + PG49/PG48 存档码」模式，平滑升级零改动。
+const CloudSyncClient = {
+  CUSTOM_URL_KEY: 'petgame_cloud_endpoint_v1',
+  lastProvider: '',
+  onlineVerified: false,
+
+  getEndpoint() {
+    let custom = '';
+    try { custom = localStorage.getItem(this.CUSTOM_URL_KEY) || ''; } catch (_) {}
+    const fromCfg = (window.PET_CLOUD_CONFIG && typeof window.PET_CLOUD_CONFIG.endpoint === 'string')
+      ? window.PET_CLOUD_CONFIG.endpoint.trim()
+      : '';
+    return (custom || fromCfg).trim();
+  },
+
+  setCustomEndpoint(url) {
+    const cleaned = String(url || '').trim();
+    try {
+      if (cleaned) localStorage.setItem(this.CUSTOM_URL_KEY, cleaned);
+      else localStorage.removeItem(this.CUSTOM_URL_KEY);
+    } catch (_) {}
+    if (!cleaned) {
+      this.onlineVerified = false;
+      this.lastProvider = '';
+    }
+  },
+
+  isEnabled() {
+    return /^https?:\/\/.+/i.test(this.getEndpoint());
+  },
+
+  async request(payload, overrideUrl = null) {
+    const endpoint = (overrideUrl || this.getEndpoint()).trim();
+    if (!/^https?:\/\/.+/i.test(endpoint)) {
+      return { ok: false, error: '未配置有效的云端 HTTPS 接口地址' };
+    }
+    const timeoutMs = Number(window.PET_CLOUD_CONFIG?.timeoutMs) || 8000;
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+    try {
+      const resp = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      const data = await resp.json().catch(() => null);
+      if (!resp.ok || !data) {
+        return { ok: false, error: (data && data.error) || `云端接口响应异常 (HTTP ${resp.status})` };
+      }
+      return data;
+    } catch (err) {
+      const isTimeout = err && err.name === 'AbortError';
+      return { ok: false, error: isTimeout ? '连接云端超时，请检查网络后重试' : '无法连接到云端接口（请确认地址与跨域设置）' };
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  },
+
+  async checkHealth(overrideUrl = null) {
+    const res = await this.request({ action: 'health' }, overrideUrl);
+    if (res.ok) {
+      this.onlineVerified = true;
+      this.lastProvider = res.provider || 'cn-cloud';
+    } else {
+      this.onlineVerified = false;
+    }
+    return res;
+  },
+
+  register(username, passwordHash, profile) {
+    return this.request({ action: 'register', username, passwordHash, profile });
+  },
+
+  login(username, passwordHash) {
+    return this.request({ action: 'login', username, passwordHash });
+  },
+
+  sync(token, profile) {
+    return this.request({ action: 'sync', token, profile });
+  },
+
+  leaderboard() {
+    return this.request({ action: 'leaderboard' });
+  }
+};
+
+function getTodayDateKey() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+const DAILY_REWARDS = [
+  { day: 1, coins: 50, diamonds: 0, label: '50金币' },
+  { day: 2, coins: 50, diamonds: 0, label: '50金币' },
+  { day: 3, coins: 80, diamonds: 0, label: '80金币' },
+  { day: 4, coins: 80, diamonds: 0, label: '80金币' },
+  { day: 5, coins: 100, diamonds: 0, label: '100金币' },
+  { day: 6, coins: 100, diamonds: 0, label: '100金币' },
+  { day: 7, coins: 150, diamonds: 10, label: '150金+10钻' }
+];
+
+const LocalAccountAdapter = {
+  STORAGE_KEY: 'petgame_accounts_v1',
+  LAST_KEY: 'petgame_last_account_v1',
+  _memAccounts: {},
+  _memLastId: '',
+
+  _readAll() {
+    try {
+      const raw = localStorage.getItem(this.STORAGE_KEY);
+      if (!raw) return { ...this._memAccounts };
+      const parsed = JSON.parse(raw);
+      return (parsed && typeof parsed === 'object') ? parsed : {};
+    } catch (_) {
+      return { ...this._memAccounts };
+    }
+  },
+
+  _writeAll(map) {
+    this._memAccounts = { ...map };
+    try {
+      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(map));
+    } catch (_) {}
+  },
+
+  listAccounts() {
+    return Object.values(this._readAll()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  },
+
+  getAccount(id) {
+    if (!id) return null;
+    const all = this._readAll();
+    return all[id] || null;
+  },
+
+  saveAccount(profile) {
+    const all = this._readAll();
+    all[profile.id] = { ...profile, updatedAt: Date.now() };
+    this._writeAll(all);
+    return all[profile.id];
+  },
+
+  getLastAccountId() {
+    try {
+      return localStorage.getItem(this.LAST_KEY) || this._memLastId || '';
+    } catch (_) {
+      return this._memLastId || '';
+    }
+  },
+
+  setLastAccountId(id) {
+    this._memLastId = id || '';
+    try {
+      if (id) localStorage.setItem(this.LAST_KEY, id);
+      else localStorage.removeItem(this.LAST_KEY);
+    } catch (_) {}
+  }
+};
+
+function fnv1aHex(str, seed = 0x811c9dc5) {
+  let h = seed >>> 0;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, '0');
+}
+
+function hashAccountPassword(password, salt = 'petgame_v48_salt') {
+  const s = `${salt}::${password}::${password.length}`;
+  return fnv1aHex(s, 0x811c9dc5) + fnv1aHex(s.split('').reverse().join(''), 0x9e3779b1);
+}
+
+function utf8ToBase64Url(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function base64UrlToUtf8(b64u) {
+  const b64 = b64u.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b64u.length + 3) % 4);
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+const AccountService = {
+  adapter: LocalAccountAdapter,
+  GUEST_ID: 'guest_local',
+  current: null,
+
+  _defaultTeam() {
+    return [...(window.PET_CONFIG?.defaultPlayerTeam || ['aquafennec', 'sproutling'])];
+  },
+
+  _validTeam(teamIds) {
+    if (Array.isArray(teamIds) && teamIds.length === 2 && teamIds.every(id => !!PET_POOL[id])) {
+      return [...teamIds];
+    }
+    return this._defaultTeam();
+  },
+
+  _normalize(raw) {
+    const now = Date.now();
+    const isGuest = raw?.isGuest !== false && raw?.id === this.GUEST_ID;
+    return {
+      id: raw?.id || this.GUEST_ID,
+      username: isGuest ? '' : String(raw?.username || raw?.nickname || '驯宠师').trim(),
+      nickname: String(raw?.nickname || raw?.username || (isGuest ? '游客驯宠师' : '驯宠师')).trim(),
+      isGuest: !!raw?.isGuest,
+      passwordHash: String(raw?.passwordHash || ''),
+      cloudToken: String(raw?.cloudToken || ''),
+      pendingSync: !!raw?.pendingSync,
+      coins: Math.max(0, Math.floor(Number(raw?.coins) || 0)),
+      diamonds: Math.max(0, Math.floor(Number(raw?.diamonds) || 0)),
+      wins: Math.max(0, Math.floor(Number(raw?.wins) || 0)),
+      losses: Math.max(0, Math.floor(Number(raw?.losses) || 0)),
+      pvpWins: Math.max(0, Math.floor(Number(raw?.pvpWins) || 0)),
+      pvpLosses: Math.max(0, Math.floor(Number(raw?.pvpLosses) || 0)),
+      surrenders: Math.max(0, Math.floor(Number(raw?.surrenders) || 0)),
+      lastDailyCheckin: String(raw?.lastDailyCheckin || ''),
+      checkinStreak: Math.max(0, Math.floor(Number(raw?.checkinStreak) || 0)),
+      playerTeamIds: this._validTeam(raw?.playerTeamIds),
+      createdAt: Number(raw?.createdAt) || now,
+      updatedAt: Number(raw?.updatedAt) || now
+    };
+  },
+
+  _ensureGuest() {
+    const existing = this.adapter.getAccount(this.GUEST_ID);
+    if (existing) return this._normalize(existing);
+    const guest = this._normalize({
+      id: this.GUEST_ID,
+      username: '',
+      nickname: '游客驯宠师',
+      isGuest: true,
+      coins: 0,
+      diamonds: 0,
+      playerTeamIds: this._defaultTeam()
+    });
+    return this.adapter.saveAccount(guest);
+  },
+
+  _activate(profile, rememberAsLast = false) {
+    this.current = this._normalize(profile);
+    this.adapter.saveAccount(this.current);
+    if (rememberAsLast && !this.current.isGuest) {
+      this.adapter.setLastAccountId(this.current.id);
+    }
+    state.playerTeamIds = this._validTeam(this.current.playerTeamIds);
+    renderAccountHUD();
+    if (state.currentScreen === 'home') renderHomeShowcase();
+    return this.current;
+  },
+
+  init() {
+    const lastId = this.adapter.getLastAccountId();
+    const lastAcc = lastId ? this.adapter.getAccount(lastId) : null;
+    if (lastAcc && !lastAcc.isGuest) {
+      this._activate(lastAcc, true);
+      return { returningRegistered: true, lastAccount: this.current };
+    }
+    const guest = this._ensureGuest();
+    this._activate(guest, false);
+    return { returningRegistered: false, lastAccount: null };
+  },
+
+  getDisplayName() {
+    return this.current?.nickname || '游客驯宠师';
+  },
+
+  getLevel(acc = this.current) {
+    const wins = acc?.wins || 0;
+    return 1 + Math.floor(wins / 3);
+  },
+
+  listRegisteredAccounts() {
+    return this.adapter.listAccounts().filter(a => !a.isGuest);
+  },
+
+  async register(rawUsername, rawPassword, bindCurrentGuest = true) {
+    const username = String(rawUsername || '').trim();
+    const password = String(rawPassword || '');
+    if (username.length < 2 || username.length > 16) {
+      return { ok: false, error: '账号昵称长度需为 2~16 个字符' };
+    }
+    if (/\s/.test(username)) {
+      return { ok: false, error: '账号昵称不能包含空格' };
+    }
+    if (password.length < 4 || password.length > 24) {
+      return { ok: false, error: '登录密码长度需为 4~24 位' };
+    }
+
+    const inheritGuest = !!(bindCurrentGuest && this.current?.isGuest);
+    const base = inheritGuest ? this.current : null;
+    const passHash = hashAccountPassword(password);
+
+    // 若已启用国内云端接口，优先走云端注册并缓存本地
+    if (CloudSyncClient.isEnabled()) {
+      const cloudRes = await CloudSyncClient.register(username, passHash, base || {
+        coins: 0, diamonds: 0, wins: 0, losses: 0, pvpWins: 0, pvpLosses: 0, surrenders: 0,
+        lastDailyCheckin: '', checkinStreak: 0, playerTeamIds: this._defaultTeam()
+      });
+      if (!cloudRes.ok) {
+        return { ok: false, error: cloudRes.error || '云端注册失败' };
+      }
+      CloudSyncClient.onlineVerified = true;
+      const acc = this._normalize({
+        ...(cloudRes.profile || {}),
+        username,
+        nickname: cloudRes.profile?.nickname || username,
+        isGuest: false,
+        passwordHash: passHash,
+        cloudToken: cloudRes.token || '',
+        pendingSync: false
+      });
+      this._activate(acc, true);
+      return { ok: true, account: this.current, inheritedGuest: inheritGuest, viaCloud: true };
+    }
+
+    const exists = this.listRegisteredAccounts().find(
+      a => a.username.toLowerCase() === username.toLowerCase()
+    );
+    if (exists) {
+      return { ok: false, error: '该账号名已在本机存在，请直接登录或更换昵称' };
+    }
+
+    const acc = this._normalize({
+      id: 'acc_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+      username,
+      nickname: username,
+      isGuest: false,
+      passwordHash: passHash,
+      coins: base ? base.coins : 0,
+      diamonds: base ? base.diamonds : 0,
+      wins: base ? base.wins : 0,
+      losses: base ? base.losses : 0,
+      pvpWins: base ? base.pvpWins : 0,
+      pvpLosses: base ? base.pvpLosses : 0,
+      surrenders: base ? base.surrenders : 0,
+      lastDailyCheckin: base ? base.lastDailyCheckin : '',
+      checkinStreak: base ? base.checkinStreak : 0,
+      playerTeamIds: base ? base.playerTeamIds : this._defaultTeam(),
+      createdAt: Date.now(),
+      updatedAt: Date.now()
+    });
+    this._activate(acc, true);
+    return { ok: true, account: this.current, inheritedGuest: inheritGuest, viaCloud: false };
+  },
+
+  async login(rawUsername, rawPassword) {
+    const username = String(rawUsername || '').trim();
+    const password = String(rawPassword || '');
+    if (!username || !password) {
+      return { ok: false, error: '请输入账号昵称和密码' };
+    }
+    const passHash = hashAccountPassword(password);
+
+    // 若已启用国内云端接口，直接从云端拉取跨设备最新存档
+    if (CloudSyncClient.isEnabled()) {
+      const cloudRes = await CloudSyncClient.login(username, passHash);
+      if (!cloudRes.ok) {
+        return { ok: false, error: cloudRes.error || '云端登录失败' };
+      }
+      CloudSyncClient.onlineVerified = true;
+      const acc = this._normalize({
+        ...(cloudRes.profile || {}),
+        username,
+        nickname: cloudRes.profile?.nickname || username,
+        isGuest: false,
+        passwordHash: passHash,
+        cloudToken: cloudRes.token || '',
+        pendingSync: false
+      });
+      // 若本机已有同名缓存，统一 ID 避免重复
+      const sameLocal = this.listRegisteredAccounts().find(
+        a => a.username.toLowerCase() === username.toLowerCase()
+      );
+      if (sameLocal && sameLocal.id !== acc.id && !acc.id) acc.id = sameLocal.id;
+      this._activate(acc, true);
+      return { ok: true, account: this.current, viaCloud: true };
+    }
+
+    const target = this.listRegisteredAccounts().find(
+      a => a.username.toLowerCase() === username.toLowerCase()
+    );
+    if (!target) {
+      return { ok: false, error: '未找到该账号，请先注册或通过存档码导入' };
+    }
+    if (target.passwordHash !== passHash) {
+      return { ok: false, error: '密码不正确，请检查后重试' };
+    }
+    this._activate(target, true);
+    return { ok: true, account: this.current, viaCloud: false };
+  },
+
+  async syncToCloud() {
+    if (!CloudSyncClient.isEnabled() || !this.current || this.current.isGuest) {
+      return { ok: false, error: '请先接入云端并登录正式账号' };
+    }
+    if (!this.current.cloudToken) {
+      // 如果账号是本地注册后才接入云端的，尝试静默登录或注册上云
+      if (this.current.username && this.current.passwordHash) {
+        const regTry = await CloudSyncClient.register(this.current.username, this.current.passwordHash, this.current);
+        if (regTry.ok) {
+          this.current.cloudToken = regTry.token || '';
+          this.current.pendingSync = false;
+          this._activate({ ...this.current, ...(regTry.profile || {}), cloudToken: this.current.cloudToken, pendingSync: false }, true);
+          return { ok: true, account: this.current };
+        }
+        const loginTry = await CloudSyncClient.login(this.current.username, this.current.passwordHash);
+        if (loginTry.ok) {
+          this.current.cloudToken = loginTry.token || '';
+        } else {
+          return { ok: false, error: regTry.error || loginTry.error || '请使用账号密码重新登录云端' };
+        }
+      } else {
+        return { ok: false, error: '缺少云端登录凭证，请重新登录一次' };
+      }
+    }
+    const res = await CloudSyncClient.sync(this.current.cloudToken, this.current);
+    if (!res.ok) {
+      this.current.pendingSync = true;
+      this.adapter.saveAccount(this.current);
+      return res;
+    }
+    CloudSyncClient.onlineVerified = true;
+    const merged = this._normalize({
+      ...this.current,
+      ...(res.profile || {}),
+      cloudToken: this.current.cloudToken,
+      passwordHash: this.current.passwordHash,
+      pendingSync: false
+    });
+    this._activate(merged, true);
+    return { ok: true, account: this.current };
+  },
+
+  scheduleCloudSync() {
+    if (!this.current || this.current.isGuest || !CloudSyncClient.isEnabled()) return;
+    this.current.pendingSync = true;
+    this.adapter.saveAccount(this.current);
+    this.syncToCloud().catch(() => {});
+  },
+
+  hasClaimedDailyToday(acc = this.current) {
+    return !!acc && acc.lastDailyCheckin === getTodayDateKey();
+  },
+
+  claimDailyCheckin() {
+    if (!this.current) this.init();
+    const today = getTodayDateKey();
+    if (this.current.lastDailyCheckin === today) {
+      return { ok: false, error: '今天已经领过签到奖励啦，明天再来吧！' };
+    }
+    const nextIdx = (this.current.checkinStreak || 0) % DAILY_REWARDS.length;
+    const reward = DAILY_REWARDS[nextIdx];
+    this.current.coins += reward.coins;
+    this.current.diamonds += reward.diamonds;
+    this.current.lastDailyCheckin = today;
+    this.current.checkinStreak = (this.current.checkinStreak || 0) + 1;
+    this.adapter.saveAccount(this.current);
+    renderAccountHUD();
+    this.scheduleCloudSync();
+    return { ok: true, reward, account: this.current };
+  },
+
+  switchToAccount(accountId) {
+    const target = this.adapter.getAccount(accountId);
+    if (!target) return { ok: false, error: '账号不存在' };
+    this._activate(target, !target.isGuest);
+    return { ok: true, account: this.current };
+  },
+
+  logoutToGuest(clearRemembered = true) {
+    if (clearRemembered) this.adapter.setLastAccountId('');
+    const guest = this._ensureGuest();
+    this._activate(guest, false);
+    return this.current;
+  },
+
+  updateTeam(teamIds) {
+    if (!this.current) return;
+    this.current.playerTeamIds = this._validTeam(teamIds);
+    this.adapter.saveAccount(this.current);
+    this.scheduleCloudSync();
+  },
+
+  recordMatchResult({ won, mode, surrendered, coins }) {
+    if (!this.current) this.init();
+    const gain = Math.max(0, Math.floor(Number(coins) || 0));
+    this.current.coins += gain;
+    if (won) {
+      this.current.wins += 1;
+      if (mode === 'pvp') this.current.pvpWins += 1;
+    } else {
+      this.current.losses += 1;
+      if (mode === 'pvp') this.current.pvpLosses += 1;
+      if (surrendered) this.current.surrenders += 1;
+    }
+    this.adapter.saveAccount(this.current);
+    renderAccountHUD();
+    this.scheduleCloudSync();
+    return { coinsGained: gain, totalCoins: this.current.coins, totalDiamonds: this.current.diamonds };
+  },
+
+  exportSaveCode() {
+    if (!this.current) this.init();
+    const payload = {
+      v: 1,
+      id: this.current.id,
+      username: this.current.username,
+      nickname: this.current.nickname,
+      isGuest: this.current.isGuest,
+      passwordHash: this.current.passwordHash,
+      coins: this.current.coins,
+      diamonds: this.current.diamonds,
+      wins: this.current.wins,
+      losses: this.current.losses,
+      pvpWins: this.current.pvpWins,
+      pvpLosses: this.current.pvpLosses,
+      surrenders: this.current.surrenders,
+      lastDailyCheckin: this.current.lastDailyCheckin,
+      checkinStreak: this.current.checkinStreak,
+      playerTeamIds: this.current.playerTeamIds,
+      exportedAt: Date.now()
+    };
+    const encoded = utf8ToBase64Url(JSON.stringify(payload));
+    const checksum = fnv1aHex('PG49::' + encoded, 0x811c9dc5);
+    return `PG49-${encoded}-${checksum}`;
+  },
+
+  importSaveCode(rawCode) {
+    const cleaned = String(rawCode || '').trim().replace(/\s+/g, '');
+    const m = cleaned.match(/^(PG4[89])-([A-Za-z0-9_-]+)-([0-9a-fA-F]{8})$/);
+    if (!m) {
+      return { ok: false, error: '存档码格式无效（应以 PG49- 或 PG48- 开头）' };
+    }
+    const [, prefix, encoded, sig] = m;
+    const expected = fnv1aHex(prefix + '::' + encoded, 0x811c9dc5);
+    if (sig.toLowerCase() !== expected.toLowerCase()) {
+      return { ok: false, error: '存档码校验失败，请确认已完整复制且未被修改' };
+    }
+    let data;
+    try {
+      data = JSON.parse(base64UrlToUtf8(encoded));
+    } catch (_) {
+      return { ok: false, error: '存档码解析失败' };
+    }
+    if (!data || data.v !== 1) {
+      return { ok: false, error: '不支持的存档码版本' };
+    }
+
+    const imported = this._normalize(data);
+    if (!imported.isGuest && imported.username) {
+      const sameName = this.listRegisteredAccounts().find(
+        a => a.username.toLowerCase() === imported.username.toLowerCase()
+      );
+      if (sameName) imported.id = sameName.id;
+    } else if (imported.isGuest) {
+      imported.id = this.GUEST_ID;
+    }
+
+    this._activate(imported, !imported.isGuest);
+    return { ok: true, account: this.current };
+  }
+};
+
+function renderAccountHUD() {
+  const acc = AccountService.current;
+  if (!acc) return;
+  const nameEl = document.getElementById('home-player-name-text');
+  const lvEl = document.getElementById('home-lv-tag');
+  const expFill = document.getElementById('home-exp-fill');
+  const cloudDot = document.getElementById('home-cloud-dot');
+  const coinsEl = document.getElementById('home-coins');
+  const diamondsEl = document.getElementById('home-diamonds');
+  const dailyDot = document.getElementById('badge-daily-dot');
+
+  if (nameEl) nameEl.textContent = acc.nickname;
+  if (lvEl) {
+    lvEl.textContent = acc.isGuest ? '游客' : `Lv.${AccountService.getLevel(acc)}`;
+    lvEl.classList.toggle('guest', acc.isGuest);
+  }
+  if (expFill) {
+    const pct = acc.isGuest ? 18 : Math.max(14, Math.round((((acc.wins || 0) % 3) / 3) * 100));
+    expFill.style.width = `${pct}%`;
+  }
+  if (cloudDot) {
+    const isOnline = CloudSyncClient.isEnabled() && !acc.isGuest && !!acc.cloudToken;
+    cloudDot.classList.toggle('online', isOnline);
+    cloudDot.title = isOnline ? '国内云端已同步' : (CloudSyncClient.isEnabled() ? '已配置国内云端（登录后自动同步）' : '本地模式（可接入国内云端）');
+  }
+  if (coinsEl) coinsEl.textContent = acc.coins.toLocaleString();
+  if (diamondsEl) diamondsEl.textContent = acc.diamonds.toLocaleString();
+  if (dailyDot) {
+    dailyDot.classList.toggle('hidden', AccountService.hasClaimedDailyToday(acc));
+  }
+}
+
+function calculateBattleReward(playerWon, mode, surrendered = false) {
+  if (surrendered) return 0;
+  if (mode === 'pvp') return playerWon ? 150 : 100;
+  return playerWon ? 100 : 30;
+}
+
 // ==================== 7. 初始化静态 UI 与主动画循环 ====================
 function initStaticUI() {
   document.getElementById('avatar-player').innerHTML = `<img src="${getAvatarArt('player')}" alt="我方训练家">`;
@@ -5080,6 +6648,10 @@ function initStaticUI() {
   if (DOM.homeAvatarPlayer) {
     DOM.homeAvatarPlayer.innerHTML = `<img src="${getAvatarArt('player')}" alt="我方训练家">`;
   }
+  const ama = document.getElementById('acc-modal-avatar');
+  const qla = document.getElementById('ql-avatar');
+  if (ama) ama.innerHTML = `<img src="${getAvatarArt('player')}" alt="我方训练家">`;
+  if (qla) qla.innerHTML = `<img src="${getAvatarArt('player')}" alt="我方训练家">`;
   document.querySelectorAll('.fruit-mini-icon').forEach(el => {
     el.innerHTML = `<img src="${getTileArt('fruit')}" alt="果实">`;
   });
@@ -5094,10 +6666,11 @@ function initStaticUI() {
   }
 }
 
-// 渲染主界面中央的出战宠物展示台
+// 渲染主界面中央石台出战宠物展示台 (V0.49)
 function renderHomeShowcase() {
   if (!DOM.homeShowcasePets) return;
   DOM.homeShowcasePets.innerHTML = '';
+  const podiumUrl = AssetRegistry.uiUrls.ui_home_podium || 'assets/ui/ui_home_podium.png';
   state.playerTeamIds.forEach((petId, idx) => {
     const pet = PET_POOL[petId];
     if (!pet) return;
@@ -5106,7 +6679,8 @@ function renderHomeShowcase() {
     card.className = 'home-pet-card';
     card.innerHTML = `
       <div class="home-pet-podium">
-        <img src="${getPetArt(pet.id, false, false)}" alt="${pet.name}">
+        <img class="home-podium-stone" src="${podiumUrl}" alt="">
+        <img class="home-pet-sprite" src="${getPetArt(pet.id, false, false)}" alt="${pet.name}">
       </div>
       <div class="home-pet-pill">
         <img src="${getBadgeArt(pet.element)}" alt="${elem.name}">
@@ -5242,6 +6816,7 @@ function startNewGame(pvpOptions = null) {
   }
 
   state.gameOver = false;
+  state._resultRecorded = false;
   state.isAnimating = false;
   state.selected = null;
   state.movesLeft = MAX_MOVES;
@@ -5258,12 +6833,13 @@ function startNewGame(pvpOptions = null) {
   const nameL = document.getElementById('player-name-left');
   const nameR = document.getElementById('player-name-right');
   if (nameL && nameR) {
+    const myName = AccountService.getDisplayName();
     if (isPvp) {
-      nameL.textContent = NetRoom.isHost ? '我方(房主)' : '我方(访客)';
-      nameR.textContent = NetRoom.isHost ? '好友(访客)' : '好友(房主)';
+      nameL.textContent = myName;
+      nameR.textContent = NetRoom.peerName || (NetRoom.isHost ? '好友(访客)' : '好友(房主)');
     } else {
-      nameL.textContent = 'Player1';
-      nameR.textContent = 'Player2';
+      nameL.textContent = myName;
+      nameR.textContent = 'AI 驯宠师';
     }
   }
   const pillR = document.querySelector('#card-enemy .turn-pill');
@@ -6588,17 +8164,53 @@ function openPetInspect(pet, side, petIdx) {
   document.getElementById('modal-inspect').classList.add('open');
 }
 
-function endGame(playerWon) {
+function endGame(playerWon, opts = {}) {
+  if (state._resultRecorded) return;
+  state._resultRecorded = true;
   state.gameOver = true;
   clearInterval(state.timerHandle);
+  document.getElementById('modal-pause')?.classList.remove('open');
+  document.getElementById('pause-surrender-confirm')?.classList.remove('open');
+
   if (playerWon) SoundFX.win();
   else SoundFX.lose();
 
   const isPvp = state.mode === 'pvp';
-  document.getElementById('result-title').textContent = playerWon ? '🏆 对战胜利！' : '💔 对战失败...';
-  document.getElementById('result-subtitle').textContent = isPvp
-    ? (playerWon ? '漂亮！你赢得了这场好友对决！' : '惜败一筹，点击「再来一局」立刻复仇！')
-    : (playerWon ? '恭喜击败人机对手，你的策略与进化连携大获全胜！' : '差一点就赢了！合理收集果实触发进化与满溢回血吧！');
+  const surrendered = !!opts.surrendered;
+  const opponentSurrendered = !!opts.opponentSurrendered;
+
+  const coinReward = calculateBattleReward(playerWon, state.mode, surrendered);
+  const rewardRes = AccountService.recordMatchResult({
+    won: playerWon,
+    mode: state.mode,
+    surrendered,
+    coins: coinReward
+  });
+
+  if (surrendered) {
+    document.getElementById('result-title').textContent = '🏳️ 已投降';
+    document.getElementById('result-subtitle').textContent = '你选择了投降，本局直接判负且无金币奖励。';
+  } else if (opponentSurrendered) {
+    document.getElementById('result-title').textContent = '🏆 对手投降 · 获胜！';
+    document.getElementById('result-subtitle').textContent = '对手已主动投降，恭喜赢得这场好友对决！';
+  } else {
+    document.getElementById('result-title').textContent = playerWon ? '🏆 对战胜利！' : '💔 对战失败...';
+    document.getElementById('result-subtitle').textContent = isPvp
+      ? (playerWon ? '漂亮！你赢得了这场好友对决！' : '惜败一筹，点击「再来一局」立刻复仇！')
+      : (playerWon ? '恭喜击败人机对手，你的策略与进化连携大获全胜！' : '差一点就赢了！合理收集果实触发进化与满溢回血吧！');
+  }
+
+  const rewardBox = document.getElementById('result-reward-box');
+  const rewardGain = document.getElementById('result-reward-gain');
+  const rewardTotal = document.getElementById('result-reward-total');
+  if (rewardBox && rewardGain && rewardTotal) {
+    rewardBox.classList.toggle('zero', coinReward === 0);
+    rewardGain.textContent = surrendered
+      ? '💰 +0 金币（投降无奖励）'
+      : `💰 +${coinReward} 金币（${isPvp ? (playerWon ? '好友对战胜利' : '好友对战参与') : (playerWon ? '人机对决胜利' : '人机对决鼓励')}）`;
+    rewardTotal.textContent = `当前余额：💰 ${rewardRes.totalCoins.toLocaleString()} · 💎 ${rewardRes.totalDiamonds.toLocaleString()}`;
+  }
+
   document.getElementById('stat-turns').textContent = state.stats.turns;
   document.getElementById('stat-skills').textContent = state.stats.playerSkills;
   document.getElementById('stat-evolves').textContent = state.stats.playerEvolves;
@@ -6622,6 +8234,20 @@ function endGame(playerWon) {
   }
 
   document.getElementById('modal-result').classList.add('open');
+}
+
+function closePauseModal() {
+  document.getElementById('modal-pause')?.classList.remove('open');
+  document.getElementById('pause-surrender-confirm')?.classList.remove('open');
+}
+
+function surrenderBattle() {
+  if (state.currentScreen !== 'battle' || state.gameOver) return;
+  closePauseModal();
+  if (state.mode === 'pvp' && NetRoom.active && NetRoom.connected) {
+    NetRoom.send({ type: 'ACTION_SURRENDER' });
+  }
+  endGame(false, { surrendered: true });
 }
 
 let editingSide = 'player';
@@ -6775,7 +8401,7 @@ function showEmoteBubble(side, text) {
 }
 
 const NetRoom = {
-  PREFIX: 'petgame-v47-',
+  PREFIX: 'petgame-v49-',
   ICE_SERVERS: [
     { urls: 'stun:stun.miwifi.com:3478' },
     { urls: 'stun:stun.qq.com:3478' },
@@ -6793,6 +8419,7 @@ const NetRoom = {
   connected: false,
   guestReady: false,
   peerTeam: ['pyrofox', 'umbracat'],
+  peerName: '',
   localRematch: false,
   peerRematch: false,
   matchCount: 0,
@@ -6826,6 +8453,7 @@ const NetRoom = {
     this.isHost = false;
     this.code = '';
     this.guestReady = false;
+    this.peerName = '';
     this.localRematch = false;
     this.peerRematch = false;
     remoteActionQueue.length = 0;
@@ -6850,6 +8478,7 @@ const NetRoom = {
     this.isHost = true;
     this.code = this.generateCode();
     this.guestReady = false;
+    this.peerName = '';
     this.localRematch = false;
     this.peerRematch = false;
     this.matchCount = 0;
@@ -6868,7 +8497,7 @@ const NetRoom = {
         if (d.payload?.type === 'BC_PING' && !this.connected) {
           this.transport = 'broadcast';
           this.connected = true;
-          this.send({ type: 'BC_PONG', rules: this.rules });
+          this.send({ type: 'BC_PONG', rules: this.rules, nickname: AccountService.getDisplayName() });
           this.onPeerConnected('📡 本地直连成功');
           return;
         }
@@ -6943,7 +8572,8 @@ const NetRoom = {
           this.transport = 'broadcast';
           this.connected = true;
           if (d.payload.rules) this.rules = { ...this.rules, ...d.payload.rules };
-          this.send({ type: 'HELLO', team: state.playerTeamIds });
+          if (d.payload.nickname) this.peerName = String(d.payload.nickname);
+          this.send({ type: 'HELLO', team: state.playerTeamIds, nickname: AccountService.getDisplayName() });
           closeAllModals();
           this.onPeerConnected('📡 已连入房主（本地直连）');
           document.getElementById('modal-room-lobby').classList.add('open');
@@ -6980,7 +8610,7 @@ const NetRoom = {
           this.transport = 'peerjs';
           this.bindPeerConn(conn, () => {
             clearTimeout(connectTimeout);
-            this.send({ type: 'HELLO', team: state.playerTeamIds });
+            this.send({ type: 'HELLO', team: state.playerTeamIds, nickname: AccountService.getDisplayName() });
             closeAllModals();
             document.getElementById('modal-room-lobby').classList.add('open');
           });
@@ -7008,7 +8638,7 @@ const NetRoom = {
       if (!this.active) return;
       this.connected = true;
       if (this.isHost) {
-        this.send({ type: 'HOST_WELCOME', rules: this.rules });
+        this.send({ type: 'HOST_WELCOME', rules: this.rules, nickname: AccountService.getDisplayName() });
       }
       this.onPeerConnected('🌐 好友已实时直连');
       if (onOpenExtra) onOpenExtra();
@@ -7058,6 +8688,7 @@ const NetRoom = {
         break;
       case 'HOST_WELCOME':
         if (msg.rules) this.rules = { ...this.rules, ...msg.rules };
+        if (msg.nickname) this.peerName = String(msg.nickname);
         this.renderLobby('🌐 已连入好友房间');
         break;
       case 'HELLO':
@@ -7065,6 +8696,7 @@ const NetRoom = {
         if (Array.isArray(msg.team) && msg.team.length === 2) {
           this.peerTeam = [...msg.team];
         }
+        if (msg.nickname) this.peerName = String(msg.nickname);
         this.renderLobby();
         break;
       case 'SET_READY':
@@ -7100,6 +8732,12 @@ const NetRoom = {
         if (state.currentScreen === 'battle' && state.mode === 'pvp') {
           remoteActionQueue.push(msg);
           drainRemoteActionQueue();
+        }
+        break;
+      case 'ACTION_SURRENDER':
+        if (state.currentScreen === 'battle' && state.mode === 'pvp' && !state.gameOver) {
+          showBanner('🏳️ 对手已投降，你获得胜利！', 'linear-gradient(180deg, #51cf66, #2f9e44)', 1300);
+          endGame(true, { opponentSurrendered: true });
         }
         break;
       case 'HINT_SELECT':
@@ -7260,13 +8898,38 @@ const COMING_SOON_INFO = {
   },
   tasks: {
     icon: '📋',
-    title: '📋 每日任务与签到',
-    desc: '后续将开放七日签到、日常对战任务与丰厚奖励领取功能。'
+    title: '📋 任务中心',
+    desc: '日常对局任务、元素消除成就与周常奖励即将上线，目前已开放「每日登录」签到领金币！'
   },
-  bag: {
-    icon: '🎒',
-    title: '🎒 背包与道具',
-    desc: '后续将支持查看进化素材、对战道具与装饰藏品。'
+  pack: {
+    icon: '🎁',
+    title: '🎁 超值礼包',
+    desc: '宠物皮肤礼盒、进化特惠包与赛季通行证将在商城系统上线后同步开放！'
+  },
+  event: {
+    icon: '📣',
+    title: '📣 限时活动',
+    desc: '周末双倍金币狂欢、五元素主题挑战赛正在紧锣密鼓筹备中，敬请期待！'
+  },
+  newbie: {
+    icon: '🎀',
+    title: '🎀 新手福利',
+    desc: '新人成长任务与专属萌宠好礼即将推出，现在可以先通过「每日登录」和「人机/好友对战」快速积累金币！'
+  },
+  shop: {
+    icon: '🏪',
+    title: '🏪 宠物商城',
+    desc: '后续版本将开放使用金币与钻石兑换新宠物、萌宠外观与个性头像框，快去对战攒金币吧！'
+  },
+  coins: {
+    icon: '💰',
+    title: '💰 金币获取途径',
+    desc: '• 人机对决：胜利 +100 金币 / 失败 +30 金币\n• 好友自定义房间：获胜 +150 金币 / 失败 +100 金币\n• 每日登录签到：每天保底领取 +50~150 金币（投降无金币奖励）'
+  },
+  diamonds: {
+    icon: '💎',
+    title: '💎 钻石获取途径',
+    desc: '连续完成 7 天每日登录签到可免费领取 10 颗钻石，后续赛季排位与限时活动也将投放丰厚钻石奖励！'
   }
 };
 
@@ -7388,20 +9051,488 @@ document.getElementById('btn-result-lobby').onclick = () => {
   }
 };
 document.getElementById('btn-home-quick-team').onclick = () => { SoundFX.select(); openTeamModal('home'); };
-document.getElementById('btn-home-rules').onclick = () => { SoundFX.select(); document.getElementById('modal-rules').classList.add('open'); };
-document.getElementById('btn-home-assets').onclick = () => { SoundFX.select(); renderAssetStatusModal(); document.getElementById('modal-assets').classList.add('open'); };
+document.getElementById('btn-home-rules')?.addEventListener('click', () => { SoundFX.select(); document.getElementById('modal-rules').classList.add('open'); });
+document.getElementById('btn-home-assets')?.addEventListener('click', () => { SoundFX.select(); renderAssetStatusModal(); document.getElementById('modal-assets').classList.add('open'); });
 document.getElementById('btn-home-settings').onclick = () => { SoundFX.select(); syncSoundButtons(); document.getElementById('modal-settings').classList.add('open'); };
+document.getElementById('btn-home-coins').onclick = () => openComingSoonModal('coins');
+document.getElementById('btn-home-diamonds').onclick = () => openComingSoonModal('diamonds');
 
+// V0.49 底部 5 键导航栏联动
+document.getElementById('dock-home').onclick = () => {
+  SoundFX.select();
+  closeAllModals();
+};
+document.getElementById('dock-pets').onclick = () => {
+  SoundFX.select();
+  openTeamModal('home');
+};
+document.getElementById('dock-stages').onclick = () => openPlayModesModal();
+document.getElementById('dock-shop').onclick = () => openComingSoonModal('shop');
+document.getElementById('dock-friends').onclick = () => openCustomRoomEntry();
+
+// V0.49 每日登录签到弹窗
+function openDailyCheckinModal() {
+  SoundFX.select();
+  closeAllModals();
+  const acc = AccountService.current;
+  const claimedToday = AccountService.hasClaimedDailyToday(acc);
+  const streak = acc?.checkinStreak || 0;
+  const doneInCycle = streak % DAILY_REWARDS.length;
+  const completedCount = (claimedToday && doneInCycle === 0 && streak > 0) ? DAILY_REWARDS.length : doneInCycle;
+
+  const grid = document.getElementById('daily-grid');
+  if (grid) {
+    grid.innerHTML = '';
+    DAILY_REWARDS.forEach((item, idx) => {
+      const cell = document.createElement('div');
+      const isDone = idx < completedCount;
+      const isToday = !claimedToday && idx === completedCount;
+      cell.className = 'daily-cell' + (isDone ? ' claimed' : (isToday ? ' today' : ''));
+      if (idx === 6) cell.style.gridColumn = 'span 2';
+      cell.innerHTML = `
+        <div class="daily-cell-day">第 ${item.day} 天</div>
+        <div style="font-size:18px;line-height:1.15;">${isDone ? '✅' : (item.diamonds > 0 ? '💎' : '💰')}</div>
+        <div class="daily-cell-val">${item.label}</div>
+      `;
+      grid.appendChild(cell);
+    });
+  }
+
+  const claimBtn = document.getElementById('btn-claim-daily');
+  if (claimBtn) {
+    claimBtn.disabled = claimedToday;
+    claimBtn.textContent = claimedToday ? '✅ 今日已签到，明天再来领取' : '🎁 立即领取今日签到奖励';
+  }
+  document.getElementById('modal-daily').classList.add('open');
+}
+
+document.getElementById('btn-home-daily').onclick = openDailyCheckinModal;
+document.getElementById('btn-claim-daily').onclick = () => {
+  SoundFX.select();
+  const res = AccountService.claimDailyCheckin();
+  if (!res.ok) {
+    showBanner(res.error, 'linear-gradient(180deg, #ffa94d, #e8590c)', 1000);
+    return;
+  }
+  SoundFX.bonusMove();
+  openDailyCheckinModal();
+  const extra = res.reward.diamonds > 0 ? ` + ${res.reward.diamonds} 💎` : '';
+  showBanner(`🎁 签到成功！获得 +${res.reward.coins} 💰${extra}`, 'linear-gradient(180deg, #51cf66, #2f9e44)', 1200);
+};
+
+// V0.49 排行榜弹窗（云端启用时拉取全服榜，否则展示本机榜）
+async function openLeaderboardModal() {
+  SoundFX.select();
+  closeAllModals();
+  const banner = document.getElementById('lb-source-banner');
+  const textEl = document.getElementById('lb-source-text');
+  const listEl = document.getElementById('lb-list');
+  listEl.innerHTML = '<div style="text-align:center;padding:12px;color:#875a3c;font-weight:800;">⏳ 加载榜单中...</div>';
+  document.getElementById('modal-leaderboard').classList.add('open');
+
+  let rows = [];
+  let isCloud = false;
+  if (CloudSyncClient.isEnabled()) {
+    const res = await CloudSyncClient.leaderboard();
+    if (res.ok && Array.isArray(res.list)) {
+      rows = res.list;
+      isCloud = true;
+    }
+  }
+  if (!isCloud) {
+    rows = AccountService.adapter.listAccounts()
+      .map(a => ({ nickname: a.nickname, wins: a.wins || 0, coins: a.coins || 0 }))
+      .sort((a, b) => (b.wins - a.wins) || (b.coins - a.coins))
+      .slice(0, 10);
+  }
+
+  if (banner && textEl) {
+    banner.classList.toggle('online', isCloud);
+    textEl.textContent = isCloud
+      ? '🟢 全服云端排行榜（按胜场与金币实时排序）'
+      : '🟡 本机排行榜（在账号中心接入国内云端后自动升级全服榜）';
+  }
+
+  listEl.innerHTML = '';
+  const myName = AccountService.getDisplayName();
+  if (rows.length === 0) {
+    listEl.innerHTML = '<div style="text-align:center;padding:12px;color:#875a3c;font-weight:800;">暂无上榜记录，快去打一局赢金币吧！</div>';
+    return;
+  }
+  rows.forEach((r, idx) => {
+    const row = document.createElement('div');
+    row.className = 'lb-row' + (r.nickname === myName ? ' me' : '');
+    const rankCls = idx === 0 ? 'top1' : (idx === 1 ? 'top2' : (idx === 2 ? 'top3' : ''));
+    const left = document.createElement('div');
+    left.style.cssText = 'display:flex;align-items:center;gap:8px;';
+    const badge = document.createElement('span');
+    badge.className = 'lb-rank-badge ' + rankCls;
+    badge.textContent = String(idx + 1);
+    const nameSpan = document.createElement('span');
+    nameSpan.textContent = r.nickname;
+    left.appendChild(badge);
+    left.appendChild(nameSpan);
+
+    const right = document.createElement('div');
+    right.style.cssText = 'font-size:11px;color:#7a4b24;';
+    right.textContent = `🏆 ${r.wins}胜 · 💰 ${Number(r.coins || 0).toLocaleString()}`;
+    row.appendChild(left);
+    row.appendChild(right);
+    listEl.appendChild(row);
+  });
+}
+document.getElementById('btn-home-rank').onclick = openLeaderboardModal;
+
+// V0.49 限时活动每日倒计时（距离今日 24:00 实时刷新）
+function startEventCountdownLoop() {
+  const tick = () => {
+    const el = document.getElementById('home-event-timer');
+    if (!el) return;
+    const now = new Date();
+    const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+    const diff = Math.max(0, Math.floor((end - now) / 1000));
+    const hh = String(Math.floor(diff / 3600)).padStart(2, '0');
+    const mm = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+    const ss = String(diff % 60).padStart(2, '0');
+    el.textContent = `${hh}:${mm}:${ss}`;
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
+// ==================== 14.9 账号管理中心、国内云端接入与快捷登录交互 (V0.49) ====================
+function setAccMsg(elId, text = '', cls = '') {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  el.textContent = text;
+  el.className = 'acc-msg' + (cls ? ' ' + cls : '');
+}
+
+function switchAccountTab(tabName) {
+  document.querySelectorAll('.acc-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.accTab === tabName);
+  });
+  document.querySelectorAll('.acc-pane').forEach(pane => {
+    pane.classList.toggle('active', pane.id === `acc-pane-${tabName}`);
+  });
+  setAccMsg('acc-auth-msg', '');
+  setAccMsg('acc-cloud-msg', '');
+  setAccMsg('acc-backup-msg', '');
+  setAccMsg('acc-switch-msg', '');
+}
+
+function renderAccountModal() {
+  const acc = AccountService.current;
+  if (!acc) return;
+
+  const ama = document.getElementById('acc-modal-avatar');
+  if (ama) ama.innerHTML = `<img src="${getAvatarArt('player')}" alt="我方训练家">`;
+
+  document.getElementById('acc-summary-name').textContent = acc.nickname;
+  const typeEl = document.getElementById('acc-summary-type');
+  if (typeEl) {
+    const cloudTag = (CloudSyncClient.isEnabled() && !acc.isGuest && acc.cloudToken) ? ' · ☁️云端' : '';
+    typeEl.textContent = acc.isGuest ? '游客模式' : `Lv.${AccountService.getLevel(acc)} 正式账号${cloudTag}`;
+    typeEl.classList.toggle('guest', acc.isGuest);
+  }
+  document.getElementById('acc-summary-coins').textContent = `💰 ${acc.coins.toLocaleString()}`;
+  document.getElementById('acc-summary-diamonds').textContent = `💎 ${acc.diamonds.toLocaleString()}`;
+  document.getElementById('acc-summary-record').textContent = `战绩 ${acc.wins}胜 ${acc.losses}负`;
+
+  const cloudOn = CloudSyncClient.isEnabled();
+  const authBanner = document.getElementById('acc-cloud-banner');
+  const authBannerTxt = document.getElementById('acc-cloud-banner-text');
+  if (authBanner && authBannerTxt) {
+    authBanner.classList.toggle('online', cloudOn);
+    authBannerTxt.textContent = cloudOn
+      ? '🟢 国内云端已启用：注册/登录与对战金币自动跨设备同步'
+      : '🟡 当前为本地存储模式（可一键接入国内云端）';
+  }
+  const cloudStatus = document.getElementById('cloud-tab-status');
+  const cloudStatusTxt = document.getElementById('cloud-tab-status-text');
+  if (cloudStatus && cloudStatusTxt) {
+    cloudStatus.classList.toggle('online', cloudOn);
+    cloudStatusTxt.textContent = cloudOn
+      ? `🟢 已启用云端接口：${CloudSyncClient.getEndpoint().slice(0, 42)}`
+      : '🟡 云端未配置（当前离线本地存储 + PG49 存档码）';
+  }
+  const epInput = document.getElementById('cloud-endpoint-input');
+  if (epInput && !epInput.value) epInput.value = CloudSyncClient.getEndpoint();
+
+  const bindRow = document.getElementById('acc-bind-guest-row');
+  if (bindRow) bindRow.style.display = acc.isGuest ? 'flex' : 'none';
+
+  const logoutBtn = document.getElementById('btn-acc-logout-guest');
+  if (logoutBtn) logoutBtn.style.display = acc.isGuest ? 'none' : '';
+
+  const listEl = document.getElementById('acc-saved-list');
+  if (listEl) {
+    const saved = AccountService.listRegisteredAccounts();
+    listEl.innerHTML = '';
+    if (saved.length === 0) {
+      const empty = document.createElement('div');
+      empty.style.cssText = 'padding:10px;border-radius:12px;background:#fffdf8;border:1.5px dashed #d4b690;text-align:center;font-size:11.5px;color:#875a3c;font-weight:800;';
+      empty.textContent = '本机还没有已注册账号，可在「登录/注册」页创建专属账号！';
+      listEl.appendChild(empty);
+    } else {
+      saved.forEach(item => {
+        const isCurrent = item.id === acc.id;
+        const row = document.createElement('div');
+        row.className = 'acc-saved-item' + (isCurrent ? ' current' : '');
+
+        const info = document.createElement('div');
+        info.className = 'acc-saved-info';
+        const title = document.createElement('div');
+        title.className = 'acc-saved-title';
+        title.textContent = `${item.nickname} (Lv.${AccountService.getLevel(item)})`;
+        const sub = document.createElement('div');
+        sub.className = 'acc-saved-sub';
+        sub.textContent = `💰 ${item.coins.toLocaleString()} · 💎 ${item.diamonds.toLocaleString()} · ${item.wins}胜 ${item.losses}负`;
+        info.appendChild(title);
+        info.appendChild(sub);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'acc-mini-btn';
+        if (isCurrent) {
+          btn.textContent = '当前使用';
+          btn.disabled = true;
+          btn.style.opacity = '0.68';
+        } else {
+          btn.textContent = '一键切换';
+          btn.onclick = () => {
+            SoundFX.select();
+            const res = AccountService.switchToAccount(item.id);
+            if (res.ok) {
+              renderAccountModal();
+              setAccMsg('acc-switch-msg', `✅ 已切换至账号「${res.account.nickname}」`, 'ok');
+              showBanner(`👤 已切换账号：${res.account.nickname}`, 'linear-gradient(180deg, #51cf66, #2f9e44)', 950);
+            }
+          };
+        }
+        row.appendChild(info);
+        row.appendChild(btn);
+        listEl.appendChild(row);
+      });
+    }
+  }
+}
+
+function openAccountModal(defaultTab = 'auth') {
+  SoundFX.select();
+  closeAllModals();
+  switchAccountTab(defaultTab);
+  renderAccountModal();
+  const expBox = document.getElementById('acc-export-box');
+  if (expBox) expBox.value = '';
+  document.getElementById('modal-account').classList.add('open');
+}
+
+function openQuickLoginModal(acc) {
+  if (!acc) return;
+  const qla = document.getElementById('ql-avatar');
+  if (qla) qla.innerHTML = `<img src="${getAvatarArt('player')}" alt="我方训练家">`;
+  document.getElementById('ql-name').textContent = `${acc.nickname} · Lv.${AccountService.getLevel(acc)}`;
+  document.getElementById('ql-coins').textContent = `💰 ${acc.coins.toLocaleString()}`;
+  document.getElementById('ql-diamonds').textContent = `💎 ${acc.diamonds.toLocaleString()}`;
+  document.getElementById('ql-record').textContent = `${acc.wins}胜 ${acc.losses}负`;
+  document.getElementById('btn-ql-continue').textContent = `▶ 直接登录「${acc.nickname}」`;
+  document.getElementById('modal-quick-login').classList.add('open');
+}
+
+document.getElementById('btn-home-profile').onclick = () => openAccountModal('auth');
+document.getElementById('btn-home-profile').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAccountModal('auth'); }
+});
+document.getElementById('btn-setting-account').onclick = () => openAccountModal('auth');
+document.getElementById('btn-goto-cloud-tab').onclick = () => { SoundFX.select(); switchAccountTab('cloud'); renderAccountModal(); };
+
+document.querySelectorAll('.acc-tab').forEach(btn => {
+  btn.onclick = () => {
+    SoundFX.select();
+    switchAccountTab(btn.dataset.accTab);
+    renderAccountModal();
+  };
+});
+
+document.getElementById('btn-acc-register').onclick = async () => {
+  SoundFX.select();
+  const btn = document.getElementById('btn-acc-register');
+  const user = document.getElementById('acc-input-user').value;
+  const pass = document.getElementById('acc-input-pass').value;
+  const bindGuest = !!document.getElementById('acc-bind-guest')?.checked;
+  btn.disabled = true;
+  setAccMsg('acc-auth-msg', CloudSyncClient.isEnabled() ? '⏳ 正在连接国内云端注册...' : '⏳ 正在创建账号...');
+  try {
+    const res = await AccountService.register(user, pass, bindGuest);
+    if (!res.ok) {
+      setAccMsg('acc-auth-msg', '❌ ' + res.error, 'err');
+      return;
+    }
+    document.getElementById('acc-input-pass').value = '';
+    renderAccountModal();
+    const viaTxt = res.viaCloud ? '（已同步至国内云端）' : '（本机保存）';
+    const tip = res.inheritedGuest ? `注册成功并已继承游客进度${viaTxt}` : `新账号注册成功${viaTxt}`;
+    setAccMsg('acc-auth-msg', '✅ ' + tip, 'ok');
+    showBanner(`✨ 欢迎训练家 ${res.account.nickname}！`, 'linear-gradient(180deg, #51cf66, #2f9e44)', 1050);
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+document.getElementById('btn-acc-login').onclick = async () => {
+  SoundFX.select();
+  const btn = document.getElementById('btn-acc-login');
+  const user = document.getElementById('acc-input-user').value;
+  const pass = document.getElementById('acc-input-pass').value;
+  btn.disabled = true;
+  setAccMsg('acc-auth-msg', CloudSyncClient.isEnabled() ? '⏳ 正在从国内云端拉取存档...' : '⏳ 正在验证账号...');
+  try {
+    const res = await AccountService.login(user, pass);
+    if (!res.ok) {
+      setAccMsg('acc-auth-msg', '❌ ' + res.error, 'err');
+      return;
+    }
+    document.getElementById('acc-input-pass').value = '';
+    renderAccountModal();
+    const viaTxt = res.viaCloud ? '（已拉取云端最新进度）' : '';
+    setAccMsg('acc-auth-msg', `✅ 登录成功！欢迎回来，${res.account.nickname}${viaTxt}`, 'ok');
+    showBanner(`🔑 已登录：${res.account.nickname}`, 'linear-gradient(180deg, #51cf66, #2f9e44)', 1000);
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+document.getElementById('btn-cloud-connect').onclick = async () => {
+  SoundFX.select();
+  const url = document.getElementById('cloud-endpoint-input').value.trim();
+  if (!/^https?:\/\/.+/i.test(url)) {
+    setAccMsg('acc-cloud-msg', '❌ 请输入以 https:// 或 http:// 开头的有效云函数地址', 'err');
+    return;
+  }
+  setAccMsg('acc-cloud-msg', '⏳ 正在检测国内云端连通性...');
+  const res = await CloudSyncClient.checkHealth(url);
+  if (!res.ok) {
+    setAccMsg('acc-cloud-msg', '❌ 连通失败：' + res.error, 'err');
+    return;
+  }
+  CloudSyncClient.setCustomEndpoint(url);
+  renderAccountHUD();
+  renderAccountModal();
+  setAccMsg('acc-cloud-msg', `✅ 国内云端连接成功（${res.provider || 'CN-Cloud'}）！现在注册/登录会自动云端同步。`, 'ok');
+  showBanner('☁️ 国内云端账号服务已启用！', 'linear-gradient(180deg, #51cf66, #2f9e44)', 1100);
+};
+
+document.getElementById('btn-cloud-disable').onclick = () => {
+  SoundFX.select();
+  CloudSyncClient.setCustomEndpoint('');
+  document.getElementById('cloud-endpoint-input').value = CloudSyncClient.getEndpoint();
+  renderAccountHUD();
+  renderAccountModal();
+  setAccMsg('acc-cloud-msg', '🟡 已切回本地存储模式（可随时重新接入云端）', 'ok');
+};
+
+document.getElementById('btn-cloud-sync-now').onclick = async () => {
+  SoundFX.select();
+  setAccMsg('acc-cloud-msg', '⏳ 正在同步当前进度至云端...');
+  const res = await AccountService.syncToCloud();
+  if (!res.ok) {
+    setAccMsg('acc-cloud-msg', '❌ ' + res.error, 'err');
+    return;
+  }
+  renderAccountModal();
+  setAccMsg('acc-cloud-msg', `✅ 云端同步完成！最新余额：💰 ${res.account.coins.toLocaleString()}`, 'ok');
+  showBanner('☁️ 进度已同步至云端！', 'linear-gradient(180deg, #51cf66, #2f9e44)', 950);
+};
+
+document.getElementById('btn-acc-export').onclick = () => {
+  SoundFX.select();
+  const code = AccountService.exportSaveCode();
+  const box = document.getElementById('acc-export-box');
+  if (box) box.value = code;
+  setAccMsg('acc-backup-msg', '✅ 存档码已生成！可点击右侧「复制存档码」保存到备忘录或微信。', 'ok');
+};
+
+document.getElementById('btn-acc-copy-code').onclick = () => {
+  SoundFX.select();
+  const box = document.getElementById('acc-export-box');
+  let code = box?.value?.trim() || '';
+  if (!code) {
+    code = AccountService.exportSaveCode();
+    if (box) box.value = code;
+  }
+  copyTextWithFallback(code, '📋 存档码已复制！可在新设备粘贴导入');
+  setAccMsg('acc-backup-msg', '📋 已复制当前账号存档码！', 'ok');
+};
+
+document.getElementById('btn-acc-import').onclick = () => {
+  SoundFX.select();
+  const raw = document.getElementById('acc-import-box').value;
+  const res = AccountService.importSaveCode(raw);
+  if (!res.ok) {
+    setAccMsg('acc-backup-msg', '❌ ' + res.error, 'err');
+    return;
+  }
+  document.getElementById('acc-import-box').value = '';
+  renderAccountModal();
+  setAccMsg('acc-backup-msg', `✅ 导入成功！已恢复「${res.account.nickname}」(💰 ${res.account.coins.toLocaleString()})`, 'ok');
+  showBanner(`📥 存档恢复成功：${res.account.nickname}`, 'linear-gradient(180deg, #51cf66, #2f9e44)', 1100);
+};
+
+document.getElementById('btn-acc-logout-guest').onclick = () => {
+  SoundFX.select();
+  AccountService.logoutToGuest(true);
+  renderAccountModal();
+  setAccMsg('acc-switch-msg', '👤 已退出账号并切回游客模式', 'ok');
+  showBanner('👤 已切换为游客模式', 'linear-gradient(180deg, #868e96, #495057)', 900);
+};
+
+document.getElementById('btn-ql-continue').onclick = () => {
+  SoundFX.select();
+  document.getElementById('modal-quick-login').classList.remove('open');
+  showBanner(`🌟 欢迎回来，${AccountService.getDisplayName()}！`, 'linear-gradient(180deg, #51cf66, #2f9e44)', 950);
+};
+document.getElementById('btn-ql-close').onclick = () => {
+  SoundFX.select();
+  document.getElementById('modal-quick-login').classList.remove('open');
+};
+document.getElementById('btn-ql-switch').onclick = () => {
+  openAccountModal('auth');
+};
+document.getElementById('btn-ql-guest').onclick = () => {
+  SoundFX.select();
+  AccountService.logoutToGuest(false);
+  document.getElementById('modal-quick-login').classList.remove('open');
+  showBanner('👤 已进入游客试玩模式', 'linear-gradient(180deg, #868e96, #495057)', 900);
+};
+
+// 对局暂停与投降机制 (V0.48)
 document.getElementById('btn-battle-pause').onclick = () => {
   SoundFX.select();
   syncSoundButtons();
+  document.getElementById('pause-surrender-confirm')?.classList.remove('open');
   document.getElementById('modal-pause').classList.add('open');
+};
+document.getElementById('btn-pause-close').onclick = () => {
+  SoundFX.select();
+  closePauseModal();
 };
 document.getElementById('btn-pause-resume').onclick = () => {
   SoundFX.select();
-  document.getElementById('modal-pause').classList.remove('open');
+  closePauseModal();
 };
-document.getElementById('btn-pause-home').onclick = () => returnToHome(false);
+document.getElementById('btn-pause-surrender').onclick = () => {
+  SoundFX.select();
+  document.getElementById('pause-surrender-confirm')?.classList.add('open');
+};
+document.getElementById('btn-cancel-surrender').onclick = () => {
+  SoundFX.select();
+  document.getElementById('pause-surrender-confirm')?.classList.remove('open');
+};
+document.getElementById('btn-confirm-surrender').onclick = () => {
+  SoundFX.select();
+  surrenderBattle();
+};
 
 ['btn-setting-sound', 'btn-pause-sound'].forEach(id => {
   const btn = document.getElementById(id);
@@ -7454,6 +9585,7 @@ document.getElementById('btn-result-team').onclick = () => { closeAllModals(); o
 document.getElementById('btn-confirm-team').onclick = () => {
   if (tempPlayerTeam.length === 2 && tempEnemyTeam.length === 2) {
     state.playerTeamIds = [...tempPlayerTeam];
+    AccountService.updateTeam(state.playerTeamIds);
     if (teamModalContext !== 'lobby') {
       state.enemyTeamIds = [...tempEnemyTeam];
     }
@@ -7486,13 +9618,25 @@ function bootGame() {
     buildAssetManifestSchema();
     // 先同步预填清单中的外置路径，避免首屏重复生成无用的兜底 Canvas
     AssetRegistry.seedFromManifest();
+    const startupAcc = AccountService.init();
     initStaticUI();
     StageCanvas.init();
     FXCanvas.init();
     AssetRegistry.refreshGameVisuals();
+    renderAccountHUD();
     renderHomeShowcase();
     syncSoundButtons();
     startBlinkLoop();
+    startEventCountdownLoop();
+    // 若已配置国内云端且存在未推送的离线改动，自动后台同步
+    if (CloudSyncClient.isEnabled() && AccountService.current && !AccountService.current.isGuest) {
+      AccountService.syncToCloud().catch(() => {});
+    }
+    window.addEventListener('online', () => {
+      if (CloudSyncClient.isEnabled() && AccountService.current?.pendingSync) {
+        AccountService.syncToCloud().catch(() => {});
+      }
+    });
     const urlRoom = new URLSearchParams(location.search).get('room');
     if (urlRoom && /^\d{6}$/.test(urlRoom)) {
       openCustomRoomEntry(urlRoom);
@@ -7504,6 +9648,14 @@ function bootGame() {
       openCustomRoomEntry();
     } else if (location.hash === '#lobby') {
       NetRoom.createRoom();
+    } else if (location.hash === '#account') {
+      openAccountModal('auth');
+    } else if (location.hash === '#cloud') {
+      openAccountModal('cloud');
+    } else if (location.hash === '#daily') {
+      openDailyCheckinModal();
+    } else if (startupAcc.returningRegistered && startupAcc.lastAccount) {
+      openQuickLoginModal(startupAcc.lastAccount);
     }
     // 异步校验外置资源可用性（零 404，仅校验清单中存在的文件）
     setTimeout(() => {
