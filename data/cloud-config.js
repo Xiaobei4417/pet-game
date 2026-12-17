@@ -1,13 +1,15 @@
-// V0.49 云端账号配置（支持中国大陆直连：uniCloud 阿里云免费空间 / 腾讯云开发 CloudBase / 阿里云 FC / 自建 Node）
-// 将部署好的单入口 HTTPS URL 填入 endpoint 即可让全服玩家平滑升级为云端账号，无需修改游戏代码！
+// V0.50 云端账号配置 — 已直连腾讯云开发 CloudBase (上海节点 PostgreSQL)
+// Publishable Key 为前端公开匿名接入凭证，配合数据库 RLS + 安全 RPC 实现全服玩家零配置自动云存档。
 window.PET_CLOUD_CONFIG = {
-  // 留空字符串 '' 时自动运行在「本地存储 + PG49 存档码」模式；
-  // 填入国内云函数 URL（如 'https://fc-mp-xxxx.next.bspapp.com/pet-account-api'）后自动启用云端同步。
+  // 模式：'cloudbase_pg'（腾讯云开发 PostgreSQL RPC）| 'http_json'（自建/通用单入口 REST）
+  mode: 'cloudbase_pg',
+  provider: 'tencent-cloudbase-pg',
+  env: 'game-creater-d0gjri0o65c29b2c0',
+  region: 'ap-shanghai',
+  accessKey: 'eyJhbGciOiJSUzI1NiIsImtpZCI6ImFhYmFmODdiLTBjNTQtNDgyZS05Y2ViLTczYTVjNjhmNjZjZiJ9.eyJpc3MiOiJodHRwczovL2dhbWUtY3JlYXRlci1kMGdqcmkwbzY1YzI5YjJjMC5hcC1zaGFuZ2hhaS50Y2ItYXBpLnRlbmNlbnRjbG91ZGFwaS5jb20iLCJzdWIiOiJhbm9uIiwiYXVkIjoiZ2FtZS1jcmVhdGVyLWQwZ2pyaTBvNjVjMjliMmMwIiwiZXhwIjo0MTAxMjA2MTEzLCJpYXQiOjE3OTc1MjI5MTMsIm5vbmNlIjoiWXRvODc2aGZTczZpcTNiOGNvMFF6ZyIsImF0X2hhc2giOiJZdG84NzZoZlNzNmlxM2I4Y28wUXpnIiwibmFtZSI6IkFub255bW91cyIsInNjb3BlIjoiYW5vbnltb3VzIiwicHJvamVjdF9pZCI6ImdhbWUtY3JlYXRlci1kMGdqcmkwbzY1YzI5YjJjMCIsIm1ldGEiOnsicGxhdGZvcm0iOiJQdWJsaXNoYWJsZUtleSJ9LCJyb2xlIjoiYW5vbiIsImlzX2Fub255bW91cyI6dHJ1ZSwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiYW5vbnltb3VzIiwicHJvdmlkZXJzIjpbImFub255bW91cyJdfSwidXNlcl9tZXRhZGF0YSI6eyJuYW1lIjoiQW5vbnltb3VzIn0sInVzZXJfdHlwZSI6IiIsImNsaWVudF90eXBlIjoiY2xpZW50X3VzZXIiLCJpc19zeXN0ZW1fYWRtaW4iOmZhbHNlfQ.hC1VWZVicmB3eF4Ie8GpkYlrYLy_mPLulzAC8V1nAgz0CSXzv02N5pmg5nZ9rnb_UjTDAA5yhKJycl7gOrO42EdUeI8GEDsQ23MCPBL3KiuYN_ner0p6CFpeyuAkchZDHFpKMSECN1uoxSdL340nBu5x8LlRbNB07ZynhulurzPR4GHqrmPS-XiPKoXTKkJ_se38MhgBuuRbX3hwdLMPu6SbG2OUBowWfAlMqau3Bp5siulA9qVHq3yENb_oy7t6YwupP7_kjshq4wnX4hcek0z4yEzJZs8ICHqnEk-8du73dycMf-LNbT-W729MGFTRKm156go6ZkUZrj6Ply78hw',
+  // 通用 HTTP JSON 备用入口（当 mode 为 'http_json' 时使用）
   endpoint: '',
-  // 可选标识：'unicloud' | 'cloudbase' | 'custom'
-  provider: 'unicloud',
-  // 请求超时（毫秒），针对中国大陆移动网络优化
   timeoutMs: 8000,
-  // 是否允许玩家在账号中心手动填写/测试自定义云端接口（方便开发联调与私有服）
-  allowCustomEndpoint: true
+  // 正式服默认向普通玩家隐藏手动填写云端 URL 栏，开箱即用
+  showManualCloudConfig: false
 };
